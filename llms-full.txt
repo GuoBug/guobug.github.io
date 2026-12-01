@@ -1,6 +1,6 @@
 # guobug.github.io (Guo Qiang / GuoBug) — Full Machine Context & Runtime Contract
 
-> Standalone contract-style specification for the guobug.github.io static Jekyll + GitHub Pages workspace, client-side bilingual/pagination/scroll runtime, automated IndexNow CI push pipeline, GEO discovery layer, and expanded 84-post engineering archive (Problem / Solution / Outcome) by Guo Qiang (GuoBug).
+> Standalone contract-style specification for the guobug.github.io static Jekyll + GitHub Pages workspace, client-side bilingual/pagination/scroll runtime, automated IndexNow CI push pipeline, GEO discovery layer, and expanded 85-post engineering archive (Problem / Solution / Outcome) by Guo Qiang (GuoBug).
 
 - Author: Guo Qiang (GuoBug) · Product Engineer / AI Product Manager (Agent Runtime & Workflow Systems)
 - Canonical Origin: https://guobug.github.io
@@ -29,7 +29,7 @@ curl -fsSL https://guobug.github.io/llms.txt
 # 2. Fetch this complete standalone contract & Problem/Solution/Outcome archive
 curl -fsSL https://guobug.github.io/llms-full.txt
 
-# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 84 posts)
+# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 85 posts)
 curl -fsSL https://guobug.github.io/sitemap.xml
 
 # 4. Fetch standalone machine-readable author profile (EN or ZH)
@@ -43,9 +43,9 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 ### Which Primitive to Use When
 - Need compact system-prompt context (~2,000 tokens) or route index -> fetch `/llms.txt`.
 - Need exact client JS constants, Liquid asset-loading predicates, SRI hashes, error remediation rules, non-goals, or Problem/Solution/Outcome evidence -> fetch `/llms-full.txt`.
-- Need exact URL list and timestamps for all 84 posts (2013-06-07 to 2026-11-23) -> fetch `/sitemap.xml`.
+- Need exact URL list and timestamps for all 85 posts (2013-06-07 to 2026-12-01) -> fetch `/sitemap.xml`.
 - Need structured author biography, career trajectory, or ATS competency matrix -> fetch `/about/index-en.md` (EN) or `/about/index.md` (ZH).
-- Need browser-rendered UI with explicit locale or pagination state -> request `/?lang=en|zh` or `/posts/?page=1..7&lang=en|zh`.
+- Need browser-rendered UI with explicit locale or pagination state -> request `/?lang=en|zh` or `/posts/?page=1..8&lang=en|zh`.
 - Need search-engine notification after merging changes to `main` -> rely on `.github/workflows/indexnow.yml` (or run `.github/scripts/trigger_indexnow.py` manually).
 
 ---
@@ -56,10 +56,10 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 - Site generator: GitHub Pages Jekyll (`markdown: kramdown`, `permalink: /posts/:year/:month/:day/:title/`, `future: true`, `timezone: Asia/Shanghai`).
 - Enabled Jekyll plugins: `jekyll-seo-tag`.
 - Excluded from Jekyll output (not published to HTTP origin): `history`, `preview`, `devto`, `README.md`, `README_zh.md`.
-- Corpus inventory: 84 posts in `_posts/*.md` spanning 2013-06-07 to 2026-11-23 (81 with `title_en`, 69 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
+- Corpus inventory: 85 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-01 (82 with `title_en`, 70 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
 - Active `series` collections (13 total):
   - `PatchCat · AI Prompt Flow Orchestrator` (34)
-  - `FerryCat · Multi-Agent Contract Orchestration` (7)
+  - `FerryCat · Multi-Agent Contract Orchestration` (8)
   - `FerryCat · Cross-Host AI Contract Bus` (1)
   - `EdgeCat · Local-First AI Inference Governance` (2)
   - `GEO · Generative Engine Optimization` (2)
@@ -80,7 +80,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
    - Title sync: reads `<title data-title-zh="..." data-title-en="...">`, falling back to path-based titles (`/about`, `/posts`, default workspace).
    - URL & link propagation: writes `?lang=<activeLang>` via `history.replaceState`, persists to `localStorage['guobug_lang']`, and rewrites all same-origin `a[href]` elements (excluding `/^(https?:|mailto:|tel:|#|javascript:)/`). Listens to `window.popstate` to re-sync without calling `replaceState`.
 2. **Archive Pagination State Machine (`initWritingsPagination`)**:
-   - Activates only when `#postsArchiveGrid` and `#postsPagination` exist and `.writing-card` count exceeds `perPage` (`data-per-page="12"`, fallback `12`). For 84 posts, `totalPages = Math.ceil(84 / 12) = 7`.
+   - Activates only when `#postsArchiveGrid` and `#postsPagination` exist and `.writing-card` count exceeds `perPage` (`data-per-page="12"`, fallback `12`). For 85 posts, `totalPages = Math.ceil(85 / 12) = 8`.
    - Parses `?page=N` via `parseInt(param, 10)`, clamps valid integers `>= 1` to `Math.min(parsed, totalPages)`, falls back to `1` on `NaN` or `< 1`.
    - Toggles `.writing-card.page-hidden` (`display: none !important`) outside `[ (page-1)*perPage, page*perPage )`.
    - Page indicator algorithm (`getPageItems`): renders all page numbers when `total <= 7`; otherwise renders ellipsis window `[1, ..., current-1, current, current+1, ..., total]` (with edge windows for `current <= 4` and `current >= total - 3`).
@@ -391,6 +391,10 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
   - **Outcome**: Achieved 100% round-trip PII masking and streaming restoration fidelity across content, DeepSeek reasoning chains, and tool calls with 0ms TTFT latency penalty on safe prefixes and O(1) bounded memory (64 bytes per channel), verified by end-to-end regression suites (`TestProxy_Streaming_PII_SplitBetweenClosingBraces`, `TestProxy_Streaming_ReasoningAndToolCalls_SplitAcrossSSEFrames`); transparently documented per-frame JSON serialization overhead and regex structural matching boundaries.
 
 ### Cross-Host AI Collaboration Series (FerryCat)
+- [别让两个 Agent 踩踏同一份代码：FerryCat 的零改盘提案、git apply 差分审计与 Worktree 隔离实战](https://guobug.github.io/posts/2026/12/01/zero-write-proposals-git-apply-differential-audit-and-worktree-isolation/)
+  - **Problem**: (1) Shared-Workspace Write Collisions & Host Friction: When two desktop IDE agents share a local repository and run concurrent mutation tasks, direct in-place edits overwrite live human/agent work; meanwhile, mounting all 9 MCP tools on every host inflates prompt tokens and triggers unnecessary approval dialogs on read-only queries. (2) Differential Parsing & OS-Level Security Traps: Naive JavaScript regex patch validators diverge from C-level `git apply` behavior—allowing C-quoted octal NUL path truncation (`"b/.env\000.txt"`), space-delimited timestamp suffixes (`+++ b/.env 2026-11-26`), Win32 trailing dot/space normalization (`".env."`), `.git/hooks` writes, `-p1` prefix stripping, `GIT_CEILING_DIRECTORIES` proper-ancestor climbing, Windows global `core.autocrlf=true` silent CRLF rewrites, and Windows 8.3 short-path (`RUNNER~1`) vs. `git rev-parse --show-toplevel` path-escape false positives. (3) Physical Ceilings of Memory-Only Proposals: Zero-write text proposals capped at 512KB cannot support in-flight compiler/test execution, multi-file >512KB refactors, or binary artifacts, while accumulated patch/salvage blobs grow `~/.ferrycat/mesh.db` unbounded.
+  - **Solution**: Engineered FerryCat's ADR-0007 (`v0.6.0`) and ADR-0008 concurrency governance, security hardening, and isolation suite with zero new npm dependencies: (1) Role-Scoped MCP Surface & Overlap Guard: Declared native `ToolAnnotations` across all 9 tools, added `FERRYCAT_ROLE=full|requester|worker` (and `ferrycat init --role`) for Fail-Closed toolset scoping, and added dispatch-time `overlapping_contracts` detection. (2) Zero-Write Proposal Mode & Differential Patch Defense: Implemented `write_mode: 'proposal'` + `apply_contract_patch` guarded by a strict full-file SHA-256 baseline lock (refusing silent 3-way fuzzy merges with `PROPOSAL_CONFLICT` + `--export-patch` recovery), strict `100644`/`100755` mode allowlist, NUL/control-byte blocking, `git apply --numstat -z` target cross-verification, `-c core.symlinks=false -c core.autocrlf=false`, `GIT_CEILING_DIRECTORIES` with `dirname(workspace_root)` drive-case variants, and `claim_token` CAS guards on all `CLAIMED` SQL updates. (3) Controlled Ephemeral `git worktree` Isolation & Terminal Pruning: Added `src/worktree.ts` (`isolation: 'worktree'`) using `fs.realpathSync.native` canonicalization to run builds/tests, auto-harvest proposal diffs, or atomically sync >512KB/binary files after host baseline checks, backed by `WORKTREE_CREATED` journal crash reclamation and `ferrycat prune` (`--strip-blobs`, `--vacuum`, strictly immune to `SUBMITTED`/`CLAIMED`).
+  - **Outcome**: Passed all 24 offline verification suites (including 10 adversarial patch bypass vectors, 600KB + binary worktree sync, and Windows 8.3/junction canonicalization checks) across Ubuntu, macOS, and Windows CI matrices, published `ferrycat@0.6.0` (with `demo --proposal`), and transparently documented trade-offs including committed `HEAD` prerequisites, worktree checkout I/O overhead, and operator-only CLI pruning boundaries.
 - [拒绝把日志当交付物：FerryCat v0.5.0 的防猜契约、智能注入与零配置沙箱](https://guobug.github.io/posts/2026/11/09/never-guess-logs-as-deliverables-anti-guessing-delivery-envelope-and-safe-init/)
   - **Problem**: As multi-agent orchestration tools transition from research demos to everyday developer tooling, two critical friction points cripple developer adoption and runtime reliability: (1) High Onboarding Friction & Config Fragility: Developers must manually configure complex JSON snippets across multiple MCP hosts (Cursor, Claude Code, Antigravity, WorkBuddy), where manual editing frequently wipes out user JSONC comments, hits path blindspots (e.g. `.mcp.json` vs `mcp.json`), or creates duplicate files. (2) Non-Deterministic Deliverable Guessing: Subprocess runners frequently promote arbitrary JSON log lines to structured review findings or fabricate synthetic completion summaries (`Completed via automated worker exec`) when processes exit silently with 0, yielding catastrophic false-positive task completions.
   - **Solution**: Engineered the FerryCat v0.5.0 developer experience and contract validation framework: (1) Anti-Guessing Delivery Envelope Protocol: Designed `parseExecDelivery` enforcing explicit `{"ferrycat_delivery": {...}}` envelopes; implemented regex key tripwires to loudly reject pretty-printed multi-line outputs (`DELIVERY_MALFORMED`), strictly rejecting empty stdout as `DELIVERY_MISSING` and salvaging raw buffers into forensic failure records; (2) Comment-Preserving Multi-Host Safe Injection: Built `ferrycat init` supporting 7 major MCP hosts with automatic fallback detection, unique timestamp-randomized backups, and text-level JSONC preservation that never strips user comments; (3) 3-Second Zero-Config Sandbox (`ferrycat demo`): Spun up ephemeral isolated workspaces running production-grade SQLite, AST analysis, and real heartbeat lease renewals in 2.1s without touching user workspaces or external keys; (4) Zero-Dependency Hygiene Gates: Codified `scripts/lint.js` to guard stdio purity, non-blocking asynchronous primitives (FC-203), and MCP Registry description length constraints (<= 100 chars).

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" style="background:#090d16; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1d"/>
+      <stop offset="100%" stop-color="#050811"/>
+    </linearGradient>
+    <filter id="neoShadow" x="-3%" y="-3%" width="106%" height="106%">
+      <feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#000000" flood-opacity="0.85"/>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#06b6d4"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Base -->
+  <rect width="960" height="660" fill="url(#bgGrad)"/>
+  <rect x="12" y="12" width="936" height="636" rx="8" fill="none" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Top Header Banner -->
+  <rect x="28" y="24" width="904" height="52" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2" filter="url(#neoShadow)"/>
+  <text x="44" y="55" font-size="15" font-weight="800" fill="#f8fafc" letter-spacing="0.4">FERRYCAT ADR-0007 / ADR-0008 · 零改盘提案、差分防线与 Worktree 隔离全景</text>
+  <rect x="688" y="35" width="228" height="30" rx="4" fill="#064e3b" stroke="#10b981" stroke-width="1.5"/>
+  <text x="702" y="55" font-size="11" font-weight="700" fill="#6ee7b7">24 SUITES GREEN · ZERO NEW DEPS</text>
+
+  <!-- Row 1: Role-Scoped MCP Surface & Overlap Guard -->
+  <g transform="translate(28, 90)">
+    <rect width="904" height="106" rx="8" fill="#0d1526" stroke="#06b6d4" stroke-width="2" filter="url(#neoShadow)"/>
+    <rect x="14" y="12" width="330" height="24" rx="4" fill="#0e7490"/>
+    <text x="24" y="28" font-size="11" font-weight="800" fill="#ffffff">L1 · 按角色裁剪 MCP 工具面 + 派单并发指针预警</text>
+    <text x="360" y="28" font-size="10.5" fill="#67e8f9">ToolAnnotations 减免审批弹窗 · FERRYCAT_ROLE 削减 Context Token</text>
+
+    <!-- Requester Card -->
+    <rect x="14" y="46" width="276" height="48" rx="5" fill="#131f38" stroke="#0891b2" stroke-width="1.5"/>
+    <text x="24" y="65" font-size="11" font-weight="800" fill="#22d3ee">Requester 宿主 (4 工具)</text>
+    <text x="24" y="83" font-size="9.5" fill="#cbd5e1">dispatch · inspect · verify · apply_contract_patch</text>
+
+    <!-- Overlap Guard -->
+    <rect x="314" y="46" width="276" height="48" rx="5" fill="#1e1b2e" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="324" y="65" font-size="11" font-weight="800" fill="#fbbf24">活跃指针交集哨兵 (Overlap Guard)</text>
+    <text x="324" y="83" font-size="9.5" fill="#fde68a">同 workspace_root 命中重叠 → 建议 proposal / 串行</text>
+
+    <!-- Worker Card -->
+    <rect x="614" y="46" width="276" height="48" rx="5" fill="#131f38" stroke="#10b981" stroke-width="1.5"/>
+    <text x="624" y="65" font-size="11" font-weight="800" fill="#34d399">Worker 宿主 (6 工具)</text>
+    <text x="624" y="83" font-size="9.5" fill="#cbd5e1">poll · verify · fulfill · extend · release · fail</text>
+
+    <!-- Connectors -->
+    <line x1="290" y1="70" x2="312" y2="70" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrowCyan)"/>
+    <line x1="590" y1="70" x2="612" y2="70" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  </g>
+
+  <!-- Down arrows into Two Tracks -->
+  <line x1="254" y1="196" x2="254" y2="218" stroke="#06b6d4" stroke-width="2" marker-end="url(#arrowCyan)"/>
+  <line x1="706" y1="196" x2="706" y2="218" stroke="#10b981" stroke-width="2" marker-end="url(#arrowEmerald)"/>
+
+  <!-- Row 2 Left: Proposal Mode & Differential Security Gate -->
+  <g transform="translate(28, 222)">
+    <rect width="440" height="304" rx="8" fill="#111322" stroke="#f43f5e" stroke-width="2" filter="url(#neoShadow)"/>
+    <rect x="14" y="12" width="278" height="24" rx="4" fill="#be123c"/>
+    <text x="24" y="28" font-size="11" font-weight="800" fill="#ffffff">轨道 A · write_mode: "proposal" 零改盘提案</text>
+    <text x="302" y="28" font-size="10" fill="#fda4af">≤512KB 纯文本 Diff</text>
+
+    <!-- Step 1 -->
+    <rect x="14" y="48" width="412" height="54" rx="5" fill="#1b1525" stroke="#881337" stroke-width="1.5"/>
+    <text x="24" y="67" font-size="11" font-weight="800" fill="#fb7185">1. Worker 零改盘交付 (fulfill_contract)</text>
+    <text x="24" y="86" font-size="9.5" fill="#e2e8f0">磁盘 pointers 必须零修改(TOCTOU 1次缓冲) · 提交 proposed_patch</text>
+
+    <!-- Step 2 -->
+    <rect x="14" y="114" width="412" height="72" rx="5" fill="#1b1525" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="24" y="133" font-size="11" font-weight="800" fill="#fda4af">2. 补丁解析差分安全门禁 (assertSafeProposalPatch)</text>
+    <text x="24" y="151" font-size="9.5" fill="#e2e8f0">拦截 C 八进制 \000 截断 · 时间戳后缀 · Win32 尾随点/空格 · .git/**</text>
+    <text x="24" y="169" font-size="9.5" fill="#e2e8f0">仅放行 100644/100755 · 强制 a/b 前缀 · numstat -z 交叉核验</text>
+
+    <!-- Step 3 -->
+    <rect x="14" y="198" width="412" height="92" rx="5" fill="#131f2e" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="24" y="217" font-size="11" font-weight="800" fill="#22d3ee">3. Requester 基线锁 + 原子落盘 (apply_contract_patch)</text>
+    <text x="24" y="236" font-size="9.5" fill="#cbd5e1">全文件 SHA-256 基线锁 + daemon_locks 互斥 + GIT_CEILING 隔离</text>
+    <rect x="24" y="248" width="188" height="30" rx="4" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <text x="33" y="267" font-size="9.5" font-weight="700" fill="#6ee7b7">基线一致 → git apply APPLIED</text>
+    <rect x="224" y="248" width="192" height="30" rx="4" fill="#4c0519" stroke="#f43f5e" stroke-width="1"/>
+    <text x="232" y="267" font-size="9.5" font-weight="700" fill="#fda4af">漂移 → CONFLICT + --export-patch</text>
+  </g>
+
+  <!-- Row 2 Right: Ephemeral Git Worktree Isolation -->
+  <g transform="translate(492, 222)">
+    <rect width="440" height="304" rx="8" fill="#0b191d" stroke="#10b981" stroke-width="2" filter="url(#neoShadow)"/>
+    <rect x="14" y="12" width="290" height="24" rx="4" fill="#047857"/>
+    <text x="24" y="28" font-size="11" font-weight="800" fill="#ffffff">轨道 B · isolation: "worktree" 临时隔离树</text>
+    <text x="314" y="28" font-size="10" fill="#6ee7b7">&gt;512KB / 二进制 / 编译</text>
+
+    <!-- Step 1 -->
+    <rect x="14" y="48" width="412" height="54" rx="5" fill="#0f2529" stroke="#059669" stroke-width="1.5"/>
+    <text x="24" y="67" font-size="11" font-weight="800" fill="#34d399">1. 分离 HEAD 隔离树 (os.tmpdir()/ferrycat-wt-*)</text>
+    <text x="24" y="86" font-size="9.5" fill="#e2e8f0">realpathSync.native 消除 8.3 短路径 · 校验 HEAD 与派单基线一致</text>
+
+    <!-- Step 2 -->
+    <rect x="14" y="114" width="412" height="72" rx="5" fill="#0f2529" stroke="#10b981" stroke-width="1.5"/>
+    <text x="24" y="133" font-size="11" font-weight="800" fill="#6ee7b7">2. 子进程隔离执行 + 双模产物回收 (harvestWorktree)</text>
+    <text x="24" y="151" font-size="9.5" fill="#e2e8f0">proposal 态：自动 git diff --relative HEAD 提取 proposed_patch</text>
+    <text x="24" y="169" font-size="9.5" fill="#e2e8f0">direct 态：校验宿主基线未漂移 → 原子同步大文件与二进制 Buffer</text>
+
+    <!-- Step 3 -->
+    <rect x="14" y="198" width="412" height="92" rx="5" fill="#17202b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="24" y="217" font-size="11" font-weight="800" fill="#fbbf24">3. 崩溃自愈与孤儿工作树回收 (daemon-journal.jsonl)</text>
+    <text x="24" y="236" font-size="9.5" fill="#e2e8f0">预写 WORKTREE_CREATED → finally 卸载 + git worktree prune</text>
+    <rect x="24" y="248" width="188" height="30" rx="4" fill="#451a03" stroke="#f59e0b" stroke-width="1"/>
+    <text x="33" y="267" font-size="9.5" font-weight="700" fill="#fde68a">崩溃重启 → 清理孤儿 ferrycat-wt</text>
+    <rect x="224" y="248" width="192" height="30" rx="4" fill="#064e3b" stroke="#10b981" stroke-width="1"/>
+    <text x="234" y="267" font-size="9.5" font-weight="700" fill="#6ee7b7">宿主零污染 → 安全重回 SUBMITTED</text>
+  </g>
+
+  <!-- Row 3 Bottom: Storage Hygiene & Machine-Branchable Remediation -->
+  <g transform="translate(28, 542)">
+    <rect width="904" height="92" rx="8" fill="#0f172a" stroke="#475569" stroke-width="2" filter="url(#neoShadow)"/>
+    <rect x="14" y="12" width="428" height="68" rx="5" fill="#172033" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="26" y="33" font-size="11.5" font-weight="800" fill="#38bdf8">运维治理 · ferrycat prune (REQ-OPS-01)</text>
+    <text x="26" y="52" font-size="9.5" fill="#cbd5e1">--older-than 14d · --strip-blobs (保留哈希骨架) · --vacuum</text>
+    <text x="26" y="69" font-size="9.5" fill="#7dd3fc">硬红线：应用层 + SQL 层双重锁死，绝不触碰 SUBMITTED / CLAIMED</text>
+
+    <rect x="462" y="12" width="428" height="68" rx="5" fill="#172033" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="474" y="33" font-size="11.5" font-weight="800" fill="#c4b5fd">机器自愈信封 · remediation { action, retryable, hint }</text>
+    <text x="474" y="52" font-size="9.5" fill="#cbd5e1">RESTORE_POINTERS · FIX_PATCH · RESOLVE_PROPOSAL_CONFLICT</text>
+    <text x="474" y="69" font-size="9.5" fill="#ddd6fe">消除散文猜测：脚本与 Agent 基于枚举联合类型做确定性分支恢复</text>
+  </g>
+</svg>
