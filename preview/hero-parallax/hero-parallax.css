@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Scheme 1: 2.5D Impasto Parallax Opening Hero + Neo-Brutalist Bridge
+   Zero modifications to core assets/style.css
+   ========================================================================== */
+
+/* Hide sticky top-nav at y = 0 so the 2.5D cover lands unobstructed;
+   reveal the exact Neo-Brutalist top-nav smoothly once scrolled past Hero */
+body.has-25d-hero .top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+body.has-25d-hero.nav-revealed .top-nav {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.has-25d-hero .parallax-hud-progress {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+body.has-25d-hero.nav-revealed .parallax-hud-progress {
+  opacity: 1;
+}
+
+/* 100dvh 3-Plane 2.5D Opening Stage */
+.hero-25d {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 580px;
+  max-height: 1080px;
+  overflow: hidden;
+  background-color: #0b0e1a;
+  border-bottom: 4px solid #000000;
+  isolation: isolate;
+}
+
+.hero-25d-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(108vw, calc(108dvh * 16 / 9));
+  height: max(108dvh, calc(108vw * 9 / 16));
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+}
+
+.hero-25d-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  will-change: transform;
+}
+
+.hero-25d-scene {
+  z-index: 1;
+}
+
+/* Monumental Cover Title Sandwiched Between z-scene (1) and z-mid (3) */
+.hero-25d-title-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 4dvh;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero-25d-title {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(3.6rem, min(12vw, 18.5dvh), 11.5rem);
+  letter-spacing: 0.04em;
+  line-height: 0.94;
+  color: #f4f1ea;
+  text-align: center;
+  white-space: nowrap;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.hero-25d-mid {
+  z-index: 3;
+}
+
+.hero-25d-near {
+  z-index: 4;
+}
+
+/* Minimal Neo-Brutalist Floating Corner Controls inside Hero (y = 0) */
+.hero-25d-top-bar {
+  position: absolute;
+  top: clamp(1.25rem, 3dvh, 2rem);
+  left: clamp(1.25rem, 4vw, 3rem);
+  right: clamp(1.25rem, 4vw, 3rem);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  pointer-events: none;
+}
+
+.hero-25d-top-bar > * {
+  pointer-events: auto;
+}
+
+.hero-25d-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  background-color: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0 0 #000000;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hero-25d-lang-box {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  background-color: #ffffff;
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0 0 #000000;
+  overflow: hidden;
+}
+
+.hero-25d-lang-btn {
+  border: none;
+  background: transparent;
+  color: #000000;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+}
+
+.hero-25d-lang-btn.active {
+  background-color: #7fff00;
+}
+
+/* Bottom-Center Neo-Brutalist Bridge Bar (Anchors Hero -> White Page Below) */
+.hero-25d-bottom-cta {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.75rem, 4.5dvh, 3rem);
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(92vw, 44rem);
+  text-align: center;
+}
+
+.hero-25d-tagline {
+  display: inline-block;
+  padding: 0.45rem 1.05rem;
+  background-color: rgba(11, 14, 26, 0.82);
+  color: #f4f1ea;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0 0 #000000;
+  font-family: var(--font-sans);
+  font-size: clamp(0.9rem, 1.3vw, 1.08rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hero-25d-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.78rem 1.55rem;
+  background-color: #7fff00;
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0 0 #000000;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.hero-25d-enter-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 #000000;
+  background-color: #9bff38;
+}
+
+/* Compact White Neo-Brutalist Intro Band right below the 2.5D Hero */
+.neo-intro-band {
+  background-color: #ffffff;
+  border-bottom: 2px solid #000000;
+  padding: clamp(3rem, 6vw, 4.75rem) 0;
+}
+
+.neo-intro-band .hero-bio {
+  margin-top: 0;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .hero-25d {
+    min-height: 520px;
+  }
+
+  .hero-25d-title {
+    font-size: clamp(2.8rem, 14.5vw, 4.6rem);
+  }
+
+  .hero-25d-role-pill {
+    font-size: 0.72rem;
+    padding: 0.38rem 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.has-25d-hero .top-nav,
+  .hero-25d-enter-btn {
+    transition: none;
+  }
+}
