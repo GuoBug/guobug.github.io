@@ -18,25 +18,27 @@
     <div class="loader-box">GUOQIANG.PRODUCT</div>
   </div>
 
-  <!-- Neo-Brutalist Scrolled Top Bar (hidden & inert at p = 0, revealed from Scene 2 onward) -->
-  <header id="top-header" class="neo-top-header" inert>
+  <!-- Persistent Neo-Brutalist Top Bar (Left brand & Right lang stay rock-solid across S1->S2; nav links reveal dynamically) -->
+  <header id="top-header" class="neo-top-header">
     <a href="#top" class="neo-brand" id="btn-back-top">
       <img src="../../assets/images/logo.png" alt="Logo" width="24" height="24">
-      <span>GUOQIANG.PRODUCT</span>
+      <span>GUOQIANG.Product</span>
     </a>
     <nav class="neo-top-nav" aria-label="Site sections">
-      <a href="../../projects.html" class="neo-nav-link">
-        <span data-i18n="zh">项目</span>
-        <span data-i18n="en">PROJECTS</span>
-      </a>
-      <a href="../../posts/" class="neo-nav-link">
-        <span data-i18n="zh">文章</span>
-        <span data-i18n="en">WRITINGS</span>
-      </a>
-      <a href="../../about.html" class="neo-nav-link">
-        <span data-i18n="zh">关于</span>
-        <span data-i18n="en">ABOUT</span>
-      </a>
+      <div class="neo-nav-dynamic" id="nav-dynamic" inert>
+        <a href="../../projects.html" class="neo-nav-link">
+          <span data-i18n="zh">项目</span>
+          <span data-i18n="en">PROJECTS</span>
+        </a>
+        <a href="../../posts/" class="neo-nav-link">
+          <span data-i18n="zh">文章</span>
+          <span data-i18n="en">WRITINGS</span>
+        </a>
+        <a href="../../about.html" class="neo-nav-link">
+          <span data-i18n="zh">关于</span>
+          <span data-i18n="en">ABOUT</span>
+        </a>
+      </div>
       <div class="neo-lang-box">
         <button type="button" class="neo-lang-btn" data-lang-btn="zh">中文</button>
         <button type="button" class="neo-lang-btn" data-lang-btn="en">EN</button>
@@ -113,19 +115,8 @@
          VIEWPORT-ANCHORED NEO-BRUTALIST FRAMED CONTENT OVERLAYS (Scenes 1-6)
          ==================================================================== -->
 
-    <!-- S1 Overlay: Opening Cover Controls (same signature style as hero-parallax) -->
+    <!-- S1 Overlay: Opening Cover Bottom CTA (Top bar stays persistently pinned above) -->
     <div class="scene-overlay overlay-s1" id="overlay-s1">
-      <div class="s1-top-bar">
-        <div class="neo-pill-white">
-          <span data-i18n="zh">PRODUCT ENGINEER · 确定性系统</span>
-          <span data-i18n="en">PRODUCT ENGINEER · DETERMINISTIC SYSTEMS</span>
-        </div>
-        <div class="neo-lang-box">
-          <button type="button" class="neo-lang-btn" data-lang-btn="zh">中文</button>
-          <button type="button" class="neo-lang-btn" data-lang-btn="en">EN</button>
-        </div>
-      </div>
-
       <div class="s1-bottom-cta">
         <div class="neo-box-dark">
           <span data-i18n="zh">用确定性铁轨，驯服概率模型 · AI 工作流编排与 DAG 状态机</span>
@@ -138,15 +129,14 @@
       </div>
     </div>
 
-    <!-- S2 Overlay: "Hi! I'm Guo Qiang..." Bio Card -->
-    <div class="scene-overlay overlay-center" id="overlay-s2">
-      <div class="neo-card neo-card-wide neo-card-accent-left">
-        <div class="neo-card-kicker">ABOUT · GUO QIANG (GUOBUG)</div>
-        <h2 class="neo-heading">
+    <!-- S2 Overlay: "Hi! I'm Guo Qiang..." Frameless Over-Scene Typography + Dark Framed Tags -->
+    <div class="scene-overlay overlay-center overlay-s2-open" id="overlay-s2">
+      <div class="s2-open-content">
+        <h2 class="s2-open-heading">
           <span data-i18n="zh">你好！我是 Guo Qiang</span>
           <span data-i18n="en">Hi! I'm Guo Qiang</span>
         </h2>
-        <div class="neo-prose">
+        <div class="s2-open-prose">
           <div data-i18n="zh">
             <p>一名兼具平台工程底蕴与深度增长能力的资深 <strong>Product Engineer</strong>。曾负责 <strong>GitLab (CN)</strong> SaaS 与研发基建，并在哔哩哔哩、携程等业务中负责高并发架构与核心转化增长。</p>
             <p>在 AI 时代，我践行 <strong>AI 辅助编程</strong> 与“干中学”，专注于 <strong>AI 工作流编排</strong>、<strong>DAG 状态机</strong> 与 <strong>确定性工作流</strong> 系统构建——由业务场景定义架构，由 AI 提示契约边界，再通过极端场景压测完成验证。</p>
@@ -156,12 +146,12 @@
             <p>In the AI era, I build through <strong>AI Pair Programming</strong> and "Learning by Doing" toward <strong>AI Workflow Orchestration</strong>, <strong>DAG Engines</strong>, and <strong>Deterministic State Machines</strong> verified under real stress tests.</p>
           </div>
         </div>
-        <div class="neo-tags-row">
-          <span class="neo-tag"><span data-i18n="zh">AI 工作流编排</span><span data-i18n="en">AI WORKFLOW</span></span>
-          <span class="neo-tag"><span data-i18n="zh">DAG 状态机</span><span data-i18n="en">DAG ENGINE</span></span>
-          <span class="neo-tag"><span data-i18n="zh">确定性系统</span><span data-i18n="en">DETERMINISTIC</span></span>
-          <span class="neo-tag"><span data-i18n="zh">平台工程与增长</span><span data-i18n="en">PLATFORM &amp; GROWTH</span></span>
-          <span class="neo-tag"><span data-i18n="zh">本地优先</span><span data-i18n="en">LOCAL-FIRST</span></span>
+        <div class="s2-dark-tags">
+          <span class="neo-box-dark neo-tag-dark"><span data-i18n="zh">AI 工作流编排</span><span data-i18n="en">AI WORKFLOW</span></span>
+          <span class="neo-box-dark neo-tag-dark"><span data-i18n="zh">DAG 状态机</span><span data-i18n="en">DAG ENGINE</span></span>
+          <span class="neo-box-dark neo-tag-dark"><span data-i18n="zh">确定性系统</span><span data-i18n="en">DETERMINISTIC</span></span>
+          <span class="neo-box-dark neo-tag-dark"><span data-i18n="zh">平台工程与增长</span><span data-i18n="en">PLATFORM &amp; GROWTH</span></span>
+          <span class="neo-box-dark neo-tag-dark"><span data-i18n="zh">本地优先</span><span data-i18n="en">LOCAL-FIRST</span></span>
         </div>
       </div>
     </div>

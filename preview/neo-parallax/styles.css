@@ -74,7 +74,7 @@ html[data-lang="en"] [data-i18n="zh"] {
   pointer-events: none;
 }
 
-/* Scrolled Neo-Brutalist Top Header (hidden at p = 0) */
+/* Persistent Neo-Brutalist Top Header (Brand & Lang pinned across S1->S6; middle nav links animate in from S2) */
 .neo-top-header {
   position: fixed;
   top: 0;
@@ -85,15 +85,26 @@ html[data-lang="en"] [data-i18n="zh"] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(1rem, 2.6dvh, 1.8rem) clamp(1.25rem, 4vw, 3rem);
+  pointer-events: none;
+}
+
+.neo-top-header > * {
+  pointer-events: auto;
+}
+
+.neo-nav-dynamic {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateY(-10px);
-  transition: opacity 0.28s ease, transform 0.28s ease, visibility 0.28s ease;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.3s ease;
 }
 
-.neo-top-header.is-visible {
+.neo-nav-dynamic.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -389,6 +400,72 @@ html[data-lang="en"] [data-i18n="zh"] {
   box-shadow: 4px 4px 0 0 #000000;
   font-size: clamp(0.88rem, 1.25vw, 1.05rem);
   font-weight: 700;
+}
+
+/* Scene 2: Frameless Over-Image Typography + Dark Neo-Brutalist Tag Boxes */
+.overlay-s2-open {
+  width: min(88vw, 50rem);
+}
+
+.s2-open-content {
+  position: relative;
+  isolation: isolate;
+  text-align: left;
+}
+
+.s2-open-content::before {
+  content: "";
+  position: absolute;
+  inset: -4.5rem -5rem;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgba(11, 14, 26, 0.78) 0%,
+    rgba(11, 14, 26, 0.48) 58%,
+    rgba(11, 14, 26, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.s2-open-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, min(4vw, 6dvh), 3.4rem);
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: #f4f1ea;
+  margin-bottom: 1.2rem;
+}
+
+.s2-open-prose p {
+  font-size: clamp(0.98rem, min(1.22vw, 2.15dvh), 1.16rem);
+  line-height: 1.75;
+  color: #e4e7f0;
+  margin-bottom: 0.9rem;
+}
+
+.s2-open-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.s2-open-prose strong {
+  color: #7fff00;
+  font-weight: 700;
+}
+
+.s2-dark-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.neo-tag-dark {
+  padding: 0.42rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.76rem, 0.95vw, 0.86rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 /* Positioning Anchors for Scenes 2-6 */

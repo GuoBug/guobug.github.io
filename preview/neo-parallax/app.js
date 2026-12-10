@@ -16,7 +16,7 @@
   }
 
   const loader = document.getElementById('stage-loader');
-  const topHeader = document.getElementById('top-header');
+  const navDynamic = document.getElementById('nav-dynamic');
   const coverTitle = document.getElementById('cover-title');
   const wipeLayer = document.getElementById('wipe-layer');
   const wipeImg = document.getElementById('wipe-img');
@@ -123,13 +123,15 @@
   }
 
   function render(p) {
-    // Show Neo-Brutalist top header from Scene 2 onward
-    const showHeader = p >= 0.145;
-    topHeader.classList.toggle('is-visible', showHeader);
-    if (showHeader) {
-      topHeader.removeAttribute('inert');
-    } else {
-      topHeader.setAttribute('inert', '');
+    // Keep Left brand & Right lang switcher rock-solid; dynamically reveal Projects/Writings/About from Scene 2 onward
+    const showNavLinks = p >= 0.145;
+    if (navDynamic) {
+      navDynamic.classList.toggle('is-visible', showNavLinks);
+      if (showNavLinks) {
+        navDynamic.removeAttribute('inert');
+      } else {
+        navDynamic.setAttribute('inert', '');
+      }
     }
 
     let activeTrans = null;
