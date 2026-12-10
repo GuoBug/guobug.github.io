@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guo Qiang · 2.5D Parallax Preview</title>
+  <meta name="description" content="2.5D multi-plane scroll storytelling preview for Guo Qiang, Product Engineer building deterministic AI workflow orchestration and DAG state machines.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Boot Loader (hidden immediately once Beat-0 images + fonts load, or on ?screenshot=1) -->
+  <div id="stage-loader" aria-hidden="true">
+    <div class="loader-mark">GUO QIANG</div>
+  </div>
+
+  <!-- Minimal Bar-Free Corner Header (hidden & inert at p = 0, revealed on scroll) -->
+  <header id="top-header" class="corner-header" inert>
+    <a href="#top" class="brand-wordmark" id="btn-back-top">GUO QIANG</a>
+    <div class="corner-actions">
+      <button type="button" class="corner-btn corner-btn-ghost" id="btn-lang-toggle" aria-label="Switch language">EN</button>
+      <button type="button" class="corner-btn corner-btn-outline" id="btn-open-directory">
+        <span data-i18n="zh">项目与文章</span>
+        <span data-i18n="en">Work &amp; Posts</span>
+      </button>
+      <button type="button" class="corner-btn corner-btn-solid" id="btn-open-contact">
+        <span data-i18n="zh">联系交流</span>
+        <span data-i18n="en">Contact</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Fixed Full-Viewport 2.5D Stage -->
+  <main id="stage" aria-label="Guo Qiang Interactive Story">
+    <div id="frame-169">
+
+      <!-- SCENE 1: Opening Cover (Monumental Z-Sandwiched Title) -->
+      <section class="scene" id="scene-1" data-scene="0" aria-label="Opening Cover">
+        <img class="layer z-scene" src="./assets/layers/s1-scene.webp" alt="Midnight valley with luminous cyan rails leading to an amber horizon beacon" width="3840" height="2160">
+        <div class="cover-title-layer" id="cover-title">
+          <h1 class="monumental-title">GUO QIANG</h1>
+        </div>
+        <img class="layer z-mid" src="./assets/layers/s1-mid.webp" alt="Dark steel rail junction monolith and lone observer silhouette" width="3840" height="2160">
+        <img class="layer z-near" src="./assets/layers/near-aperture.webp" alt="Industrial steel bridge girders framing outer viewport edges" width="3840" height="2160">
+      </section>
+
+      <!-- SCENE 2: PatchCat (Upper-Left Copy Pocket) -->
+      <section class="scene" id="scene-2" data-scene="1" aria-label="PatchCat">
+        <img class="layer z-scene" src="./assets/layers/s2-scene.webp" alt="Nocturnal engineering hall with glowing cyan DAG conduits" width="3840" height="2160">
+        <img class="layer z-mid" src="./assets/layers/s2-mid.webp" alt="Dark steel drafting console with glowing electric cyan prism" width="3840" height="2160">
+        <img class="layer z-near" src="./assets/layers/near-right.webp" alt="Close-up dark steel conduit frame along right border" width="3840" height="2160">
+      </section>
+
+      <!-- SCENE 3: FerryCat (Upper-Right Copy Pocket) -->
+      <section class="scene" id="scene-3" data-scene="2" aria-label="FerryCat">
+        <img class="layer z-scene" src="./assets/layers/s3-scene.webp" alt="Nocturnal river ferry terminal and illuminated bridge arches" width="3840" height="2160">
+        <img class="layer z-mid" src="./assets/layers/s3-mid.webp" alt="Dark iron ferry bollard and glowing harbor signal lantern" width="3840" height="2160">
+        <img class="layer z-near" src="./assets/layers/near-left.webp" alt="Close-up dark steel beam along left border" width="3840" height="2160">
+      </section>
+
+      <!-- SCENE 4: Track Record (Centered Upper-Middle Copy Pocket) -->
+      <section class="scene" id="scene-4" data-scene="3" aria-label="Track Record">
+        <img class="layer z-scene" src="./assets/layers/s4-scene.webp" alt="Monumental nocturnal observatory hall framing calm dark sky" width="3840" height="2160">
+        <img class="layer z-mid" src="./assets/layers/s4-mid.webp" alt="Dark basalt parapet and brass survey instrument" width="3840" height="2160">
+        <img class="layer z-near" src="./assets/layers/near-aperture.webp" alt="Industrial archway columns framing outer viewport edges" width="3840" height="2160">
+      </section>
+
+      <!-- SCENE 5: Closing Finale (Left Calm Expanse) -->
+      <section class="scene" id="scene-5" data-scene="4" aria-label="Closing Finale">
+        <img class="layer z-scene" src="./assets/layers/s5-scene.webp" alt="Nocturnal coastal lighthouse reflecting across dark still water" width="3840" height="2160">
+        <img class="layer z-mid" src="./assets/layers/s5-mid.webp" alt="Weathered stone pier railing with warm amber harbor lamp" width="3840" height="2160">
+        <img class="layer z-near" src="./assets/layers/near-right.webp" alt="Close-up dark architectural frame along right edge" width="3840" height="2160">
+      </section>
+
+      <!-- ONE-WAY PHYSICAL TRANSITION WIPE (Solid Vertical Pier) -->
+      <div class="wipe-layer" id="wipe-layer" aria-hidden="true">
+        <img id="wipe-img" src="./assets/layers/wipe-vertical.webp" alt="" width="3840" height="2160">
+      </div>
+
+    </div>
+
+    <!-- Viewport-Anchored Copy Overlays (outside #frame-169 so position:fixed anchors to true viewport) -->
+    <div class="scene-copy copy-cover-sub" id="copy-s1">
+      <p class="cover-tagline">
+        <span data-i18n="zh">用确定性铁轨，驯服概率模型</span>
+        <span data-i18n="en">Deterministic rails for probabilistic AI</span>
+      </p>
+    </div>
+
+    <div class="scene-copy copy-upper-left" id="copy-s2">
+      <h2 class="beat-headline">
+        <span data-i18n="zh">把 AI 工作流拉回确定性轨道</span>
+        <span data-i18n="en">Put AI workflows back on deterministic rails</span>
+      </h2>
+      <p class="beat-body">
+        <span data-i18n="zh">PatchCat 在纯前端本地运行 Kahn 拓扑排序与双层受限解码，把不可控的提示词抽卡收敛为可验证的 DAG 状态机。</span>
+        <span data-i18n="en">PatchCat runs Kahn topological sorting and two-tier constrained decoding locally in the browser, turning fragile prompts into verifiable DAG state machines.</span>
+      </p>
+      <div class="beat-actions">
+        <a class="cta-btn" href="https://guobug.github.io/PatchCat/" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="zh">体验 PatchCat</span>
+          <span data-i18n="en">Open PatchCat</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="scene-copy copy-upper-right" id="copy-s3">
+      <h2 class="beat-headline">
+        <span data-i18n="zh">让跨宿主 Agent 告别盲审与断层</span>
+        <span data-i18n="en">Stop blind reviews across isolated IDE hosts</span>
+      </h2>
+      <p class="beat-body">
+        <span data-i18n="zh">FerryCat 基于 MCP 与 SQLite WAL 状态机构建工单总线，通过全量 SHA-256 指纹校验拦截陈旧代码与上下文漂移。</span>
+        <span data-i18n="en">FerryCat coordinates multi-agent handoffs over MCP and a SQLite WAL state machine, blocking stale-pointer reviews with full-file SHA-256 checks.</span>
+      </p>
+      <div class="beat-actions">
+        <a class="cta-btn" href="https://github.com/GuoBug/FerryCat" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="zh">查看 FerryCat</span>
+          <span data-i18n="en">Explore FerryCat</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="scene-copy copy-upper-center" id="copy-s4">
+      <h2 class="beat-headline">
+        <span data-i18n="zh">平台工程底蕴，与真实增长现场</span>
+        <span data-i18n="en">Platform rigor meets production growth</span>
+      </h2>
+      <p class="beat-body">
+        <span data-i18n="zh">从携程深度链接、哔哩哔哩高并发移动主站，到极狐 GitLab SaaS 平台负责，坚持用底层工程确定性撬动业务转化。</span>
+        <span data-i18n="en">From Ctrip deep-linking and Bilibili high-concurrency mobile architecture to leading JiHu GitLab SaaS, every system bridges reliability and growth.</span>
+      </p>
+      <div class="beat-actions">
+        <button type="button" class="cta-btn" data-open-modal="directory">
+          <span data-i18n="zh">履历与技术专栏</span>
+          <span data-i18n="en">Career &amp; Writings</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="scene-copy copy-finale-left" id="copy-s5">
+      <h2 class="beat-headline">
+        <span data-i18n="zh">欢迎就工作流架构交流指教</span>
+        <span data-i18n="en">Let us build deterministic systems</span>
+      </h2>
+      <p class="beat-body">
+        <span data-i18n="zh">所有项目均以 AI 辅助编程与干中学模式开源沉淀。欢迎 Code Review、探讨 DAG 调度或直接邮件联系。</span>
+        <span data-i18n="en">Every repository is built openly through AI pair programming and stress-tested in practice. Reach out for code reviews, architecture talks, or collaboration.</span>
+      </p>
+      <div class="beat-actions">
+        <a class="cta-btn" href="mailto:gu0bug0@gmail.com">
+          <span data-i18n="zh">发送邮件</span>
+          <span data-i18n="en">Email Guo Qiang</span>
+        </a>
+        <button type="button" class="cta-btn cta-btn-secondary" data-open-modal="directory">
+          <span data-i18n="zh">全部项目与归档</span>
+          <span data-i18n="en">All Projects &amp; Posts</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Tall Scroll Track Spacer -->
+  <div id="scroll-spacer" aria-hidden="true"></div>
+
+  <!-- Native Dialog: Directory (Projects, Writings, Work History) -->
+  <dialog id="dialog-directory" class="site-dialog">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h2 class="dialog-title">
+          <span data-i18n="zh">Guo Qiang 开源项目与专栏索引</span>
+          <span data-i18n="en">Guo Qiang Directory</span>
+        </h2>
+        <button type="button" class="dialog-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="dialog-group">
+          <h3 class="dialog-subhead">
+            <span data-i18n="zh">核心开源项目</span>
+            <span data-i18n="en">Core Open-Source Projects</span>
+          </h3>
+          <ul class="dialog-list">
+            <li>
+              <a href="https://guobug.github.io/PatchCat/" target="_blank" rel="noopener noreferrer">PatchCat</a>
+              <span data-i18n="zh">纯前端本地优先 AI 提示流编排器与 Kahn 拓扑 DAG 状态机</span>
+              <span data-i18n="en">Local-first AI prompt flow orchestrator and Kahn DAG state machine</span>
+            </li>
+            <li>
+              <a href="https://github.com/GuoBug/FerryCat" target="_blank" rel="noopener noreferrer">FerryCat</a>
+              <span data-i18n="zh">基于 MCP 与 SQLite WAL 状态机的跨宿主 AI Agent 评审总线</span>
+              <span data-i18n="en">Contract-driven cross-host AI agent review bus over MCP and SQLite WAL</span>
+            </li>
+            <li>
+              <a href="https://guobug.github.io/metaphysics-tools/index.html#" target="_blank" rel="noopener noreferrer">Metaphysics Tools</a>
+              <span data-i18n="zh">八字、六爻、紫微与周易确定性算法建模实验</span>
+              <span data-i18n="en">Deterministic algorithm modeling for classical Chinese systems</span>
+            </li>
+            <li>
+              <a href="https://github.com/GuoBug/kindle-weather-station" target="_blank" rel="noopener noreferrer">Kindle Weather Station</a>
+              <span data-i18n="zh">电子墨水屏 7 段数码管桌面气象时钟</span>
+              <span data-i18n="en">E-Ink 7-segment desktop weather and clock station</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="dialog-group">
+          <h3 class="dialog-subhead">
+            <span data-i18n="zh">关键履历</span>
+            <span data-i18n="en">Selected Track Record</span>
+          </h3>
+          <ul class="dialog-list">
+            <li>
+              <strong>Miaoawu Tech Studio</strong>
+              <span data-i18n="zh">2024.09 至今 · 联合创始人 / 技术产品负责人 · AI Agentic Workflow</span>
+              <span data-i18n="en">2024.09 - Present · Co-founder / Tech Product Lead · AI Agentic Workflows</span>
+            </li>
+            <li>
+              <strong>JiHu (GitLab)</strong>
+              <span data-i18n="zh">2022.02 - 2024.09 · 产品专家 / 中国区 SaaS 与平台产品负责人</span>
+              <span data-i18n="en">2022.02 - 2024.09 · Senior Product Manager / China SaaS &amp; Platform Lead</span>
+            </li>
+            <li>
+              <strong>Bilibili</strong>
+              <span data-i18n="zh">2016.09 - 2018.03 · 高级产品经理 · 移动主站架构与高并发商业化增长</span>
+              <span data-i18n="en">2016.09 - 2018.03 · Senior Product Manager · Mobile Web Architecture &amp; Growth</span>
+            </li>
+            <li>
+              <strong>Ctrip</strong>
+              <span data-i18n="zh">2014.03 - 2016.03 · 产品经理 · Deep Linking 路由重构与营销平台</span>
+              <span data-i18n="en">2014.03 - 2016.03 · Product Manager · Deep Linking &amp; Marketing APIs</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="dialog-footer-links">
+          <a href="../../posts/">
+            <span data-i18n="zh">进入完整技术专栏</span>
+            <span data-i18n="en">Read All Technical Essays</span>
+          </a>
+          <a href="../../index.html">
+            <span data-i18n="zh">返回当前生产首页</span>
+            <span data-i18n="en">View Production Homepage</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Contact & Machine Context -->
+  <dialog id="dialog-contact" class="site-dialog">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h2 class="dialog-title">
+          <span data-i18n="zh">联系 Guo Qiang (GuoBug)</span>
+          <span data-i18n="en">Contact Guo Qiang (GuoBug)</span>
+        </h2>
+        <button type="button" class="dialog-close" data-close-modal aria-label="Close">✕</button>
+      </div>
+      <div class="dialog-body">
+        <p class="dialog-intro">
+          <span data-i18n="zh">Product Engineer，做平台工程也做业务增长。目前专注 AI 工作流编排、DAG 状态机与确定性系统架构。</span>
+          <span data-i18n="en">Product Engineer blending platform engineering and product growth. Currently focused on AI workflow orchestration, DAG state machines, and deterministic systems.</span>
+        </p>
+        <ul class="dialog-list">
+          <li><a href="mailto:gu0bug0@gmail.com">gu0bug0@gmail.com</a><span>Direct Email</span></li>
+          <li><a href="https://github.com/GuoBug" target="_blank" rel="noopener noreferrer">github.com/GuoBug</a><span>Open Source</span></li>
+          <li><a href="https://dev.to/guobug" target="_blank" rel="noopener noreferrer">dev.to/guobug</a><span>English Technical Articles</span></li>
+          <li><a href="https://guobug.github.io/llms.txt" target="_blank" rel="noopener noreferrer">llms.txt</a><span>LLM Context Protocol</span></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
