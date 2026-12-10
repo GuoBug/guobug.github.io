@@ -468,6 +468,133 @@ html[data-lang="en"] [data-i18n="zh"] {
   letter-spacing: 0.02em;
 }
 
+.neo-tag-link {
+  text-decoration: none;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.neo-tag-link:hover {
+  background: var(--accent);
+  color: var(--fg);
+  transform: translate(-1px, -1px);
+}
+
+/* Unified Open-Stage Typography + Dark Neo-Brutalist Project Cards (Scenes 3-6) */
+.s-open-content {
+  position: relative;
+  isolation: isolate;
+}
+
+.s-open-content::before {
+  content: "";
+  position: absolute;
+  inset: -4rem -4.5rem;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgba(11, 14, 26, 0.72) 0%,
+    rgba(11, 14, 26, 0.42) 60%,
+    rgba(11, 14, 26, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.s-sub-heading {
+  font-size: clamp(1.5rem, min(2.8vw, 4.2dvh), 2.35rem);
+  margin-bottom: 1.1rem;
+}
+
+.neo-dark-card {
+  background: rgba(11, 14, 26, 0.86);
+  color: #f4f1ea;
+  border: 2px solid #000000;
+  box-shadow: 5px 5px 0 0 #000000, inset 0 0 0 1px rgba(244, 241, 234, 0.14);
+  padding: clamp(1.15rem, 2.2vw, 1.65rem);
+  backdrop-filter: blur(6px);
+}
+
+.neo-dark-title {
+  font-size: clamp(1.28rem, 1.95vw, 1.65rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #f4f1ea;
+}
+
+.neo-dark-sub {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+
+.neo-dark-desc {
+  font-size: 0.9rem;
+  line-height: 1.64;
+  color: #dde1ec;
+  margin-bottom: 1.05rem;
+}
+
+.neo-btn-dark-outline {
+  background: rgba(11, 14, 26, 0.88);
+  color: #f4f1ea;
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0 0 #000000, inset 0 0 0 1px rgba(244, 241, 234, 0.25);
+}
+
+.neo-btn-dark-outline:hover {
+  background: var(--accent);
+  color: var(--fg);
+  box-shadow: 6px 6px 0 0 #000000;
+}
+
+.s-open-actions {
+  margin-top: 1.35rem;
+}
+
+/* Scene 6 Full-Viewport Layout with Subtle Quiet Bottom Footer */
+.overlay-s6-full {
+  inset: 0;
+  pointer-events: none;
+}
+
+.overlay-s6-full.is-visible .s6-main-block,
+.overlay-s6-full.is-visible .s6-quiet-footer {
+  pointer-events: auto;
+}
+
+.s6-main-block {
+  position: absolute;
+  left: clamp(1.25rem, 5.5vw, 5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(86vw, 40rem);
+}
+
+.s6-quiet-footer {
+  position: absolute;
+  left: clamp(1.25rem, 5.5vw, 5rem);
+  right: clamp(3rem, 6vw, 5rem);
+  bottom: clamp(1rem, 2.5dvh, 1.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: rgba(244, 241, 234, 0.56);
+}
+
+.s6-quiet-footer a {
+  color: rgba(244, 241, 234, 0.62);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.s6-quiet-footer a:hover {
+  color: var(--accent);
+}
+
 /* Positioning Anchors for Scenes 2-6 */
 .overlay-center {
   left: 50%;

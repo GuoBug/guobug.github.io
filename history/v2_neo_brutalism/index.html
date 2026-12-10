@@ -1,4 +1,7 @@
-﻿<!DOCTYPE html>
+---
+layout: null
+---
+<!DOCTYPE html>
 <html lang="en" data-lang="en">
 
 <head>
@@ -94,17 +97,16 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="../../assets/style.css">
-    <link rel="stylesheet" href="./hero-parallax.css">
+    <link rel="stylesheet" href="./assets/style.css">
 
     <!-- LLM Context Protocol Auto-Discovery -->
     <link rel="alternate" type="text/markdown" href="https://guobug.github.io/llms.txt" title="LLM Context Protocol">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../../assets/favicon.png">
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
 </head>
 
-<body class="has-25d-hero">
+<body>
     <!-- Parallax Top HUD Progress Indicator -->
     <div class="parallax-hud-progress" id="parallaxHud">
         <div class="hud-progress-bar" id="hudProgressBar"></div>
@@ -120,22 +122,22 @@
     <!-- 1. Sticky Navigation Bar -->
     <nav class="top-nav">
         <div class="container nav-container">
-            <a href="./index.html" class="nav-logo">
-                <img src="../../assets/images/logo.png" alt="Logo" class="nav-logo-img" width="1024" height="1024" >
+            <a href="./" class="nav-logo">
+                <img src="./assets/images/logo.png" alt="Logo" class="nav-logo-img" width="1024" height="1024" >
                 <span>GUOQIANG.PRODUCT</span>
                 <span class="nav-logo-badge">SYSTEM</span>
             </a>
 
             <div class="nav-links">
-                <a href="../../projects.html" class="nav-link">
+                <a href="./projects.html" class="nav-link">
                     <span data-i18n="zh">项目</span>
                     <span data-i18n="en">PROJECTS</span>
                 </a>
-                <a href="../../posts/" class="nav-link">
+                <a href="./posts/" class="nav-link">
                     <span data-i18n="zh">文章</span>
                     <span data-i18n="en">WRITINGS</span>
                 </a>
-                <a href="../../about.html" class="nav-link">
+                <a href="./about.html" class="nav-link">
                     <span data-i18n="zh">关于我</span>
                     <span data-i18n="en">ABOUT ME</span>
                 </a>
@@ -158,50 +160,27 @@
     <!-- Mobile Drawer -->
     <div class="mobile-nav-drawer" id="mobileNavDrawer">
         <ul class="mobile-nav-list">
-            <li><a href="../../projects.html"><span data-i18n="zh">项目</span><span data-i18n="en">PROJECTS</span></a></li>
-            <li><a href="../../posts/"><span data-i18n="zh">文章</span><span data-i18n="en">WRITINGS</span></a></li>
-            <li><a href="../../about.html"><span data-i18n="zh">关于我</span><span data-i18n="en">ABOUT ME</span></a></li>
+            <li><a href="./projects.html"><span data-i18n="zh">项目</span><span data-i18n="en">PROJECTS</span></a></li>
+            <li><a href="./posts/"><span data-i18n="zh">文章</span><span data-i18n="en">WRITINGS</span></a></li>
+            <li><a href="./about.html"><span data-i18n="zh">关于我</span><span data-i18n="en">ABOUT ME</span></a></li>
         </ul>
     </div>
 
     <!-- 2. Hero Section: Personal Profile & Positioning -->
-        <!-- 2. Opening 100dvh 2.5D Impasto Parallax Hero (Scheme 1) -->
-    <header class="hero-25d" id="hero-25d">
-        <div class="hero-25d-top-bar">
-            <div class="hero-25d-role-pill">
-                <span data-i18n="zh">PRODUCT ENGINEER · 确定性系统</span>
-                <span data-i18n="en">PRODUCT ENGINEER · DETERMINISTIC SYSTEMS</span>
-            </div>
-            <div class="hero-25d-lang-box">
-                <button type="button" class="hero-25d-lang-btn" data-lang-btn="zh">中文</button>
-                <button type="button" class="hero-25d-lang-btn" data-lang-btn="en">EN</button>
-            </div>
-        </div>
-
-        <div class="hero-25d-frame">
-            <img class="hero-25d-layer hero-25d-scene" src="../parallax/assets/layers/s1-scene.webp" alt="Midnight valley with luminous cyan rails leading to an amber horizon beacon" width="3840" height="2160">
-            <div class="hero-25d-title-wrap">
-                <h1 class="hero-25d-title">GUO QIANG</h1>
-            </div>
-            <img class="hero-25d-layer hero-25d-mid" src="../parallax/assets/layers/s1-mid.webp" alt="Dark steel rail junction monolith and lone observer silhouette" width="3840" height="2160">
-            <img class="hero-25d-layer hero-25d-near" src="../parallax/assets/layers/near-aperture.webp" alt="Industrial steel bridge girders framing outer viewport edges" width="3840" height="2160">
-        </div>
-
-        <div class="hero-25d-bottom-cta">
-            <div class="hero-25d-tagline">
-                <span data-i18n="zh">用确定性铁轨，驯服概率模型 · AI 工作流编排与 DAG 状态机</span>
-                <span data-i18n="en">Deterministic Rails for Probabilistic AI · Workflow Orchestration &amp; DAG Engines</span>
-            </div>
-            <a href="#intro-bio" class="hero-25d-enter-btn" id="hero-enter-btn">
-                <span data-i18n="zh">进入工作空间 ↓</span>
-                <span data-i18n="en">ENTER WORKSPACE ↓</span>
-            </a>
-        </div>
-    </header>
-
-    <!-- Neo-Brutalist Bio & Positioning Band (seamless return to production style) -->
-    <section class="neo-intro-band" id="intro-bio">
+    <header class="hero-section parallax-hero" id="hero">
         <div class="container">
+            <div class="hero-main-title-wrap parallax-layer" data-depth="0.12">
+                <h1 class="hero-title">Guo Qiang</h1>
+                <div class="hero-avatar">
+                    <img src="./assets/images/logo.png" alt="Guo Qiang Logo" class="hero-avatar-img" width="1024" height="1024" >
+                </div>
+            </div>
+
+            <div class="hero-subtitle-tag parallax-layer" data-depth="0.10">
+                <span data-i18n="zh">Product Engineer · 确定性系统 · AI 工作流编排</span>
+                <span data-i18n="en">Product Engineer · Deterministic Systems · AI Workflow Orchestration</span>
+            </div>
+
             <div class="hero-bio parallax-layer" data-depth="0.06">
                 <div data-i18n="zh">
                     <p>
@@ -335,7 +314,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </header>
 
     <!-- Marquee Banner 1 (Accent Reverse + Parallax + Sticky) -->
     <div class="marquee-wrapper reverse parallax-marquee sticky-banner" data-speed="1.2">
@@ -362,7 +341,7 @@
             <div class="featured-project-card">
                 <div class="featured-project-media">
                     <div class="featured-project-badge">FLAGSHIP · CORE PROJECT</div>
-                    <img src="../../assets/images/ai-prompt-orchestrator-cover.jpg" alt="PatchCat Workflow Canvas Cover" width="1376" height="768" loading="lazy" decoding="async" >
+                    <img src="./assets/images/ai-prompt-orchestrator-cover.jpg" alt="PatchCat Workflow Canvas Cover" width="1376" height="768" loading="lazy" decoding="async" >
                 </div>
                 <div class="featured-project-content">
                     <div>
@@ -401,7 +380,7 @@
                         <a href="https://github.com/GuoBug/PatchCat" target="_blank" rel="noopener noreferrer" class="featured-btn featured-btn-secondary">
                             <span>GITHUB REPO ↗</span>
                         </a>
-                        <a href="../../projects.html" class="featured-btn featured-btn-secondary">
+                        <a href="./projects.html" class="featured-btn featured-btn-secondary">
                             <span data-i18n="zh">架构与实验矩阵 ↗</span>
                             <span data-i18n="en">ARCHITECTURE MATRIX ↗</span>
                         </a>
@@ -413,7 +392,7 @@
             <div class="featured-project-card">
                 <div class="featured-project-media">
                     <div class="featured-project-badge">FLAGSHIP · CORE PROJECT</div>
-                    <img src="../../assets/images/ferrycat-cover.jpg" alt="FerryCat Cross-Host Agent Review Bus Cover" width="1376" height="768" loading="lazy" decoding="async">
+                    <img src="./assets/images/ferrycat-cover.jpg" alt="FerryCat Cross-Host Agent Review Bus Cover" width="1376" height="768" loading="lazy" decoding="async">
                 </div>
                 <div class="featured-project-content">
                     <div>
@@ -447,7 +426,7 @@
                         <a href="https://github.com/GuoBug/FerryCat" target="_blank" rel="noopener noreferrer" class="featured-btn featured-btn-primary">
                             <span>GITHUB REPO ↗</span>
                         </a>
-                        <a href="../../posts/2026/10/22/why-we-built-ferrycat-cross-host-agent-review-bus/" class="featured-btn featured-btn-secondary">
+                        <a href="./posts/2026/10/22/why-we-built-ferrycat-cross-host-agent-review-bus/" class="featured-btn featured-btn-secondary">
                             <span data-i18n="zh">架构长文 📖</span>
                             <span data-i18n="en">ARCHITECTURE ESSAY 📖</span>
                         </a>
@@ -461,7 +440,7 @@
                     <div>
                         <h3 style="font-size: 1.5rem; font-weight: 800; text-transform: uppercase;">Creative Labs &amp; Hardware</h3>
                     </div>
-                    <a href="../../projects.html" class="view-all-link">
+                    <a href="./projects.html" class="view-all-link">
                         <span data-i18n="zh">查看所有项目与实验工坊</span>
                         <span data-i18n="en">VIEW ALL PROJECTS &amp; LABS</span>
                         ↗
@@ -474,7 +453,7 @@
                 <a href="https://guobug.github.io/metaphysics-tools/index.html#" target="_blank" rel="noopener noreferrer" class="vibe-card parallax-card">
                     <div class="vibe-card-badge">ONLINE ↗</div>
                     <div class="vibe-card-bg">
-                        <img src="../../assets/images/metaphysics-tools-cover.jpg" alt="Metaphysics Tools Cover" class="vibe-card-img" width="1376" height="768" loading="lazy" decoding="async" >
+                        <img src="./assets/images/metaphysics-tools-cover.jpg" alt="Metaphysics Tools Cover" class="vibe-card-img" width="1376" height="768" loading="lazy" decoding="async" >
                     </div>
                     <div class="vibe-card-footer">
                         <div class="vibe-card-title">
@@ -493,7 +472,7 @@
                 <a href="https://github.com/GuoBug/kindle-weather-station" target="_blank" rel="noopener noreferrer" class="vibe-card parallax-card">
                     <div class="vibe-card-badge">GITHUB ↗</div>
                     <div class="vibe-card-bg">
-                        <img src="../../assets/images/kindle-weather-station-cover.jpg" alt="Kindle Weather Station Cover" class="vibe-card-img" width="1376" height="768" loading="lazy" decoding="async" >
+                        <img src="./assets/images/kindle-weather-station-cover.jpg" alt="Kindle Weather Station Cover" class="vibe-card-img" width="1376" height="768" loading="lazy" decoding="async" >
                     </div>
                     <div class="vibe-card-footer">
                         <div class="vibe-card-title">
@@ -527,7 +506,7 @@
                     <h2 class="section-title">Writings</h2>
                 </div>
                 <div>
-                    <a href="../../posts/" class="view-all-link">
+                    <a href="./posts/" class="view-all-link">
                         <span data-i18n="zh">查看所有文章归档</span>
                         <span data-i18n="en">VIEW ALL POSTS</span>
                         ↗
@@ -536,86 +515,36 @@
             </div>
 
             <div class="writings-grid">
-                                <a href="../../posts/" class="writing-card">
+                {% for post in site.posts limit: 4 %}
+                <a href="{{ post.url | relative_url }}" class="writing-card">
                     <div>
                         <div class="writing-card-header">
-                            <span class="writing-pub-tag">Architecture</span>
-                            <span class="writing-date">2026-12-01</span>
+                            <span class="writing-pub-tag">{% if post.pub_tag %}{{ post.pub_tag }}{% elsif post.categories %}{{ post.categories.first }}{% else %}Article{% endif %}</span>
+                            <span class="writing-date">{{ post.date | date: "%Y-%m-%d" }}</span>
                         </div>
                         <h3 class="writing-title">
-                            <span data-i18n="zh">零写入提案：git apply 差异审计与 Worktree 隔离</span>
-                            <span data-i18n="en">Zero-Write Proposals: git apply Differential Audit &amp; Worktree Isolation</span>
+                            {% if post.title_en %}
+                            <span data-i18n="zh">{{ post.title }}</span>
+                            <span data-i18n="en">{{ post.title_en }}</span>
+                            {% else %}
+                            {{ post.title }}
+                            {% endif %}
                         </h3>
                         <p class="writing-excerpt">
-                            <span data-i18n="zh">拆解 AI Agent 代码修改的确定性隔离边界，如何通过只读提案与 Worktree 沙箱避免污染主工作区。</span>
-                            <span data-i18n="en">Designing deterministic isolation boundaries for AI code proposals using git apply audits and worktree sandboxes.</span>
+                            {% if post.summary_en %}
+                            <span data-i18n="zh">{{ post.summary | default: post.excerpt | strip_html }}</span>
+                            <span data-i18n="en">{{ post.summary_en }}</span>
+                            {% else %}
+                            {{ post.summary | default: post.excerpt | strip_html | truncatewords: 25 }}
+                            {% endif %}
                         </p>
                     </div>
                     <div class="writing-card-footer">
-                        <span>Dec 01, 2026</span>
+                        <span>{% if post.read_time %}{{ post.read_time }}{% else %}{{ post.date | date: "%b %d, %Y" }}{% endif %}</span>
                         <span>READ ARTICLE ↗</span>
                     </div>
                 </a>
-                <a href="../../posts/" class="writing-card">
-                    <div>
-                        <div class="writing-card-header">
-                            <span class="writing-pub-tag">Product</span>
-                            <span class="writing-date">2026-11-23</span>
-                        </div>
-                        <h3 class="writing-title">
-                            <span data-i18n="zh">面向日常 AI 用户的 EdgeCat 通俗拆解</span>
-                            <span data-i18n="en">EdgeCat Explained for Everyday AI Users</span>
-                        </h3>
-                        <p class="writing-excerpt">
-                            <span data-i18n="zh">从真实用户视角讲解本地优先与低门槛 AI 工作流编排的设计取舍。</span>
-                            <span data-i18n="en">Explaining local-first, low-friction AI workflow orchestration trade-offs from an everyday user perspective.</span>
-                        </p>
-                    </div>
-                    <div class="writing-card-footer">
-                        <span>Nov 23, 2026</span>
-                        <span>READ ARTICLE ↗</span>
-                    </div>
-                </a>
-                <a href="../../posts/" class="writing-card">
-                    <div>
-                        <div class="writing-card-header">
-                            <span class="writing-pub-tag">SaaS</span>
-                            <span class="writing-date">2026-11-18</span>
-                        </div>
-                        <h3 class="writing-title">
-                            <span data-i18n="zh">大规模信任与安全：构建企业级 SaaS 合规体系的实战复盘</span>
-                            <span data-i18n="en">Trust and Safety at Scale: Lessons from Building SaaS Compliance</span>
-                        </h3>
-                        <p class="writing-excerpt">
-                            <span data-i18n="zh">复盘企业级 SaaS 权限治理、审计日志与安全边界的架构实践。</span>
-                            <span data-i18n="en">Architectural lessons from building enterprise SaaS governance, audit trails, and security boundaries.</span>
-                        </p>
-                    </div>
-                    <div class="writing-card-footer">
-                        <span>Nov 18, 2026</span>
-                        <span>READ ARTICLE ↗</span>
-                    </div>
-                </a>
-                <a href="../../posts/" class="writing-card">
-                    <div>
-                        <div class="writing-card-header">
-                            <span class="writing-pub-tag">DAG Engine</span>
-                            <span class="writing-date">2026-11-17</span>
-                        </div>
-                        <h3 class="writing-title">
-                            <span data-i18n="zh">可视化工作流引擎中的 Agent 节点与工具调用契约</span>
-                            <span data-i18n="en">Agent Nodes and Tool Calling in Visual Workflow Engines</span>
-                        </h3>
-                        <p class="writing-excerpt">
-                            <span data-i18n="zh">如何在 DAG 状态机中约束 Agent 工具调用的环路死锁、超时与结构化输出契约。</span>
-                            <span data-i18n="en">Bounding tool-calling agents inside DAG state machines with deadlock guards and structured output contracts.</span>
-                        </p>
-                    </div>
-                    <div class="writing-card-footer">
-                        <span>Nov 17, 2026</span>
-                        <span>READ ARTICLE ↗</span>
-                    </div>
-                </a>
+                {% endfor %}
             </div>
         </div>
     </section>
@@ -857,9 +786,7 @@
     </footer>
 
     <!-- Client Script -->
-    <script src="../../assets/app.js"></script>
-    <script src="./hero-parallax.js"></script>
+    <script src="./assets/app.js"></script>
 </body>
 
 </html>
-

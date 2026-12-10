@@ -9,11 +9,31 @@
   const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
   const isReducedMotion = params.get('reducedMotion') === '1' || reducedMotionQuery.matches;
 
-  const htmlEl = document.documentElement;
-  if (paramLang === 'en' || paramLang === 'zh') {
-    htmlEl.setAttribute('data-lang', paramLang);
-    htmlEl.setAttribute('lang', paramLang === 'en' ? 'en' : 'zh-CN');
+  const LANG_STORAGE_KEY = 'guobug_lang';
+  function readStoredLang() {
+    try { return window.localStorage.getItem(LANG_STORAGE_KEY); } catch (_) { return null; }
   }
+  function writeStoredLang(val) {
+    try { window.localStorage.setItem(LANG_STORAGE_KEY, val); } catch (_) {}
+  }
+
+  const htmlEl = document.documentElement;
+  const titleEl = document.querySelector('title');
+  const initialLang = (paramLang === 'en' || paramLang === 'zh')
+    ? paramLang
+    : (readStoredLang() === 'en' || readStoredLang() === 'zh' ? readStoredLang() : (htmlEl.getAttribute('data-lang') || 'zh'));
+
+  function applyLang(lang, persist) {
+    const next = lang === 'en' ? 'en' : 'zh';
+    htmlEl.setAttribute('data-lang', next);
+    htmlEl.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+    if (titleEl) {
+      const t = titleEl.getAttribute(next === 'en' ? 'data-title-en' : 'data-title-zh');
+      if (t) document.title = t;
+    }
+    if (persist) writeStoredLang(next);
+  }
+  applyLang(initialLang, false);
 
   const loader = document.getElementById('stage-loader');
   const navDynamic = document.getElementById('nav-dynamic');
@@ -198,7 +218,7 @@
         s.overlay.style.opacity = op.toFixed(3);
         s.overlay.classList.toggle('is-visible', op > 0.25);
 
-        if (s.idx === 0) {
+        if (s.idx === 0 || s.idx === 5) {
           s.overlay.style.transform = 'none';
         } else if (s.idx === 1 || s.idx === 4) {
           s.overlay.style.transform = isMobile
@@ -273,9 +293,7 @@
   }
   langBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const next = btn.getAttribute('data-lang-btn');
-      htmlEl.setAttribute('data-lang', next);
-      htmlEl.setAttribute('lang', next === 'en' ? 'en' : 'zh-CN');
+      applyLang(btn.getAttribute('data-lang-btn'), true);
       syncLangUI();
     });
   });
