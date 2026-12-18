@@ -29,7 +29,7 @@ curl -fsSL https://guobug.github.io/llms.txt
 # 2. Fetch this complete standalone contract & Problem/Solution/Outcome archive
 curl -fsSL https://guobug.github.io/llms-full.txt
 
-# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 85 posts)
+# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 86 posts)
 curl -fsSL https://guobug.github.io/sitemap.xml
 
 # 4. Fetch standalone machine-readable author profile (EN or ZH)
@@ -43,7 +43,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 ### Which Primitive to Use When
 - Need compact system-prompt context (~2,000 tokens) or route index -> fetch `/llms.txt`.
 - Need exact client JS constants, Liquid asset-loading predicates, SRI hashes, error remediation rules, non-goals, or Problem/Solution/Outcome evidence -> fetch `/llms-full.txt`.
-- Need exact URL list and timestamps for all 85 posts (2013-06-07 to 2026-12-01) -> fetch `/sitemap.xml`.
+- Need exact URL list and timestamps for all 86 posts (2013-06-07 to 2026-12-18) -> fetch `/sitemap.xml`.
 - Need structured author biography, career trajectory, or ATS competency matrix -> fetch `/about/index-en.md` (EN) or `/about/index.md` (ZH).
 - Need browser-rendered UI with explicit locale or pagination state -> request `/?lang=en|zh` or `/posts/?page=1..8&lang=en|zh`.
 - Need search-engine notification after merging changes to `main` -> rely on `.github/workflows/indexnow.yml` (or run `.github/scripts/trigger_indexnow.py` manually).
@@ -56,8 +56,8 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 - Site generator: GitHub Pages Jekyll (`markdown: kramdown`, `permalink: /posts/:year/:month/:day/:title/`, `future: true`, `timezone: Asia/Shanghai`).
 - Enabled Jekyll plugins: `jekyll-seo-tag`.
 - Excluded from Jekyll output (not published to HTTP origin): `history`, `preview`, `devto`, `README.md`, `README_zh.md`.
-- Corpus inventory: 85 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-01 (82 with `title_en`, 70 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
-- Active `series` collections (13 total):
+- Corpus inventory: 86 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-18 (83 with `title_en`, 71 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
+- Active `series` collections (14 total):
   - `PatchCat · AI Prompt Flow Orchestrator` (34)
   - `FerryCat · Multi-Agent Contract Orchestration` (8)
   - `FerryCat · Cross-Host AI Contract Bus` (1)
@@ -71,6 +71,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
   - `Product Engineering & Deterministic Architecture` (1)
   - `Solo Product Engineering · Modern Playbook` (1)
   - `Enterprise Systems & Platform Governance` (1)
+  - `Tech & Internet Essays` (1)
 
 ### 2.2 Client-Side State Machines (`assets/app.js`, 922 lines, strict IIFE, zero runtime dependencies)
 1. **Bilingual Locale State Machine**:
@@ -624,6 +625,13 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 
 - [Boss 直聘 AI 产品的深度拆解与战略思考](https://guobug.github.io/posts/2026/08/17/zhipin-ai-product-analysis/)
   - Analysis of conversational AI matching, intent recognition, and bilateral marketplace dynamics.
+
+### Tech & Internet Essays
+
+- [再见，安娜的档案：千禧年的互联网结束了](https://guobug.github.io/posts/2026/12/18/goodbye-annas-archive-the-end-of-millennium-internet/)
+  - **Problem**: On December 16, 2026, shadow library Anna's Archive went offline with a plain farewell notice after losing server access following a year of legal pressure ($322M Spotify default judgment, $19.5M book-publisher judgment), marking the closure of another low-friction public knowledge index four years after Z-Library's 2022 takedown.
+  - **Analysis**: Contrasts the millennium internet's unwritten sharing ethos—Calibre/Kindle reading workflows, private-tracker BitTorrent seeding etiquette, and Aaron Swartz's 2008 *Guerilla Open Access Manifesto* ("sharing isn't immoral—it's a moral imperative")—against the 2025 *Kadrey v. Meta* court filings revealing large-scale torrent scraping (81.7 TB from Anna's Archive, 80.6 TB from LibGen) paired with deliberate anti-seeding scripts to avoid upload liability.
+  - **Outcome**: Frames the shift beyond nostalgia for free downloads as a structural degradation of open knowledge infrastructure: while AI tools accelerate synthesized answers, ordinary readers are losing direct access to primary-source bookshelves as open indexes contract into metered, closed walled gardens.
 
 ### Community Governance & Product Engineering
 
