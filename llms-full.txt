@@ -29,7 +29,7 @@ curl -fsSL https://guobug.github.io/llms.txt
 # 2. Fetch this complete standalone contract & Problem/Solution/Outcome archive
 curl -fsSL https://guobug.github.io/llms-full.txt
 
-# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 86 posts)
+# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 87 posts)
 curl -fsSL https://guobug.github.io/sitemap.xml
 
 # 4. Fetch standalone machine-readable author profile (EN or ZH)
@@ -43,7 +43,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 ### Which Primitive to Use When
 - Need compact system-prompt context (~2,000 tokens) or route index -> fetch `/llms.txt`.
 - Need exact client JS constants, Liquid asset-loading predicates, SRI hashes, error remediation rules, non-goals, or Problem/Solution/Outcome evidence -> fetch `/llms-full.txt`.
-- Need exact URL list and timestamps for all 86 posts (2013-06-07 to 2026-12-18) -> fetch `/sitemap.xml`.
+- Need exact URL list and timestamps for all 87 posts (2013-06-07 to 2026-12-18) -> fetch `/sitemap.xml`.
 - Need structured author biography, career trajectory, or ATS competency matrix -> fetch `/about/index-en.md` (EN) or `/about/index.md` (ZH).
 - Need browser-rendered UI with explicit locale or pagination state -> request `/?lang=en|zh` or `/posts/?page=1..8&lang=en|zh`.
 - Need search-engine notification after merging changes to `main` -> rely on `.github/workflows/indexnow.yml` (or run `.github/scripts/trigger_indexnow.py` manually).
@@ -56,8 +56,8 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 - Site generator: GitHub Pages Jekyll (`markdown: kramdown`, `permalink: /posts/:year/:month/:day/:title/`, `future: true`, `timezone: Asia/Shanghai`).
 - Enabled Jekyll plugins: `jekyll-seo-tag`.
 - Excluded from Jekyll output (not published to HTTP origin): `history`, `preview`, `devto`, `README.md`, `README_zh.md`.
-- Corpus inventory: 86 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-18 (83 with `title_en`, 71 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
-- Active `series` collections (14 total):
+- Corpus inventory: 87 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-18 (84 with `title_en`, 72 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
+- Active `series` collections (15 total):
   - `PatchCat · AI Prompt Flow Orchestrator` (34)
   - `FerryCat · Multi-Agent Contract Orchestration` (8)
   - `FerryCat · Cross-Host AI Contract Bus` (1)
@@ -72,6 +72,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
   - `Solo Product Engineering · Modern Playbook` (1)
   - `Enterprise Systems & Platform Governance` (1)
   - `Tech & Internet Essays` (1)
+  - `Tech & AI Translations` (1)
 
 ### 2.2 Client-Side State Machines (`assets/app.js`, 922 lines, strict IIFE, zero runtime dependencies)
 1. **Bilingual Locale State Machine**:
@@ -625,6 +626,12 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 
 - [Boss 直聘 AI 产品的深度拆解与战略思考](https://guobug.github.io/posts/2026/08/17/zhipin-ai-product-analysis/)
   - Analysis of conversational AI matching, intent recognition, and bilateral marketplace dynamics.
+
+### Tech & AI Translations
+
+- [【译文】Anthropic 经济指数报告：暗流（Undercurrents）](https://guobug.github.io/posts/2026/12/18/anthropic-economic-index-report-undercurrents-zh/)
+  - **Source**: Chinese translation of Anthropic's *Anthropic Economic Index report: Undercurrents* (December 15, 2026; Russell Legate-Yang et al.; original at https://www.anthropic.com/research/economic-index-december-2026-report).
+  - **Scope**: Full text and all 27 footnotes covering US labor productivity acceleration in AI-exposed industries (+6 percentage points/year faster in the top quartile since 2025; cautious AI contribution estimate of 0.3–1 pp/year), flat aggregate unemployment and hourly pay differentials, Claude user productivity surveys (73% -> 84% high gain; 36% -> 44% autonomous task share), ~20% drop in four-year US computing major enrollments since 2024, and emerging agentic/creative automation trends.
 
 ### Tech & Internet Essays
 
