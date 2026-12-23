@@ -309,7 +309,7 @@
     if (e.target === dialogResume) dialogResume.close();
   });
 
-  // Boot Gate
+  // Boot Gate (bounded timeouts ensure crawlers and slow networks never stall on the loader curtain)
   function waitForBeatZero() {
     const imgs = Array.from(scenes[0].el.querySelectorAll('img'));
     const ps = imgs.map((img) => {
@@ -317,10 +317,12 @@
       return new Promise((resolve) => {
         img.addEventListener('load', resolve, { once: true });
         img.addEventListener('error', resolve, { once: true });
-        setTimeout(resolve, 4000);
+        setTimeout(resolve, 1200);
       });
     });
-    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    const fontsReady = document.fonts
+      ? Promise.race([document.fonts.ready, new Promise((resolve) => setTimeout(resolve, 800))])
+      : Promise.resolve();
     return Promise.all([...ps, fontsReady]);
   }
 

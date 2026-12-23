@@ -63,8 +63,8 @@ python .github/scripts/trigger_indexnow.py
 ### 3. Client-Side State Machines (`assets/app.js`, 922 lines, zero dependencies)
 - **Bilingual State Machine**:
   - Resolution precedence: `URL ?lang` > `localStorage['guobug_lang']` > `DEFAULT_LANG = 'en'`.
-  - Normalization: `lang === 'zh' ? 'zh' : 'en'`. Mutates `html[data-lang]` and `html[lang]` (`zh-CN` or `en`); CSS hides non-active `[data-i18n]` spans via `display: none !important`.
-  - Side effects: persists to `localStorage` (wrapped in `try/catch`; silent session-only fallback if storage is blocked), calls `history.replaceState` to sync `?lang=`, and rewrites all same-origin relative `a[href]` links (skipping `http(s):`, `mailto:`, `tel:`, `#`, `javascript:`).
+  - Normalization: `lang === 'zh' ? 'zh' : 'en'`. Mutates `html[data-lang]` (and preserves server-rendered `<html lang>` on article pages unless explicitly switched by user); CSS hides non-active `[data-i18n]` spans via `display: none !important`.
+  - Side effects: preserves clean canonical URLs and internal links on initial default load (no automatic `?lang=en` `replaceState` or link rewriting for crawlers); persists to `localStorage` and syncs `?lang=zh` only on explicit user language switch or `?lang=` override.
 - **Archive Pagination State Machine (`#postsArchiveGrid`)**:
   - Reads `data-per-page="12"` (`totalPages = Math.ceil(cards.length / 12)` = 8 pages for 87 posts).
   - Parses `?page=N`, clamps valid integers to `[1, totalPages]`, falls back to `1` on invalid/missing values, deletes `?page` on page 1, toggles `.page-hidden`, and syncs browser history via `history.pushState` / `popstate`.

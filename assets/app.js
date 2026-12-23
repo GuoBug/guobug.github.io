@@ -177,7 +177,11 @@
             try {
                 var url = new URL(link.href, window.location.href);
                 if (url.origin === window.location.origin) {
-                    url.searchParams.set('lang', activeLang);
+                    if (activeLang === DEFAULT_LANG) {
+                        url.searchParams.delete('lang');
+                    } else {
+                        url.searchParams.set('lang', activeLang);
+                    }
                     link.href = url.pathname + url.search + url.hash;
                 }
             } catch (e) {
@@ -186,13 +190,21 @@
         });
     }
 
-    function setLanguage(lang, updateUrl) {
-        if (updateUrl === undefined) updateUrl = true;
+    var isArticlePage = Boolean(document.querySelector('.medium-article-page'));
+
+    function setLanguage(lang, updateUrl, isUserAction) {
+        if (updateUrl === undefined) updateUrl = false;
+        if (isUserAction === undefined) isUserAction = false;
         var activeLang = normalizeLang(lang);
 
         document.documentElement.setAttribute('data-lang', activeLang);
-        document.documentElement.setAttribute('lang', activeLang === 'zh' ? 'zh-CN' : 'en');
-        writeStoredLang(activeLang);
+        // 文章页保留服务端按正文语种输出的 <html lang="zh-CN|en">，避免默认英文覆盖中文博文语种信号
+        if (!isArticlePage || isUserAction) {
+            document.documentElement.setAttribute('lang', activeLang === 'zh' ? 'zh-CN' : 'en');
+        }
+        if (isUserAction) {
+            writeStoredLang(activeLang);
+        }
 
         toNodeArray(document.querySelectorAll('.lang-btn')).forEach(function (btn) {
             var matched = btn.getAttribute('data-lang-btn') === activeLang;
@@ -205,34 +217,42 @@
 
         updateDocumentTitle(activeLang);
 
+        // 仅在用户主动切换语言或 URL 已显式携带 ?lang 时同步地址栏，绝不在默认首次访问时篡改规范 URL
         if (updateUrl && window.history && window.history.replaceState) {
             try {
                 var url = new URL(window.location.href);
-                url.searchParams.set('lang', activeLang);
+                if (activeLang === DEFAULT_LANG) {
+                    url.searchParams.delete('lang');
+                } else {
+                    url.searchParams.set('lang', activeLang);
+                }
                 window.history.replaceState(null, '', url.pathname + url.search + url.hash);
             } catch (e) {
                 /* 不支持 replaceState 时跳过 URL 同步 */
             }
         }
 
-        syncInternalLinks(activeLang);
+        // 仅在存在显式语言覆盖（非默认语种或 URL 参数）时才同步站内链接，避免把全站规范内链污染为 ?lang=en
+        if (isUserAction || getUrlLang() || activeLang !== DEFAULT_LANG) {
+            syncInternalLinks(activeLang);
+        }
     }
 
     toNodeArray(document.querySelectorAll('.lang-btn')).forEach(function (btn) {
         btn.addEventListener('click', function () {
-            setLanguage(this.getAttribute('data-lang-btn'), true);
+            setLanguage(this.getAttribute('data-lang-btn'), true, true);
         });
     });
 
     window.addEventListener('popstate', function () {
         var urlLang = getUrlLang();
         if (urlLang && urlLang !== document.documentElement.getAttribute('data-lang')) {
-            setLanguage(urlLang, false);
+            setLanguage(urlLang, false, false);
         }
     });
 
-    // 初始化优先级：URL 参数 > localStorage > 默认英文
-    setLanguage(getUrlLang() || readStoredLang() || DEFAULT_LANG, true);
+    // 初始化优先级：URL 参数 > localStorage > 默认英文（首次无参访问保持规范 URL 与干净内链）
+    setLanguage(getUrlLang() || readStoredLang() || DEFAULT_LANG, false, false);
 
     /* ======================================================================
        4. 移动端抽屉导航
