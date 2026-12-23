@@ -1,6 +1,6 @@
 # guobug.github.io (Guo Qiang / GuoBug) — Full Machine Context & Runtime Contract
 
-> Standalone contract-style specification for the guobug.github.io static Jekyll + GitHub Pages workspace, client-side bilingual/pagination/scroll runtime, automated IndexNow CI push pipeline, GEO discovery layer, and expanded 85-post engineering archive (Problem / Solution / Outcome) by Guo Qiang (GuoBug).
+> Standalone contract-style specification for the guobug.github.io static Jekyll + GitHub Pages workspace, client-side bilingual/pagination/scroll runtime, automated IndexNow CI push pipeline, GEO discovery layer, and expanded 88-post engineering archive (Problem / Solution / Outcome) by Guo Qiang (GuoBug).
 
 - Author: Guo Qiang (GuoBug) · Product Engineer / AI Product Manager (Agent Runtime & Workflow Systems)
 - Canonical Origin: https://guobug.github.io
@@ -29,7 +29,7 @@ curl -fsSL https://guobug.github.io/llms.txt
 # 2. Fetch this complete standalone contract & Problem/Solution/Outcome archive
 curl -fsSL https://guobug.github.io/llms-full.txt
 
-# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 87 posts)
+# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 88 posts)
 curl -fsSL https://guobug.github.io/sitemap.xml
 
 # 4. Fetch standalone machine-readable author profile (EN or ZH)
@@ -43,7 +43,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 ### Which Primitive to Use When
 - Need compact system-prompt context (~2,000 tokens) or route index -> fetch `/llms.txt`.
 - Need exact client JS constants, Liquid asset-loading predicates, SRI hashes, error remediation rules, non-goals, or Problem/Solution/Outcome evidence -> fetch `/llms-full.txt`.
-- Need exact URL list and timestamps for all 87 posts (2013-06-07 to 2026-12-18) -> fetch `/sitemap.xml`.
+- Need exact URL list and timestamps for all 88 posts (2013-06-07 to 2026-12-23) -> fetch `/sitemap.xml`.
 - Need structured author biography, career trajectory, or ATS competency matrix -> fetch `/about/index-en.md` (EN) or `/about/index.md` (ZH).
 - Need browser-rendered UI with explicit locale or pagination state -> request `/?lang=en|zh` or `/posts/?page=1..8&lang=en|zh`.
 - Need search-engine notification after merging changes to `main` -> rely on `.github/workflows/indexnow.yml` (or run `.github/scripts/trigger_indexnow.py` manually).
@@ -56,7 +56,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 - Site generator: GitHub Pages Jekyll (`markdown: kramdown`, `permalink: /posts/:year/:month/:day/:title/`, `future: true`, `timezone: Asia/Shanghai`).
 - Enabled Jekyll plugins: `jekyll-seo-tag`, `jekyll-feed`.
 - Excluded from Jekyll output (not published to HTTP origin): `history`, `preview`, `devto`, `devto-zero-backend-hybrid-search.md`, `GEMINI.md`, `README.md`, `README_zh.md`.
-- Corpus inventory: 87 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-18 (78 `zh-CN`, 9 `en`, 8 reciprocal bilingual `hreflang` pairs, 65 explicit cover `image` fields, 84 with `title_en`, 72 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
+- Corpus inventory: 88 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-23 (79 `zh-CN`, 9 `en`, 8 reciprocal bilingual `hreflang` pairs, 66 explicit cover `image` fields, 85 with `title_en`, 73 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
 - Active `series` collections (15 total):
   - `PatchCat · AI Prompt Flow Orchestrator` (35)
   - `FerryCat · Multi-Agent Contract Orchestration` (9)
@@ -72,7 +72,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
   - `Solo Product Engineering · Modern Playbook` (1)
   - `Sovereign AI Infrastructure · 三猫架构演进` (1)
   - `Tech & AI Translations` (1)
-  - `Tech & Internet Essays` (1)
+  - `Tech & Internet Essays` (2)
 
 ### 2.2 Client-Side State Machines (`assets/app.js`, 922 lines, strict IIFE, zero runtime dependencies)
 1. **Bilingual Locale State Machine**:
@@ -144,7 +144,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 | Route | Query Params | Side Effects | Notes |
 | :--- | :--- | :--- | :--- |
 | `/` | `?lang=en\|zh` | Client `localStorage` write + `replaceState` | 6-scene 2.5D impasto parallax landing page (`#scene-1`..`#scene-6`, Scene 1 `fetchpriority="high"`, Scenes 2–6 `loading="lazy"`) linking to canonical `/projects.html`, `/posts/`, `/about/`, and flagship essays |
-| `/posts/` | `?page=1..8&lang=en\|zh` | Client `localStorage` + `pushState`/`replaceState` | Renders all 87 `.writing-card` nodes; paginates 12/page in DOM |
+| `/posts/` | `?page=1..8&lang=en\|zh` | Client `localStorage` + `pushState`/`replaceState` | Renders all 88 `.writing-card` nodes; paginates 12/page in DOM |
 | `/posts/:year/:month/:day/:title/` | `?lang=en\|zh` | Client DOM code/table wrapping, lightbox, conditional KaTeX/Mermaid/Prism | Canonical article route (`_layouts/post.html`); dynamic `lang`, `seo_title`, `seo_description`, `hreflang`, `og:image`, conditional `FAQPage` JSON-LD, lazy-loaded non-hero images, and 6 relevance-ranked related posts |
 | `/about/` (alias `/about.html` redirects) | `?lang=en\|zh` | Client `localStorage` + `replaceState` | Canonical URL is `/about/` (`about/index.html`); `about.html` is a `noindex` canonical redirect |
 | `/about/index-en.md`, `/about/index.md` | None | None (pure static Markdown) | Machine-readable EN / ZH profiles |
@@ -636,6 +636,11 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
   - **Scope**: Full text and all 27 footnotes covering US labor productivity acceleration in AI-exposed industries (+6 percentage points/year faster in the top quartile since 2025; cautious AI contribution estimate of 0.3–1 pp/year), flat aggregate unemployment and hourly pay differentials, Claude user productivity surveys (73% -> 84% high gain; 36% -> 44% autonomous task share), ~20% drop in four-year US computing major enrollments since 2024, and emerging agentic/creative automation trends.
 
 ### Tech & Internet Essays
+
+- [2026 AI 改变生活的一年](https://guobug.github.io/posts/2026/12/23/2026-ai-changed-life-annual-review/)
+  - **Problem**: Throughout 2026, real-world private-domain e-commerce operations (Miao Studio) and FDE enterprise consulting repeatedly hit the same bottleneck—not weak model intelligence, but runaway, non-deterministic workflows and manual operational friction.
+  - **Solution**: Shipped the production WeChat Mini Program Miao Membership points system linking Kuaituantuan orders to member redemption, and extracted three open-source projects from real pain points: PatchCat (React/FastAPI DAG prompt orchestrator with Kahn scheduling and self-healing structured output, reaching `v0.4.18`), FerryCat (TypeScript MCP bridge with state machine, Loop Guard, SHA-256 verification, and worktree isolation, reaching `v0.6.0`), and EdgeCat (static Go local-first inference gateway with sliding-window SSE PII rehydration, reaching `v0.2.0`), alongside coursework (NVIDIA diffusion models, Stanford *Probability for AI*).
+  - **Outcome**: Recorded 512 GitHub contributions across 104 active days (peaking in September and October 2026), then made a candid year-end engineering call to pause all three open-source projects as native agent capabilities absorb much of their middleware layer—setting 2027's focus on fewer new experiments, tighter closure, and paid business problems.
 
 - [再见，安娜的档案：千禧年的互联网结束了](https://guobug.github.io/posts/2026/12/18/goodbye-annas-archive-the-end-of-millennium-internet/)
   - **Problem**: On December 16, 2026, shadow library Anna's Archive went offline with a plain farewell notice after losing server access following a year of legal pressure ($322M Spotify default judgment, $19.5M book-publisher judgment), marking the closure of another low-friction public knowledge index four years after Z-Library's 2022 takedown.

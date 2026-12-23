@@ -25,10 +25,10 @@
 # 1. Fetch compact routing & runtime invariants (this file)
 curl -fsSL https://guobug.github.io/llms.txt
 
-# 2. Fetch full contract, error remediation matrix & 87-post Problem/Solution/Outcome archive
+# 2. Fetch full contract, error remediation matrix & 88-post Problem/Solution/Outcome archive
 curl -fsSL https://guobug.github.io/llms-full.txt
 
-# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 87 posts)
+# 3. Enumerate every canonical URL (core pages, profiles, protocol files, 88 posts)
 curl -fsSL https://guobug.github.io/sitemap.xml
 
 # 4. Fetch standalone machine-readable author profile (EN or ZH)
@@ -41,7 +41,7 @@ python .github/scripts/trigger_indexnow.py
 ### Which Primitive to Use When
 - Need system-prompt context, site architecture invariants, or route discovery -> fetch `/llms.txt`.
 - Need exact client JS constants, Liquid asset-loading rules, error remediation, non-goals, or Problem/Solution/Outcome evidence for technical essays -> fetch `/llms-full.txt`.
-- Need exhaustive URL enumeration across all 87 published posts (2013-06-07 to 2026-12-18) -> parse `/sitemap.xml`.
+- Need exhaustive URL enumeration across all 88 published posts (2013-06-07 to 2026-12-23) -> parse `/sitemap.xml`.
 - Need author career history, ATS competency mapping, or contact metadata -> fetch `/about/index-en.md` (English) or `/about/index.md` (Chinese).
 - Need human-rendered UI with language or pagination state -> load `https://guobug.github.io/?lang=en|zh` or `https://guobug.github.io/posts/?page=1..8&lang=en|zh`.
 - Need search-engine re-indexing after modifying posts or protocol files on `main` -> push to `main` (triggers `.github/workflows/indexnow.yml`) or invoke `.github/scripts/trigger_indexnow.py`.
@@ -53,7 +53,7 @@ python .github/scripts/trigger_indexnow.py
 ### 1. Static Build & Permalink Contract (`_config.yml`)
 - Generator: GitHub Pages Jekyll with `markdown: kramdown`, `permalink: /posts/:year/:month/:day/:title/`, `future: true`, `timezone: Asia/Shanghai`, plugins `jekyll-seo-tag` and `jekyll-feed` (generates `/feed.xml`).
 - Build exclusions (not served at HTTP origin; return 404): `history`, `preview`, `devto`, `devto-zero-backend-hybrid-search.md`, `GEMINI.md`, `README.md`, `README_zh.md`.
-- Corpus volume: 87 Markdown posts in `_posts/*.md` (78 `zh-CN`, 9 `en`, 8 reciprocal bilingual `hreflang` pairs, 65 explicit cover `image` fields, 8 `FAQPage` JSON-LD posts with 29 Q&As, 4 legacy stub posts marked `noindex: true`) across 15 `series` collections (35 PatchCat, 9 FerryCat, 5 Product Engineering & Deterministic Architecture, 3 AI Engineering Philosophy, 3 AI-Native Architecture & Paradigms, 2 EdgeCat, 2 GEO, 2 MCP/Deterministic Runtime, plus Sovereign AI, SaaS governance, tech/internet essays, and curated translations).
+- Corpus volume: 88 Markdown posts in `_posts/*.md` (79 `zh-CN`, 9 `en`, 8 reciprocal bilingual `hreflang` pairs, 66 explicit cover `image` fields, 8 `FAQPage` JSON-LD posts with 29 Q&As, 4 legacy stub posts marked `noindex: true`) across 15 `series` collections (35 PatchCat, 9 FerryCat, 5 Product Engineering & Deterministic Architecture, 3 AI Engineering Philosophy, 3 AI-Native Architecture & Paradigms, 2 EdgeCat, 2 GEO, 2 MCP/Deterministic Runtime, plus Sovereign AI, SaaS governance, tech/internet essays, and curated translations).
 
 ### 2. Triple GEO Discovery Redundancy
 1. HTML `<head>` auto-discovery across all layouts and root pages: `<link rel="alternate" type="text/markdown" href="https://guobug.github.io/llms.txt" title="LLM Context Protocol">` and Atom feed `<link rel="alternate" type="application/atom+xml" href="https://guobug.github.io/feed.xml">`. Profile pages additionally emit `<link rel="describedby">` pointers to `/about/index.md` and `/about/index-en.md`.
@@ -66,7 +66,7 @@ python .github/scripts/trigger_indexnow.py
   - Normalization: `lang === 'zh' ? 'zh' : 'en'`. Mutates `html[data-lang]` (and preserves server-rendered `<html lang>` on article pages unless explicitly switched by user); CSS hides non-active `[data-i18n]` spans via `display: none !important`.
   - Side effects: preserves clean canonical URLs and internal links on initial default load (no automatic `?lang=en` `replaceState` or link rewriting for crawlers); persists to `localStorage` and syncs `?lang=zh` only on explicit user language switch or `?lang=` override.
 - **Archive Pagination State Machine (`#postsArchiveGrid`)**:
-  - Reads `data-per-page="12"` (`totalPages = Math.ceil(cards.length / 12)` = 8 pages for 87 posts).
+  - Reads `data-per-page="12"` (`totalPages = Math.ceil(cards.length / 12)` = 8 pages for 88 posts).
   - Parses `?page=N`, clamps valid integers to `[1, totalPages]`, falls back to `1` on invalid/missing values, deletes `?page` on page 1, toggles `.page-hidden`, and syncs browser history via `history.pushState` / `popstate`.
 - **Single-rAF Scroll & Motion Pipeline**:
   - Coalesces scroll elevation (`SCROLL_SHADOW_THRESHOLD = 12`), scroll spy (`SCROLL_SPY_OFFSET = 160`), HUD visibility (`HUD_INDICATOR_THRESHOLD = 90`), mesh drift (`MESH_DRIFT_FACTOR = 0.12`), marquee inertia (`MARQUEE_DAMPING = 0.82`, `MARQUEE_MAX_OFFSET = 200`), and card tilt (`TILT_MAX_DEG = 6`, fine-pointer only).
@@ -77,7 +77,7 @@ python .github/scripts/trigger_indexnow.py
   - **KaTeX 0.16.9** (jsDelivr, SHA-384 SRI pinned): loaded only when `page.math` is truthy or rendered `content` contains `math/tex` or `$$`.
   - **Mermaid 10 ESM** (jsDelivr): loaded only when `page.mermaid` is truthy or `content` contains `language-mermaid` or `class="mermaid"`.
   - **PrismJS 1.29.0 + Autoloader** (cdnjs, SHA-384 SRI pinned): loaded only when `page.highlight` is truthy or `content` contains `highlighter-rouge` or `<pre`.
-- Static build-time SEO & internal linking: outputs per-post `<html lang>`, concise `seo_title` / `seo_description`, reciprocal `hreflang` alternates on bilingual pairs, `og:image` + `twitter:card="summary_large_image"`, `TechArticle` (`image`, `inLanguage`, `wordCount`, `articleSection`) + `BreadcrumbList` + conditional `FAQPage` JSON-LD, links breadcrumb/author slots to `/posts/` and `/about/` (`rel="author"`), lazy-loads non-hero post images via Kramdown IAL, and populates `.medium-more-grid` with 6 relevance-ranked posts (same-series prev/next & pillars -> shared tags/category -> chronological neighbor ring), reaching 100% (87/87) destination coverage with zero orphan posts.
+- Static build-time SEO & internal linking: outputs per-post `<html lang>`, concise `seo_title` / `seo_description`, reciprocal `hreflang` alternates on bilingual pairs, `og:image` + `twitter:card="summary_large_image"`, `TechArticle` (`image`, `inLanguage`, `wordCount`, `articleSection`) + `BreadcrumbList` + conditional `FAQPage` JSON-LD, links breadcrumb/author slots to `/posts/` and `/about/` (`rel="author"`), lazy-loads non-hero post images via Kramdown IAL, and populates `.medium-more-grid` with 6 relevance-ranked posts (same-series prev/next & pillars -> shared tags/category -> chronological neighbor ring), reaching 100% (88/88) destination coverage with zero orphan posts.
 
 ### 5. IndexNow CI Push Pipeline (`.github/workflows/indexnow.yml`)
 - Trigger: `push` to `main` modifying `_posts/**`, `llms.txt`, `llms-full.txt`, `index.html`, `about.html`, `about/index.html`, `projects.html`, `sitemap.xml`, or `workflow_dispatch`.
@@ -91,7 +91,7 @@ python .github/scripts/trigger_indexnow.py
 | Route | Format | Role |
 | :--- | :--- | :--- |
 | `/` | HTML | 6-scene 2.5D impasto parallax landing page (`#scene-1`..`#scene-6`) linking to `/projects.html`, `/posts/`, `/about/`, and flagship essays |
-| `/posts/` | HTML | Full 87-post archive (`_layouts/list.html`, 12/page client pagination via `?page=N`) |
+| `/posts/` | HTML | Full 88-post archive (`_layouts/list.html`, 12/page client pagination via `?page=N`) |
 | `/posts/:year/:month/:day/:title/` | HTML | Individual technical article (`_layouts/post.html`, dynamic `lang`, `hreflang`, `og:image`, `TechArticle` + `BreadcrumbList` + conditional `FAQPage` JSON-LD, 6 semantic/series related posts) |
 | `/about/` | HTML | Canonical bilingual profile, competency matrix, and 2012–Present career timeline (`ProfilePage` JSON-LD; `/about.html` redirects here) |
 | `/about/index-en.md`, `/about/index.md` | Markdown | Standalone machine-readable EN / ZH resumes |
@@ -110,4 +110,4 @@ python .github/scripts/trigger_indexnow.py
 ---
 
 ## Full Specification & Deep Archive
-- Complete runtime constants, front matter schema, error remediation matrix, security boundaries, explicit non-goals, career Problem/Solution/Outcome log, and expanded summaries of all 87 essays: https://guobug.github.io/llms-full.txt
+- Complete runtime constants, front matter schema, error remediation matrix, security boundaries, explicit non-goals, career Problem/Solution/Outcome log, and expanded summaries of all 88 essays: https://guobug.github.io/llms-full.txt
