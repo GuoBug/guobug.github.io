@@ -9,6 +9,7 @@ summary: "深入剖析人机协同中的“众数引力”与隐性平庸茧房�
 summary_en: "Why bleeding-edge LLMs still produce mediocre boilerplate without explicit anchor scales. Exploring Mode Gravity in Human-AI collaboration, the shift from Semantic Continuation to Differential Diffing, and the decoupling of Model and Harness."
 read_time: "6 MIN READ"
 tags: [AI, Prompt Engineering, PatchCat, Mental Model, System Architecture, Harness, LLM, Agent]
+series: "AI Engineering Philosophy"
 ---
 
 > **项目开源仓库**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -85,3 +86,9 @@ tags: [AI, Prompt Engineering, PatchCat, Mental Model, System Architecture, Harn
 上下文不是任由信息堆砌的垃圾桶，而是一辆需要随时清洗、校准与治理的载具；目标标尺也不该是逃避现实的精神安慰剂，而是一根真正用来丈量自身认知边界的硬标杆。
 
 这套认知是我在一个实际研发周期中跑出来的阶段性理解，未必能覆盖所有复杂场景。如果你在自己的实践中探索过不同的 Harness 模式或上下文治理方案，非常欢迎交流指正——**对自身的认知边界保持清醒的怀疑，这本身就是抵抗众数引力的一部分。**
+
+### 延伸阅读
+
+- [抵抗众数引力精粹图文集：为什么换更强的 AI 反而产出正确的废话](/posts/2026/09/17/resisting-mode-gravity-visual-cards/)
+- [English Deep-Dive: Resisting Mode Gravity — Why Bigger LLMs Produce Mediocre Output](/posts/2026/09/22/resisting-mode-gravity-why-bigger-llms-produce-mediocre-output/)
+- [从 0 到 1 打造 AI 提示流编排器：双引擎架构与纯前端 DAG 实践（系列 01）](/posts/2026/08/28/ai-prompt-orchestrator-dual-engine/)

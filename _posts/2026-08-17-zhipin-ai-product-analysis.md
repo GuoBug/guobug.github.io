@@ -46,3 +46,9 @@ tags: [AI, Product Analysis, Prompt Engineering, RAG, Recruitment]
 *其实通过多轮下钻还跑出了一些更有意思的深层数据，但受限于合规与平台边界就不适合公开发了，留着自己看着乐。*
 
 *(免责声明：以上内容仅代表特定时间窗口、极小样本抽样及公开交互下的个人主观技术测试。视角难免片面，也可能存在样本偏差或理解错误，大家纯图一乐，切勿当真，不作任何宏观市场定性。)*
+
+### 延伸阅读
+
+- [FDE 不是救世主：当企业试图用预算逃避内部治理难题](/posts/2026/08/14/fde-enterprise-governance/)
+- [头部 AI 公司都在找的 AI-Native，到底在找什么？](/posts/2026/08/27/what-is-ai-native/)
+- [当简历和 Demo 都变得廉价：AI 时代的技术招聘困局](/posts/2026/10/09/curse-of-zero-marginal-cost-and-recruiting-lemon-trap/)

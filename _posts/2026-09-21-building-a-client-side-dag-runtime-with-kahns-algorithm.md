@@ -503,6 +503,13 @@ The runtime implements barrier synchronization using `Promise.all` across each l
 ### Why build a browser-based DAG instead of using Python frameworks like LangGraph?
 Python server frameworks are ideal for asynchronous, long-running background tasks. However, for interactive prompt experimentation, UI prototyping, and local data workflows, browser-based engines eliminate Docker orchestration overhead, run with zero server cost, and provide instantaneous visual feedback at 60fps.
 
+
+### Related Reading
+
+- [Chinese Edition: Kahn 拓扑排序、安全变量引擎与异步运行时实战（PatchCat 系列 02）](/posts/2026/08/28/ai-prompt-orchestrator-kahn-runtime/)
+- [Canvas Ergonomics: AABB Collision Avoidance in Node Editors](/posts/2026/09/23/canvas-ergonomics-aabb-collision-avoidance-in-node-editors/)
+- [Agent Nodes and Tool Calling in Visual Workflow Engines](/posts/2026/11/17/agent-nodes-and-tool-calling-in-visual-workflow-engines/)
+- [Zero-Backend AI: Running Local Embeddings, BM25, and Hybrid Search in the Browser](/posts/2026/10/18/zero-backend-browser-native-hybrid-search-bm25-rrf/)
 ---
 
 > **关于作者 / About the Author**  

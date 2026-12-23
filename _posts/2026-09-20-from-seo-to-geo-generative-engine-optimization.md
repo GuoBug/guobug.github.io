@@ -154,5 +154,11 @@ series: "GEO · Generative Engine Optimization"
 
 做 GEO 并不意味着要在页面上堆砌晦涩的机器代码，更不意味着虚夸包装。真正的核心原则依然是：**真实、客观、基于一手实践**。通过标准化的协议，把我们在实际工程中摸爬滚打得出的算法选型、架构权衡与边界防御清晰地表达给大模型，让优质的内容被大模型以严肃、严谨的方式理解与免费分发。
 
+
+### 延伸阅读
+
+- [English Edition: From SEO to GEO — Optimizing for AI Search Engines](/posts/2026/09/25/from-seo-to-geo-optimizing-for-ai-search-engines/)
+- [PatchCat 第一季收官复盘：纯端侧 AI 工作流引擎架构全景](/posts/2026/10/18/patchcat-season-1-finale-local-first-orchestrator-architecture/)
+- [AI-Native 图解：什么是真正的 AI 原生应用与 PatchCat 架构](/posts/2026/10/08/ai-native-architecture-and-patchcat-visual-guide/)
 > **同行交流**：  
 > 本次 GEO 架构设计是一次在人机协同工作流下的探索尝试。由于各家大模型底层的爬虫策略与索引权重仍处于快速迭代中，若各位同行在 Schema.org 图谱拓扑、`llms.txt` 标准演化或生成式引擎召回机制上有更深入的实践或指正，非常欢迎交流探讨、共同提高！

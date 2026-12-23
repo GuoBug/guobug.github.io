@@ -86,6 +86,32 @@
       }{% endif %}
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ site.url }}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writings",
+          "item": "{{ site.url }}/posts/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": {{ page.title | jsonify }},
+          "item": "{{ page.url | absolute_url }}"
+        }
+      ]
+    }
+    </script>
 
     {%- comment -%}
       按需加载第三方渲染库：KaTeX / Mermaid / Prism 此前在每篇文章无条件加载，
@@ -203,10 +229,10 @@
         <div class="medium-article-container">
             <!-- Publication Header & Breadcrumb -->
             <div class="medium-pub-header">
-                <a href="{{ '/#posts' | relative_url }}" class="medium-pub-tag">
+                <a href="{{ '/posts/' | relative_url }}" class="medium-pub-tag">
                     <span>⚡ {% if page.categories %}{{ page.categories | join: ' // ' | upcase }}{% else %}ESSAY // ARTICLE{% endif %}</span>
                 </a>
-                <a href="{{ '/#posts' | relative_url }}" class="medium-back-link">
+                <a href="{{ '/posts/' | relative_url }}" class="medium-back-link">
                     <span>←</span>
                     <span data-i18n="zh">返回文章归档</span>
                     <span data-i18n="en">BACK TO WRITINGS</span>
@@ -232,7 +258,7 @@
                     </div>
                     <div class="medium-author-meta">
                         <div class="medium-author-name-row">
-                            <span class="medium-author-name">Guo Qiang</span>
+                            <a href="{{ '/about/' | relative_url }}" rel="author" class="medium-author-name" style="color: inherit; text-decoration: none;">Guo Qiang</a>
                         </div>
                         <div class="medium-post-specs">
                             <span>Published in Guo Qiang</span>
@@ -248,7 +274,198 @@
                 {{ content }}
             </article>
 
-            <!-- "More from Guo Qiang" Recommendations -->
+            <!-- "More from Guo Qiang" Semantic & Series Recommendations -->
+            {%- assign max_recs = 6 -%}
+            {%- assign seen_urls = "|" | append: page.url | append: "|" -%}
+            {%- assign rec_urls = "" -%}
+            {%- assign rec_count = 0 -%}
+
+            {%- comment -%} Tier 1: Same-series chronological neighbors & pillars (up to 4 slots to preserve cross-cluster equity) {%- endcomment -%}
+            {%- if page.series -%}
+                {%- assign series_posts = site.posts | where: "series", page.series | reverse -%}
+                {%- assign series_idx = -1 -%}
+                {%- for sp in series_posts -%}
+                    {%- if sp.url == page.url -%}
+                        {%- assign series_idx = forloop.index0 -%}
+                        {%- break -%}
+                    {%- endif -%}
+                {%- endfor -%}
+
+                {%- if series_idx >= 0 -%}
+                    {%- assign next_idx = series_idx | plus: 1 -%}
+                    {%- assign prev_idx = series_idx | minus: 1 -%}
+                    {%- assign next2_idx = series_idx | plus: 2 -%}
+                    {%- assign prev2_idx = series_idx | minus: 2 -%}
+                    {%- assign series_first = series_posts | first -%}
+                    {%- assign series_last = series_posts | last -%}
+
+                    {%- if next_idx < series_posts.size and rec_count < 4 -%}
+                        {%- assign cand = series_posts[next_idx] -%}
+                        {%- assign tok = "|" | append: cand.url | append: "|" -%}
+                        {%- unless seen_urls contains tok -%}
+                            {%- if rec_urls == "" -%}{%- assign rec_urls = cand.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: cand.url -%}{%- endif -%}
+                            {%- assign seen_urls = seen_urls | append: cand.url | append: "|" -%}
+                            {%- assign rec_count = rec_count | plus: 1 -%}
+                        {%- endunless -%}
+                    {%- endif -%}
+
+                    {%- if prev_idx >= 0 and rec_count < 4 -%}
+                        {%- assign cand = series_posts[prev_idx] -%}
+                        {%- assign tok = "|" | append: cand.url | append: "|" -%}
+                        {%- unless seen_urls contains tok -%}
+                            {%- if rec_urls == "" -%}{%- assign rec_urls = cand.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: cand.url -%}{%- endif -%}
+                            {%- assign seen_urls = seen_urls | append: cand.url | append: "|" -%}
+                            {%- assign rec_count = rec_count | plus: 1 -%}
+                        {%- endunless -%}
+                    {%- endif -%}
+
+                    {%- if series_last and rec_count < 4 -%}
+                        {%- assign tok = "|" | append: series_last.url | append: "|" -%}
+                        {%- unless seen_urls contains tok -%}
+                            {%- if rec_urls == "" -%}{%- assign rec_urls = series_last.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: series_last.url -%}{%- endif -%}
+                            {%- assign seen_urls = seen_urls | append: series_last.url | append: "|" -%}
+                            {%- assign rec_count = rec_count | plus: 1 -%}
+                        {%- endunless -%}
+                    {%- endif -%}
+
+                    {%- if series_first and rec_count < 4 -%}
+                        {%- assign tok = "|" | append: series_first.url | append: "|" -%}
+                        {%- unless seen_urls contains tok -%}
+                            {%- if rec_urls == "" -%}{%- assign rec_urls = series_first.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: series_first.url -%}{%- endif -%}
+                            {%- assign seen_urls = seen_urls | append: series_first.url | append: "|" -%}
+                            {%- assign rec_count = rec_count | plus: 1 -%}
+                        {%- endunless -%}
+                    {%- endif -%}
+
+                    {%- if next2_idx < series_posts.size and rec_count < 4 -%}
+                        {%- assign cand = series_posts[next2_idx] -%}
+                        {%- assign tok = "|" | append: cand.url | append: "|" -%}
+                        {%- unless seen_urls contains tok -%}
+                            {%- if rec_urls == "" -%}{%- assign rec_urls = cand.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: cand.url -%}{%- endif -%}
+                            {%- assign seen_urls = seen_urls | append: cand.url | append: "|" -%}
+                            {%- assign rec_count = rec_count | plus: 1 -%}
+                        {%- endunless -%}
+                    {%- endif -%}
+
+                    {%- if prev2_idx >= 0 and rec_count < 4 -%}
+                        {%- assign cand = series_posts[prev2_idx] -%}
+                        {%- assign tok = "|" | append: cand.url | append: "|" -%}
+                        {%- unless seen_urls contains tok -%}
+                            {%- if rec_urls == "" -%}{%- assign rec_urls = cand.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: cand.url -%}{%- endif -%}
+                            {%- assign seen_urls = seen_urls | append: cand.url | append: "|" -%}
+                            {%- assign rec_count = rec_count | plus: 1 -%}
+                        {%- endunless -%}
+                    {%- endif -%}
+                {%- endif -%}
+            {%- endif -%}
+
+            {%- comment -%} Tier 2: High tag overlap (2+ shared tags) across the site (cap at 5 so at least 1 chronological neighbor connects every post) {%- endcomment -%}
+            {%- assign semantic_cap = 4 -%}
+            {%- if page.series -%}{%- assign semantic_cap = 5 -%}{%- endif -%}
+            {%- if rec_count < semantic_cap and page.tags.size > 0 -%}
+                {%- for cand in site.posts -%}
+                    {%- if rec_count >= semantic_cap -%}{%- break -%}{%- endif -%}
+                    {%- assign tok = "|" | append: cand.url | append: "|" -%}
+                    {%- unless seen_urls contains tok -%}
+                        {%- assign shared = 0 -%}
+                        {%- for t in page.tags -%}
+                            {%- if cand.tags contains t -%}
+                                {%- assign shared = shared | plus: 1 -%}
+                            {%- endif -%}
+                        {%- endfor -%}
+                        {%- if shared >= 2 -%}
+                            {%- if rec_urls == "" -%}{%- assign rec_urls = cand.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: cand.url -%}{%- endif -%}
+                            {%- assign seen_urls = seen_urls | append: cand.url | append: "|" -%}
+                            {%- assign rec_count = rec_count | plus: 1 -%}
+                        {%- endif -%}
+                    {%- endunless -%}
+                {%- endfor -%}
+            {%- endif -%}
+
+            {%- comment -%} Tier 3: Single shared tag overlap {%- endcomment -%}
+            {%- if rec_count < semantic_cap and page.tags.size > 0 -%}
+                {%- for cand in site.posts -%}
+                    {%- if rec_count >= semantic_cap -%}{%- break -%}{%- endif -%}
+                    {%- assign tok = "|" | append: cand.url | append: "|" -%}
+                    {%- unless seen_urls contains tok -%}
+                        {%- assign matched = false -%}
+                        {%- for t in page.tags -%}
+                            {%- if cand.tags contains t -%}
+                                {%- assign matched = true -%}
+                                {%- break -%}
+                            {%- endif -%}
+                        {%- endfor -%}
+                        {%- if matched -%}
+                            {%- if rec_urls == "" -%}{%- assign rec_urls = cand.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: cand.url -%}{%- endif -%}
+                            {%- assign seen_urls = seen_urls | append: cand.url | append: "|" -%}
+                            {%- assign rec_count = rec_count | plus: 1 -%}
+                        {%- endif -%}
+                    {%- endunless -%}
+                {%- endfor -%}
+            {%- endif -%}
+
+            {%- comment -%} Tier 4: Same category fallback {%- endcomment -%}
+            {%- if rec_count < semantic_cap and page.categories.size > 0 -%}
+                {%- assign primary_cat = page.categories | first -%}
+                {%- for cand in site.posts -%}
+                    {%- if rec_count >= semantic_cap -%}{%- break -%}{%- endif -%}
+                    {%- assign tok = "|" | append: cand.url | append: "|" -%}
+                    {%- unless seen_urls contains tok -%}
+                        {%- if cand.categories contains primary_cat -%}
+                            {%- if rec_urls == "" -%}{%- assign rec_urls = cand.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: cand.url -%}{%- endif -%}
+                            {%- assign seen_urls = seen_urls | append: cand.url | append: "|" -%}
+                            {%- assign rec_count = rec_count | plus: 1 -%}
+                        {%- endif -%}
+                    {%- endunless -%}
+                {%- endfor -%}
+            {%- endif -%}
+
+            {%- comment -%} Tier 5: Chronological neighbor ring (guarantees zero orphan islands across the entire archive) {%- endcomment -%}
+            {%- if rec_count < max_recs and page.previous -%}
+                {%- assign tok = "|" | append: page.previous.url | append: "|" -%}
+                {%- unless seen_urls contains tok -%}
+                    {%- if rec_urls == "" -%}{%- assign rec_urls = page.previous.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: page.previous.url -%}{%- endif -%}
+                    {%- assign seen_urls = seen_urls | append: page.previous.url | append: "|" -%}
+                    {%- assign rec_count = rec_count | plus: 1 -%}
+                {%- endunless -%}
+            {%- endif -%}
+            {%- if rec_count < max_recs and page.next -%}
+                {%- assign tok = "|" | append: page.next.url | append: "|" -%}
+                {%- unless seen_urls contains tok -%}
+                    {%- if rec_urls == "" -%}{%- assign rec_urls = page.next.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: page.next.url -%}{%- endif -%}
+                    {%- assign seen_urls = seen_urls | append: page.next.url | append: "|" -%}
+                    {%- assign rec_count = rec_count | plus: 1 -%}
+                {%- endunless -%}
+            {%- endif -%}
+            {%- if rec_count < max_recs and page.previous and page.previous.previous -%}
+                {%- assign tok = "|" | append: page.previous.previous.url | append: "|" -%}
+                {%- unless seen_urls contains tok -%}
+                    {%- if rec_urls == "" -%}{%- assign rec_urls = page.previous.previous.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: page.previous.previous.url -%}{%- endif -%}
+                    {%- assign seen_urls = seen_urls | append: page.previous.previous.url | append: "|" -%}
+                    {%- assign rec_count = rec_count | plus: 1 -%}
+                {%- endunless -%}
+            {%- endif -%}
+            {%- if rec_count < max_recs and page.next and page.next.next -%}
+                {%- assign tok = "|" | append: page.next.next.url | append: "|" -%}
+                {%- unless seen_urls contains tok -%}
+                    {%- if rec_urls == "" -%}{%- assign rec_urls = page.next.next.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: page.next.next.url -%}{%- endif -%}
+                    {%- assign seen_urls = seen_urls | append: page.next.next.url | append: "|" -%}
+                    {%- assign rec_count = rec_count | plus: 1 -%}
+                {%- endunless -%}
+            {%- endif -%}
+            {%- if rec_count < max_recs -%}
+                {%- for cand in site.posts -%}
+                    {%- if rec_count >= max_recs -%}{%- break -%}{%- endif -%}
+                    {%- assign tok = "|" | append: cand.url | append: "|" -%}
+                    {%- unless seen_urls contains tok -%}
+                        {%- if rec_urls == "" -%}{%- assign rec_urls = cand.url -%}{%- else -%}{%- assign rec_urls = rec_urls | append: "|" | append: cand.url -%}{%- endif -%}
+                        {%- assign seen_urls = seen_urls | append: cand.url | append: "|" -%}
+                        {%- assign rec_count = rec_count | plus: 1 -%}
+                    {%- endunless -%}
+                {%- endfor -%}
+            {%- endif -%}
+
+            {%- assign rec_url_list = rec_urls | split: "|" -%}
             <section class="medium-more-section">
                 <h3 class="medium-more-heading">
                     <span data-i18n="zh">更多精选文章推荐</span>
@@ -256,8 +473,9 @@
                 </h3>
 
                 <div class="medium-more-grid">
-                    {% for post in site.posts limit:4 %}
-                    {% unless post.url == page.url %}
+                    {% for rec_url in rec_url_list %}
+                    {% assign post = site.posts | where: "url", rec_url | first %}
+                    {% if post %}
                     <a href="{{ post.url | relative_url }}" class="medium-rec-card">
                         <div>
                             <div class="medium-rec-tag">{% if post.categories %}{{ post.categories.first }}{% else %}Product{% endif %}</div>
@@ -270,7 +488,7 @@
                             <span>READ ↗</span>
                         </div>
                     </a>
-                    {% endunless %}
+                    {% endif %}
                     {% endfor %}
                 </div>
             </section>

@@ -123,6 +123,12 @@ series: "PatchCat · AI Prompt Flow Orchestrator"
 
 我们清楚自身水平有限，文中和代码里难免有疏漏。真诚欢迎社区同行和资深架构师做白盒审查、批评指教，一起摸索确定性 AI 系统的工程可能。
 
+
+### 延伸阅读
+
+- [PatchCat 实机演示 DEMO：纯前端零后端工作流引擎运行实录](/posts/2026/09/15/patchcat-demo-video/)
+- [当 PatchCat、FerryCat 与 EdgeCat 合体：主权 AI 运行时的架构愿景与边界](/posts/2026/11/15/patchcat-ferrycat-edgecat-sovereign-ai-runtime-vision/)
+- [English Edition: Zero-Backend Browser-Native Hybrid Search (BM25 + RRF)](/posts/2026/10/18/zero-backend-browser-native-hybrid-search-bm25-rrf/)
 ---
 
 > **关于作者**  

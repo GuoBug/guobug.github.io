@@ -361,6 +361,12 @@ AI 让简历更容易写，让代码更容易生成，也让原型开发变得�
 
 **当越来越多的成果可以被快速生成时，真正重要的不是成果看起来有多完整，而是我们能否判断它解决了什么问题、在什么条件下成立，以及谁真正理解并承担了它的后果。**
 
+
+### 延伸阅读
+
+- [做东西变快了，钱却更难挣了：AI 正在抽空组织的腰部骨干](/posts/2026/10/20/ai-hollows-out-middle-engineering-backbone/)
+- [译文：Anthropic 经济指数报告——暗流（Undercurrents）](/posts/2026/12/18/anthropic-economic-index-report-undercurrents-zh/)
+- [网红已死，“体验时代”降临：Dan Koe 数字手艺人方法论](/posts/2026/10/29/the-influencer-is-dead-experiential-era-dan-koe-digital-artisan/)
 ---
 
 > **关于作者**  

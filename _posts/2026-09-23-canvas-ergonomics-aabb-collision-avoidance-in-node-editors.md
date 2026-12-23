@@ -461,6 +461,12 @@ Standard undo implementations often treat node creation and edge creation as two
 ### How does Drop-to-Add compare to traditional drag-and-drop palettes in terms of interaction cost?
 Traditional palettes require a 4-step round-trip: navigating to a sidebar, dragging a card across the screen, dropping it into an empty space, and returning to wire ports. Drop-to-Add condenses this into a single continuous gesture: dragging a wire handle directly to where you want the next step to appear and releasing to choose the node. This reduces cursor travel distance by over 70% and prevents focus disruption.
 
+
+### Related Reading
+
+- [Chinese Edition: 画布交互人体工学与 AABB 空间防重叠算法实战（PatchCat 系列 11）](/posts/2026/09/19/ai-prompt-orchestrator-canvas-ergonomics-spatial-collision/)
+- [Building a Client-Side DAG Runtime with Kahn's Algorithm](/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-algorithm/)
+- [Agent Nodes and Tool Calling in Visual Workflow Engines](/posts/2026/11/17/agent-nodes-and-tool-calling-in-visual-workflow-engines/)
 ---
 
 > **关于作者 / About the Author**  

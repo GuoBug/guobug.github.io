@@ -10,6 +10,7 @@ read_time: "12 MIN READ"
 summary: "A visual, first-principles guide to genuine AI-Native software architecture: contrasting legacy wrapper (+AI) patterns with deterministic state machines, topological DAG execution, atomic context pruning, and client-side fault tolerance using the open-source PatchCat orchestrator."
 summary_en: "A visual, first-principles guide to genuine AI-Native software architecture: contrasting legacy wrapper (+AI) patterns with deterministic state machines, topological DAG execution, atomic context pruning, and client-side fault tolerance using the open-source PatchCat orchestrator."
 tags: [AI-Native, AI Workflow Orchestration, DAG State Machine, Kahn Algorithm, Local-First, Product Engineer, PatchCat]
+series: "AI-Native Architecture & Paradigms"
 ---
 
 > Open-Source Repository: [https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -180,6 +181,12 @@ Transformer attention decays when key system directives are buried beneath long 
 ### Why build a browser-based local-first engine rather than a Python FastAPI backend?
 Server-based orchestrators introduce infrastructure maintenance, credential leaks, and round-trip network latency. Running 100% in-browser via GitHub Pages eliminates cloud hosting costs, offers instantaneous visual feedback at 60 FPS, and preserves data privacy through Bring-Your-Own-Key (BYOK) architecture where credentials never touch third-party servers.
 
+
+### Related Reading
+
+- [Chinese Edition: AI-Native 图解与 PatchCat 工作流架构拆解](/posts/2026/10/08/ai-native-architecture-and-patchcat-visual-guide/)
+- [Building a Client-Side DAG Runtime with Kahn's Algorithm](/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-algorithm/)
+- [Zero-Backend AI: Running Local Embeddings, BM25, and Hybrid Search in the Browser](/posts/2026/10/18/zero-backend-browser-native-hybrid-search-bm25-rrf/)
 ---
 
 > **关于作者 / About the Author**  

@@ -137,6 +137,11 @@ tags: [Semantic Packet Loss, Impedance Matching, Cognitive Bias, Communication P
 
 以尊重为底座，用专业划清边界。把情绪剥离给情绪本身，把事实留给代码与系统，这不仅是成年人最高效的沟通策略，也是我们在充满撕裂的数字世界里，保护自我心力最坚固的铠甲。
 
+
+### 延伸阅读
+
+- [社区的生命周期：从礼貌共识到好恶筛除](/posts/2026/09/28/community-lifecycle-physical-constraints/)
+- [抵抗众数引力：写在自研提示流编排器后的一些感悟](/posts/2026/09/16/resisting-mode-gravity/)
 ---
 
 > **关于作者**  

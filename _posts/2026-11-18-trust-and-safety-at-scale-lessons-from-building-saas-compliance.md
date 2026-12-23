@@ -95,6 +95,10 @@ Under strict data-residency and compliance mandates, shipping user identifiers a
 ### Why do enterprise governance and AI deployment projects often stall?
 Projects stall when organizations treat external engineers or AI tools as a substitute for internal governance. Successful delivery requires accessible business rules, real production test data, isolated sandboxes, and an internal owner empowered to approve risk trade-offs.
 
+
+### Related Reading
+
+- [Chinese Case Study: GitLab CN Deterministic Product Planning Workflow Retrospective](/posts/2026/10/29/gitlab-cn-product-planning-workflow-retrospective/)
 ---
 
 *Written by [Guo Qiang](https://guobug.github.io/about/), **Product Engineer** building [PatchCat](https://github.com/GuoBug/PatchCat) — an open-source AI workflow orchestration engine.  

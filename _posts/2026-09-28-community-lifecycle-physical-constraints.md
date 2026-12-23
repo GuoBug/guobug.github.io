@@ -84,6 +84,12 @@ tags: [Community Governance, Product Engineer, Mechanism Design, Proof of Work, 
 
 ![用物理硬约束隔绝混乱漩涡]({{ '/assets/images/community-deterministic-sanctuary.jpg' | relative_url }})
 
+
+### 延伸阅读
+
+- [再见，安娜的档案：千禧年的互联网结束了](/posts/2026/12/18/goodbye-annas-archive-the-end-of-millennium-internet/)
+- [语义丢包：当严谨理性撞上情绪感知](/posts/2026/09/23/semantic-packet-loss-rational-vs-emotional/)
+- [网红已死，“体验时代”降临：Dan Koe 数字手艺人方法论](/posts/2026/10/29/the-influencer-is-dead-experiential-era-dan-koe-digital-artisan/)
 ---
 
 > **关于作者**  

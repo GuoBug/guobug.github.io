@@ -149,6 +149,12 @@ $$\text{商业机会} = \text{市场痛点信号} + \text{个人已趟平的真�
 
 在不确定性充斥的内容丛林中，像手艺人一样雕琢作品、像工程师一样设计验证管线，才是抵御虚无算法的长久之道。
 
+
+### 延伸阅读
+
+- [当简历和 Demo 都变得廉价：AI 时代的技术招聘困局](/posts/2026/10/09/curse-of-zero-marginal-cost-and-recruiting-lemon-trap/)
+- [社区的生命周期：从礼貌共识到好恶筛除](/posts/2026/09/28/community-lifecycle-physical-constraints/)
+- [再见，安娜的档案：千禧年的互联网结束了](/posts/2026/12/18/goodbye-annas-archive-the-end-of-millennium-internet/)
 ---
 
 > **关于作者**  

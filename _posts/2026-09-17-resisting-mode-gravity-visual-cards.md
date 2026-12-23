@@ -9,6 +9,7 @@ summary: "将 4000 字深度长文《抵抗众数引力》升维重构为 5 张�
 summary_en: "A 5-card Neo-Brutalism visual digest deconstructing Mode Gravity in Human-AI collaboration: breaking the triple lock-in flywheel of mediocrity, shifting from Semantic Continuation to Differential Diffing, and decoupling Model from Harness."
 read_time: "5 MIN READ"
 tags: [AI, Mode Gravity, Xiaohongshu, Visual Cards, Prompt Engineering, PatchCat, Mental Model, System Architecture, Harness, AI Pair Programming]
+series: "AI Engineering Philosophy"
 ---
 
 > **项目开源仓库**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -138,3 +139,8 @@ tags: [AI, Mode Gravity, Xiaohongshu, Visual Cards, Prompt Engineering, PatchCat
 - **更多架构系列文章**：[Guo Qiang 的数字工作空间]({{ '/' | relative_url }})
 
 水平有限，难免有未尽之处。非常欢迎社区各位资深工程师、系统架构师与 AI 同行在 GitHub 提 Issue、做 Code Review，或在下方留下您的思考与指教，我们共同在干中学进化！
+
+### 延伸阅读
+
+- [English Edition: Resisting Mode Gravity — Why Bigger LLMs Produce Mediocre Output](/posts/2026/09/22/resisting-mode-gravity-why-bigger-llms-produce-mediocre-output/)
+- [AI-Native 图解：结合 PatchCat 工作流拆解 AI 原生应用架构](/posts/2026/10/08/ai-native-architecture-and-patchcat-visual-guide/)

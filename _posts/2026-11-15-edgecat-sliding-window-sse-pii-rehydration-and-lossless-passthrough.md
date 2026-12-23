@@ -270,6 +270,11 @@ type ChatRequest struct {
 > PatchCat（前端可视化 AI 工作流编排器）：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
 > FerryCat（跨宿主 AI 智能体契约编排中枢）：[https://github.com/GuoBug/FerryCat](https://github.com/GuoBug/FerryCat)  
 >
+
+### 延伸阅读
+
+- [给普通用户的 EdgeCat 使用说明书：电脑与 NAS 上的 AI 流量总管与隐私门卫](/posts/2026/11/23/edgecat-explained-for-everyday-ai-users/)
+- [当 PatchCat、FerryCat 与 EdgeCat 合体：主权 AI 运行时的未来愿景与工程边界](/posts/2026/11/15/patchcat-ferrycat-edgecat-sovereign-ai-runtime-vision/)
 > **关于作者**  
 > **郭强 (GuoBug)**，Product Engineer，做平台工程也做业务增长。目前主要在折腾 AI 工作流编排、DAG 状态机与确定性系统架构。  
 > 开源项目与主页：[https://github.com/GuoBug](https://github.com/GuoBug) · [https://guobug.github.io](https://guobug.github.io)  

@@ -101,6 +101,13 @@ series: "Product Engineering & Deterministic Architecture"
 
 这也是我作为产品工程师一直坚持探索 **AI 工作流编排** 的核心原因：用确定性的规则底座，承载起真实世界复杂且多变的创造力。
 
+
+### 延伸阅读
+
+- [从愿景到上线：揭秘 GitLab 远程产品经理的协作工作流](/posts/2026/04/29/gitlab-remote-product-manager/)
+- [远程 PM 的效率实践：异步模式下的高产出与文档协同](/posts/2026/05/07/remote-pm-efficiency-secret/)
+- [English Essay: Trust & Safety at Scale — Lessons from Building SaaS Compliance](/posts/2026/11/18/trust-and-safety-at-scale-lessons-from-building-saas-compliance/)
+- [FDE 不是救世主：当企业试图用预算逃避内部治理难题](/posts/2026/08/14/fde-enterprise-governance/)
 ---
 
 > **关于作者**  

@@ -9,6 +9,7 @@ summary: "远程办公的成功核心不在于工具，而在于范式转移。�
 summary_en: "Eliminate meaningless sync meetings. Trade ambiguity for structured specs, contextual docs, and deep work hours."
 read_time: "6 MIN READ"
 tags: [GitLab, Remote Work, PM, Efficiency, Career Growth]
+series: "Product Engineering & Deterministic Architecture"
 ---
 
 作为一名资深产品管理顾问，我常听到管理者抱怨远程办公会导致沟通失真和产出下降。但在全远程环境下，现象却恰恰相反。传统办公环境中，PM 的时间往往被无尽的同步会议、随意的“拍肩沟通”以及为了证明“在工作”而进行的“坐班时长表演”所粉碎。
@@ -59,3 +60,9 @@ tags: [GitLab, Remote Work, PM, Efficiency, Career Growth]
 当所有的决策逻辑、流程、乃至职业晋升路径都在手册中清晰可见时，管理者的角色已经从“监督者”变为了“赋能者”。
 
 > **结尾思考题：** “当你的职业路径和决策逻辑在手册中清晰可见时，你还会怀念那个需要通过‘坐班时长’来证明自己的办公室吗？”
+
+### 延伸阅读
+
+- [从愿景到上线：远程产品经理的协作路径](/posts/2026/04/29/gitlab-remote-product-manager/)
+- [远程办公硬件与工作台配置实战清单](/posts/2026/02/01/remote-work-setup/)
+- [从混沌输入到确定性发布：极狐 GitLab 产品规划流复盘](/posts/2026/10/29/gitlab-cn-product-planning-workflow-retrospective/)

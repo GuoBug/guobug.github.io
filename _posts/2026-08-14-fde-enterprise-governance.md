@@ -68,3 +68,9 @@ tags: [FDE, AI, Governance, Engineering, Digital Transformation]
 企业必须清醒地认识到：工具和技术专家只能帮你延伸能力的边界，无法代替你长出洞察业务的眼睛，更无法为你承担治理的责任。**未来真正不可替代的，绝非仅仅会操作 AI 的群体，而是那些能带着新工具扎进现实世界、将复杂难题转化为可验证成果的人。**
 
 在此之前，企业需要先学会自己站稳，把那条本就属于自己的责任链条，牢牢接回自己手里。
+
+### 延伸阅读
+
+- [English Essay: Trust & Safety at Scale — Lessons from Building SaaS Compliance](/posts/2026/11/18/trust-and-safety-at-scale-lessons-from-building-saas-compliance/)
+- [某平台 AI 助手深度拆解：从数据鉴权与更新口径看行业 AI 落地水位](/posts/2026/08/17/zhipin-ai-product-analysis/)
+- [极狐 GitLab 产品规划流（Planning Workflow）复盘](/posts/2026/10/29/gitlab-cn-product-planning-workflow-retrospective/)

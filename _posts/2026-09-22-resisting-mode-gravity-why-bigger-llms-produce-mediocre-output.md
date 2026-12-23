@@ -286,6 +286,12 @@ Developers can implement Differential Diffing by:
 2. Using automated verification tools (typecheckers, test runners, AST linters) to programmatically measure the gap between the candidate output and the anchor scale.
 3. Feeding the resulting error traces and diff vectors back into the LLM as targeted correction tasks, rather than relying on qualitative conversational adjustments.
 
+
+### Related Reading
+
+- [Chinese Edition: 抵抗众数引力：写在自研提示流编排器后的一些感悟](/posts/2026/09/16/resisting-mode-gravity/)
+- [Building a Client-Side DAG Runtime with Kahn's Algorithm](/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-algorithm/)
+- [From SEO to GEO: Optimizing for AI Search Engines](/posts/2026/09/25/from-seo-to-geo-optimizing-for-ai-search-engines/)
 ---
 
 > **关于作者 / About the Author**  

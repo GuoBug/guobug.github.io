@@ -58,21 +58,21 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 - Excluded from Jekyll output (not published to HTTP origin): `history`, `preview`, `devto`, `README.md`, `README_zh.md`.
 - Corpus inventory: 87 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-18 (84 with `title_en`, 72 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
 - Active `series` collections (15 total):
-  - `PatchCat · AI Prompt Flow Orchestrator` (34)
-  - `FerryCat · Multi-Agent Contract Orchestration` (8)
-  - `FerryCat · Cross-Host AI Contract Bus` (1)
+  - `PatchCat · AI Prompt Flow Orchestrator` (35)
+  - `FerryCat · Multi-Agent Contract Orchestration` (9)
+  - `Product Engineering & Deterministic Architecture` (5)
+  - `AI Engineering Philosophy` (3)
+  - `AI-Native Architecture & Paradigms` (3)
+  - `Deterministic AI Systems & Runtime Infrastructure` (2)
   - `EdgeCat · Local-First AI Inference Governance` (2)
   - `GEO · Generative Engine Optimization` (2)
-  - `Deterministic AI Systems & Runtime Infrastructure` (2)
-  - `Sovereign AI Infrastructure · 三猫架构演进` (1)
-  - `AI Engineering Philosophy` (1)
   - `Engineering Philosophy & Market Dynamics` (1)
-  - `Product Engineering & Architecture Insights` (1)
-  - `Product Engineering & Deterministic Architecture` (1)
-  - `Solo Product Engineering · Modern Playbook` (1)
   - `Enterprise Systems & Platform Governance` (1)
-  - `Tech & Internet Essays` (1)
+  - `Product Engineering & Architecture Insights` (1)
+  - `Solo Product Engineering · Modern Playbook` (1)
+  - `Sovereign AI Infrastructure · 三猫架构演进` (1)
   - `Tech & AI Translations` (1)
+  - `Tech & Internet Essays` (1)
 
 ### 2.2 Client-Side State Machines (`assets/app.js`, 922 lines, strict IIFE, zero runtime dependencies)
 1. **Bilingual Locale State Machine**:
@@ -120,7 +120,7 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
   - `index.html`: `@graph` of `WebSite` (`#website`) + `Person` (`#author`).
   - `about.html` & `about/index.html`: `ProfilePage` with `mainEntity: Person` (`alumniOf`: GitLab, Ctrip, Bilibili).
   - `projects.html`: `@graph` of `WebPage` (`#webpage`) + `Person` (`#author`).
-  - `_layouts/post.html`: `TechArticle` with `keywords` (`page.tags`) and conditional `isPartOf: CreativeWorkSeries` when `page.series` is set.
+  - `_layouts/post.html`: `TechArticle` with `keywords` (`page.tags`) and conditional `isPartOf: CreativeWorkSeries` when `page.series` is set, plus `BreadcrumbList` (`Home -> Writings -> Article`).
 
 ### 2.5 IndexNow Automated Push Pipeline (`.github/workflows/indexnow.yml` + `.github/scripts/trigger_indexnow.py`)
 - Trigger: `push` to `main` touching `_posts/**`, `llms.txt`, `llms-full.txt`, `index.html`, `about.html`, `projects.html`, `sitemap.xml`, or manual `workflow_dispatch`.
@@ -143,9 +143,9 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 ### 3.1 HTTP Routes & Query Parameters (All Static Read-Only `GET`)
 | Route | Query Params | Side Effects | Notes |
 | :--- | :--- | :--- | :--- |
-| `/` | `?lang=en\|zh` | Client `localStorage` write + `replaceState` | Landing page; sections `#hero`, `#projects`, `#writings` (latest 4 posts), `#work`, `#about` |
-| `/posts/` | `?page=1..7&lang=en\|zh` | Client `localStorage` + `pushState`/`replaceState` | Renders all 84 `.writing-card` nodes; paginates 12/page in DOM |
-| `/posts/:year/:month/:day/:title/` | `?lang=en\|zh` | Client DOM code/table wrapping, lightbox, conditional KaTeX/Mermaid/Prism | Canonical article route (`_layouts/post.html`); shows up to 4 recommended posts |
+| `/` | `?lang=en\|zh` | Client `localStorage` write + `replaceState` | 6-scene 2.5D impasto parallax landing page (`#scene-1`..`#scene-6`) linking to canonical `/projects.html`, `/posts/`, `/about/`, and flagship essays |
+| `/posts/` | `?page=1..8&lang=en\|zh` | Client `localStorage` + `pushState`/`replaceState` | Renders all 87 `.writing-card` nodes; paginates 12/page in DOM |
+| `/posts/:year/:month/:day/:title/` | `?lang=en\|zh` | Client DOM code/table wrapping, lightbox, conditional KaTeX/Mermaid/Prism | Canonical article route (`_layouts/post.html`); shows 6 relevance-ranked related posts (same-series neighbors/pillars + shared tags/category + chronological neighbor ring) |
 | `/about/` (and `/about.html`) | `?lang=en\|zh` | Client `localStorage` + `replaceState` | Canonical URL is `/about/`; dual static files `about/index.html` and `about.html` |
 | `/about/index-en.md`, `/about/index.md` | None | None (pure static Markdown) | Machine-readable EN / ZH profiles |
 | `/projects.html` (and `/projects/`) | `?lang=en\|zh` | Client `localStorage` + `replaceState` | Canonical URL is `/projects.html` (includes PatchCat + FerryCat); `/projects/index.html` omits FerryCat |

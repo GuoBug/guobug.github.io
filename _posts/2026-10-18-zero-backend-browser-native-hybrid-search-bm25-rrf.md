@@ -138,6 +138,13 @@ Moving search to the browser comes with clear boundaries:
 
 If you are building an enterprise search engine across millions of global users, stick to a central cluster. But for private, client-side workflows, modern browsers can handle hybrid RAG entirely on their own.
 
+
+### Related Reading
+
+- [Chinese Edition: 纯前端零依赖 BM25 倒排索引与 RRF 融合实战（PatchCat 系列 22）](/posts/2026/10/06/ai-prompt-orchestrator-zero-dependency-bm25-and-rrf/)
+- [Chinese Edition: 纯前端端侧向量嵌入与三模混合检索实战（PatchCat 系列 24）](/posts/2026/10/12/patchcat-browser-native-vector-embedding-and-hybrid-search/)
+- [Building a Client-Side DAG Runtime with Kahn's Algorithm](/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-algorithm/)
+- [Visual Guide to True AI-Native Applications and Architecture](/posts/2026/10/09/visual-guide-to-ai-native-applications-and-architecture/)
 ---
 
 > **About the Author**  

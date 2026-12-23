@@ -110,6 +110,12 @@ series: "Product Engineering & Architecture Insights"
 
 > 下一篇：📖 [为什么我开始做 FerryCat：当你的电脑上同时开着两个 AI 编程软件]({{ '/posts/2026/10/22/why-we-built-ferrycat-cross-host-agent-review-bus/' | relative_url }})
 
+
+### 延伸阅读
+
+- [译文：Anthropic 经济指数报告——暗流（Undercurrents）](/posts/2026/12/18/anthropic-economic-index-report-undercurrents-zh/)
+- [当简历和 Demo 都变得廉价：AI 时代的技术招聘困局](/posts/2026/10/09/curse-of-zero-marginal-cost-and-recruiting-lemon-trap/)
+- [网红已死，“体验时代”降临：数字手艺人方法论](/posts/2026/10/29/the-influencer-is-dead-experiential-era-dan-koe-digital-artisan/)
 ---
 
 > **关于作者**  

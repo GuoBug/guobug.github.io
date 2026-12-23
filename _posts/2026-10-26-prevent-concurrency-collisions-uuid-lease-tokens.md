@@ -193,5 +193,5 @@ private loadClaimedContractForHolder(
 >
 > **关于作者**  
 > **郭强 (GuoBug)**，Product Engineer，做平台工程也做业务增长。目前主要在折腾 AI 工作流编排、DAG 状态机与确定性系统架构。  
-> 开源项目与主页：[https://github.com/GuoBug](https://github.com/GuoBug) · [https://gu0bug.github.io](https://gu0bug.github.io)  
+> 开源项目与主页：[https://github.com/GuoBug](https://github.com/GuoBug) · [https://guobug.github.io](https://guobug.github.io)  
 > 欢迎就工作流引擎架构、拓扑调度和低门槛开发体验交流指教。

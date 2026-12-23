@@ -53,7 +53,7 @@ python .github/scripts/trigger_indexnow.py
 ### 1. Static Build & Permalink Contract (`_config.yml`)
 - Generator: GitHub Pages Jekyll with `markdown: kramdown`, `permalink: /posts/:year/:month/:day/:title/`, `future: true`, `timezone: Asia/Shanghai`, plugin `jekyll-seo-tag`.
 - Build exclusions (not served at HTTP origin; return 404): `history`, `preview`, `devto`, `README.md`, `README_zh.md`.
-- Corpus volume: 87 Markdown posts in `_posts/*.md` across 15 `series` collections (34 PatchCat, 9 FerryCat, 2 EdgeCat, 2 GEO, plus Sovereign AI, MCP, SaaS governance, tech/internet essays, and curated translations).
+- Corpus volume: 87 Markdown posts in `_posts/*.md` across 15 `series` collections (35 PatchCat, 9 FerryCat, 5 Product Engineering & Deterministic Architecture, 3 AI Engineering Philosophy, 3 AI-Native Architecture & Paradigms, 2 EdgeCat, 2 GEO, 2 MCP/Deterministic Runtime, plus Sovereign AI, SaaS governance, tech/internet essays, and curated translations).
 
 ### 2. Triple GEO Discovery Redundancy
 1. HTML `<head>` auto-discovery across all layouts and root pages: `<link rel="alternate" type="text/markdown" href="https://guobug.github.io/llms.txt" title="LLM Context Protocol">`. Profile pages additionally emit `<link rel="describedby">` pointers to `/about/index.md` and `/about/index-en.md`.
@@ -72,11 +72,12 @@ python .github/scripts/trigger_indexnow.py
   - Coalesces scroll elevation (`SCROLL_SHADOW_THRESHOLD = 12`), scroll spy (`SCROLL_SPY_OFFSET = 160`), HUD visibility (`HUD_INDICATOR_THRESHOLD = 90`), mesh drift (`MESH_DRIFT_FACTOR = 0.12`), marquee inertia (`MARQUEE_DAMPING = 0.82`, `MARQUEE_MAX_OFFSET = 200`), and card tilt (`TILT_MAX_DEG = 6`, fine-pointer only).
   - Caches section `offsetTop`/`offsetHeight` until `documentElement.scrollHeight` changes or `resize`/`load` fires. Disables motion when `prefers-reduced-motion: reduce` matches.
 
-### 4. On-Demand Post Asset Loading (`_layouts/post.html`)
+### 4. On-Demand Post Asset Loading & Internal Link Graph (`_layouts/post.html`)
 - Conditional Liquid sniffing avoids loading heavy libraries on plain-text posts:
   - **KaTeX 0.16.9** (jsDelivr, SHA-384 SRI pinned): loaded only when `page.math` is truthy or rendered `content` contains `math/tex` or `$$`.
   - **Mermaid 10 ESM** (jsDelivr): loaded only when `page.mermaid` is truthy or `content` contains `language-mermaid` or `class="mermaid"`.
   - **PrismJS 1.29.0 + Autoloader** (cdnjs, SHA-384 SRI pinned): loaded only when `page.highlight` is truthy or `content` contains `highlighter-rouge` or `<pre`.
+- Static build-time internal linking: emits `TechArticle` + `BreadcrumbList` JSON-LD, links breadcrumb/author slots to `/posts/` and `/about/` (`rel="author"`), and populates `.medium-more-grid` with 6 relevance-ranked posts (same-series prev/next & pillars -> shared tags/category -> chronological neighbor ring), reaching 100% (87/87) destination coverage with zero orphan posts.
 
 ### 5. IndexNow CI Push Pipeline (`.github/workflows/indexnow.yml`)
 - Trigger: `push` to `main` modifying `_posts/**`, `llms.txt`, `llms-full.txt`, `index.html`, `about.html`, `projects.html`, `sitemap.xml`, or `workflow_dispatch`.
@@ -89,9 +90,9 @@ python .github/scripts/trigger_indexnow.py
 ### Primary HTTP Routes (All Read-Only `GET`)
 | Route | Format | Role |
 | :--- | :--- | :--- |
-| `/` | HTML | Workspace landing page (sections: `#hero`, `#projects`, `#writings` [latest 4], `#work`, `#about`) |
+| `/` | HTML | 6-scene 2.5D impasto parallax landing page (`#scene-1`..`#scene-6`) linking to `/projects.html`, `/posts/`, `/about/`, and flagship essays |
 | `/posts/` | HTML | Full 87-post archive (`_layouts/list.html`, 12/page client pagination via `?page=N`) |
-| `/posts/:year/:month/:day/:title/` | HTML | Individual technical article (`_layouts/post.html`, `TechArticle` JSON-LD) |
+| `/posts/:year/:month/:day/:title/` | HTML | Individual technical article (`_layouts/post.html`, `TechArticle` + `BreadcrumbList` JSON-LD, 6 semantic/series related posts) |
 | `/about/` | HTML | Bilingual profile, competency matrix, and 2012–Present career timeline (`ProfilePage` JSON-LD) |
 | `/about/index-en.md`, `/about/index.md` | Markdown | Standalone machine-readable EN / ZH resumes |
 | `/projects.html` | HTML | Canonical project index (PatchCat, FerryCat, Metaphysics Tools, Kindle Weather Station) |

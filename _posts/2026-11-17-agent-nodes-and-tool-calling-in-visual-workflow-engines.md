@@ -152,6 +152,12 @@ During SSE streaming, providers send `delta.tool_calls` arguments in fragmented 
 ### What stops an Agent Node from running forever and draining API credits?
 Every Agent Node enforces a hard `maxIterations` watchdog (recommended `5–10` rounds), propagates an `AbortSignal` from the UI stop button down to active `fetch` and Web Worker calls, and pairs with `temperature` constraints (`0.1–0.3`) to reduce malformed tool-call retries.
 
+
+### Related Reading
+
+- [Building a Client-Side DAG Runtime with Kahn's Algorithm](/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-algorithm/)
+- [Canvas Ergonomics: AABB Collision Avoidance in Node Editors](/posts/2026/09/23/canvas-ergonomics-aabb-collision-avoidance-in-node-editors/)
+- [What is MCP: Demystifying Model Context Protocol Architecture and Trade-offs](/posts/2026/10/24/what-is-model-context-protocol-mcp-architecture-and-tradeoffs-en/)
 ---
 
 *Written by [Guo Qiang](https://guobug.github.io/about/), **Product Engineer** building [PatchCat](https://github.com/GuoBug/PatchCat) — an open-source AI workflow orchestration engine.  

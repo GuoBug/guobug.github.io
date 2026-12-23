@@ -312,3 +312,9 @@ Worker 不会直接与人类交互，其推理过程和工具调用不会直接�
 * **审阅讨论与反馈**：Huanqi Cao, Zui Chen, Xieting Chu, Tianyi Cui, Shiyuan Feng, Yudong Han, Kexin Liu, Shichun Liu, Gesi Luo, Yifan Shi, Tongrui Xiong, Hanxiang Xu, C.C. Yu, Ziya Zhang, F. Zhou 等。
 
 系统的实现与文章的形成，离不开团队日常的交流与积累。
+
+### 延伸阅读
+
+- [构建高效 AI Agent 的上下文工程：从 Prompt 到 Context 的范式演进](/posts/2026/09/29/effective-context-engineering-for-ai-agents/)
+- [PatchCat 双锚点滑动窗口与上下文裁剪工程实战（系列 18）](/posts/2026/09/29/ai-prompt-orchestrator-context-engineering-dual-anchor-pruning/)
+- [如何像主管一样组织 Agent 协作：FerryCat 契约编排中枢演进](/posts/2026/10/24/orchestrating-ai-agents-like-a-tech-lead/)

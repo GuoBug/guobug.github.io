@@ -10,6 +10,7 @@ read_time: "12 MIN READ"
 summary: "市面上充斥着在传统 CRUD 侧边栏硬塞聊天气泡的'+AI'套壳，而真正的 AI-Native 应用从第一天起就以大模型为核心发动机，以确定性状态机为制导轨道。本文以开源项目 PatchCat 为实战标本，图解剖析 AI-Native 的本质：从无序聊天框到 Kahn 拓扑 DAG 状态机调度，从上下文黑洞到双锚点原子事务裁剪，从黑盒盲赌到 Checkpoint 检查点逆向回溯与 Watchdog 死锁熔断。同时客观指出图形化 DAG 带来的认知门槛与端侧高并发 DOM 渲染代价。"
 summary_en: "The market is saturated with legacy CRUD wrappers masquerading as AI applications by grafting a chat sidebar onto outdated workflows. True AI-Native systems treat generative models as the core propulsion while using deterministic state machines as guiding rails. Using the open-source PatchCat orchestrator as an architectural blueprint, this visual guide deconstructs native paradigms: transitioning from unstructured chat streams to Kahn-scheduled DAG workflows, from context black holes to dual-anchor atomic transaction pruning, and from blind trial-and-error to checkpoint reverse BFS recovery and watchdog circuit breakers. It transparently evaluates cognitive onboarding friction and DOM rendering overhead."
 tags: [AI Workflow Orchestration, DAG State Machine, Kahn Algorithm, Local-First, Product Engineer, PatchCat, AI-Native]
+series: "AI-Native Architecture & Paradigms"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -170,6 +171,13 @@ PatchCat 坚持 Local-First 理念，优先在浏览器端纯前端运行。当�
 
 AI-Native 从来不是一句浮于表面的营销口号。它要求工程师放下对大模型“全知全能”的虚幻迷信，以敬畏之心重新审视软件工程的基本规律，在概率智能与确定性防线之间找到坚实平衡。
 
+
+### 延伸阅读
+
+- [English Edition: Visual Guide to True AI-Native Applications and Architecture](/posts/2026/10/09/visual-guide-to-ai-native-applications-and-architecture/)
+- [头部 AI 公司都在找的 AI-Native，到底在找什么？](/posts/2026/08/27/what-is-ai-native/)
+- [PatchCat 第一季收官复盘：纯端侧 AI 工作流引擎架构全景](/posts/2026/10/18/patchcat-season-1-finale-local-first-orchestrator-architecture/)
+- [PatchCat 实机演示 DEMO：纯前端零后端工作流引擎运行实录](/posts/2026/09/15/patchcat-demo-video/)
 ---
 
 > **关于作者**  

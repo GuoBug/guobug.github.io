@@ -134,6 +134,10 @@ MCP 负责把螺丝刀和扳手交到模型手里，却无法保证模型在修�
 
 它降低了整个行业接入工具的摩擦力。但当所有接口都变得易于插拔之后，真正拉开技术差距的，将不再是谁接入了多少个 MCP 工具，而是谁能在这些工具之上，构建出具备严谨拓扑结构、稳健状态流转与高容错性的业务系统。
 
+
+### 延伸阅读
+
+- [English Edition: What is MCP — Model Context Protocol Architecture and Trade-offs](/posts/2026/10/24/what-is-model-context-protocol-mcp-architecture-and-tradeoffs-en/)
 ---
 
 > **关于作者**  

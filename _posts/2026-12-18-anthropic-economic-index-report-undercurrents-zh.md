@@ -192,3 +192,9 @@ AI 似乎并未推高 AI 敞口较高职业的失业率。考虑到整体低失�
   url         = {https://www.anthropic.com/research/economic-index-december-2026-report},
 }
 ```
+
+### 延伸阅读
+
+- [做东西变快了，钱却更难挣了：AI 正在抽空组织的腰部骨干](/posts/2026/10/20/ai-hollows-out-middle-engineering-backbone/)
+- [当简历和 Demo 都变得廉价：AI 时代的技术招聘困局](/posts/2026/10/09/curse-of-zero-marginal-cost-and-recruiting-lemon-trap/)
+- [再见，安娜的档案：千禧年的互联网结束了](/posts/2026/12/18/goodbye-annas-archive-the-end-of-millennium-internet/)

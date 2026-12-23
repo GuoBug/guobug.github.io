@@ -326,6 +326,12 @@ Developers typically operate under different usernames across platforms (e.g., `
 ### Does implementing GEO hurt visual website aesthetics or performance?
 Not at all. A properly architected GEO system operates entirely within the semantic layer: HTML `<head>` metadata, Schema.org `<script type="application/ld+json">` tags, `robots.txt`, and dedicated root markdown files (`/llms.txt`). The human-facing presentation layer remains 100% clean, fast, and uncompromised.
 
+
+### Related Reading
+
+- [Chinese Edition: 从 SEO 到 GEO：大模型时代的个人站点语义图谱优化实战](/posts/2026/09/20/from-seo-to-geo-generative-engine-optimization/)
+- [Building a Client-Side DAG Runtime with Kahn's Algorithm](/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-algorithm/)
+- [Resisting Mode Gravity: Why Bigger LLMs Produce Mediocre Output](/posts/2026/09/22/resisting-mode-gravity-why-bigger-llms-produce-mediocre-output/)
 ---
 
 > **关于作者 / About the Author**  

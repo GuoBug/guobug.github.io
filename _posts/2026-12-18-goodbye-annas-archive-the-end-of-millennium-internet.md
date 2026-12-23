@@ -74,6 +74,12 @@ series: "Tech & Internet Essays"
 谢谢你，Z-Library。  
 谢谢你，安娜。
 
+
+### 延伸阅读
+
+- [译文：Anthropic 经济指数报告——暗流（Undercurrents）](/posts/2026/12/18/anthropic-economic-index-report-undercurrents-zh/)
+- [社区的生命周期：从礼貌共识到好恶筛除](/posts/2026/09/28/community-lifecycle-physical-constraints/)
+- [网红已死，“体验时代”降临：Dan Koe 个人品牌与数字手艺人方法论](/posts/2026/10/29/the-influencer-is-dead-experiential-era-dan-koe-digital-artisan/)
 ---
 
 > **关于作者**  

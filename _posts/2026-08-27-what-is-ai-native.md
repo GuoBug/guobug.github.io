@@ -9,6 +9,7 @@ summary: "深入剖析头部 AI 公司对人才与产品提出的“AI-Native”
 summary_en: "AI is not just a chat widget. True AI-Native software fundamentally restructures workflows and production relationships."
 read_time: "5 MIN READ"
 tags: [AI, AI-Native, Product Management, Mental Model, Agent, Workflow]
+series: "AI-Native Architecture & Paradigms"
 ---
 
 最近和不少头部 AI 公司交流，也聊了许多正在一线招人的 AI 独角兽团队。
@@ -125,3 +126,9 @@ AI 不是给老产品镀的一层金边，而是重新造物的原材料。
 
 所谓 AI-Native，从来不是去死记硬背最新的技术术语，而是：  
 **敢于在智能随手可得的时代，抛弃过去的惯性思维，去重新思考用户最本真的需求，并用新的协作方式与上下文理解，把结果最简单直接地交到用户手上。**
+
+### 延伸阅读
+
+- [AI-Native 图解+秒懂：结合 PatchCat 工作流拆解真正的 AI 原生架构](/posts/2026/10/08/ai-native-architecture-and-patchcat-visual-guide/)
+- [从 0 到 1 打造 AI 提示流编排器：双引擎架构与纯前端 DAG 实践（系列 01）](/posts/2026/08/28/ai-prompt-orchestrator-dual-engine/)
+- [某平台 AI 助手深度拆解：从数据鉴权与更新口径看行业 AI 落地水位](/posts/2026/08/17/zhipin-ai-product-analysis/)

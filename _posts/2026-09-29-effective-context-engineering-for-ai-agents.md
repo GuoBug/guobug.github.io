@@ -191,6 +191,11 @@ Anthropic 的终端编程 Agent 产品 Claude Code 便采用了这一思路：�
 
 更聪明的模型需要更少的教条约束，并拥有更大的自主决策空间。但无论模型参数如何演进，将上下文视作极其宝贵的物理资源，始终是构建可靠、可预期 Agent 系统的基石。
 
+
+### 延伸阅读
+
+- [PatchCat 上下文工程实战：双锚点滑动窗口与原子事务裁剪（系列 18）](/posts/2026/09/29/ai-prompt-orchestrator-context-engineering-dual-anchor-pruning/)
+- [DeepSeek Harness Super-Agent 系统架构与工程实践思路探讨](/posts/2026/11/01/deepseek-harness-super-agent-architecture/)
 ---
 
 > 原文作者署名：Anthropic Applied AI 团队（Prithvi Rajasekaran, Ethan Dixon, Carly Ryan, Jeremy Hadfield；贡献成员包括 Rafi Ayub, Hannah Moran, Cal Rueb, Connor Jennings 等）。  

@@ -9,6 +9,7 @@ summary: "录制了一段 PatchCat 核心功能的实机演示视频：带大家
 summary_en: "A complete screencast demo of PatchCat in action: showcasing zero-backend visual DAG workflow creation, multi-model streaming, conditional branch routing, instant drawer debugging, and production API deployment."
 read_time: "4 MIN READ"
 tags: [PatchCat, AI, Workflow, Visual Programming, Demo, YouTube, AI Pair Programming, Open Source]
+series: "PatchCat · AI Prompt Flow Orchestrator"
 ---
 
 > **项目开源仓库**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -87,3 +88,9 @@ tags: [PatchCat, AI, Workflow, Visual Programming, Demo, YouTube, AI Pair Progra
 - **GitHub 仓库**：[GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
 - **在线体验**：[PatchCat 在线运行](https://guobug.github.io/PatchCat/)  
 - **我的更多文章**：[Guo Qiang 的数字工作空间]({{ '/' | relative_url }})
+
+### 延伸阅读
+
+- [PatchCat 第一季收官复盘：纯端侧 AI 工作流引擎架构全景](/posts/2026/10/18/patchcat-season-1-finale-local-first-orchestrator-architecture/)
+- [从 0 到 1 打造 AI 提示流编排器：双引擎架构与纯前端 DAG 实践（系列 01）](/posts/2026/08/28/ai-prompt-orchestrator-dual-engine/)
+- [AI-Native 图解：结合 PatchCat 工作流拆解 AI 原生应用架构](/posts/2026/10/08/ai-native-architecture-and-patchcat-visual-guide/)

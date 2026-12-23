@@ -148,6 +148,11 @@ Yes. When using the `stdio` transport, the MCP Server runs as a local child proc
 ### Does MCP replace workflow orchestration frameworks like PatchCat?
 No. MCP is an atomic execution pipe, not an orchestrator. It possesses no awareness of graph topology, cycle detection, or multi-step rollback. Reliable systems use AI Workflow Orchestration engines to direct control flow, calling MCP tools only at individual execution nodes.
 
+
+### Related Reading
+
+- [Chinese Edition: 什么是 MCP：从大模型的通用 USB 接口到架构代价](/posts/2026/10/24/what-is-model-context-protocol-mcp-architecture-and-tradeoffs/)
+- [Agent Nodes and Tool Calling in Visual Workflow Engines](/posts/2026/11/17/agent-nodes-and-tool-calling-in-visual-workflow-engines/)
 ---
 
 > **About the Author**  

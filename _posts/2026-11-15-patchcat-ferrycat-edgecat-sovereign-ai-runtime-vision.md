@@ -112,6 +112,11 @@ Agent 之间不靠礼貌的自然语言寒暄交接，而是靠 UUID 租约防�
 
 ![主权边界与开放视界 抽象油画插图]({{ '/assets/images/illusion-sovereign-boundary-horizon.jpg' | relative_url }})
 
+
+### 延伸阅读
+
+- [给普通用户的 EdgeCat 使用说明书：装在自己电脑或 NAS 上的 AI 流量总管与隐私门卫](/posts/2026/11/23/edgecat-explained-for-everyday-ai-users/)
+- [FerryCat 零改盘提案、git apply 差分审计与 Worktree 物理隔离复盘](/posts/2026/12/01/zero-write-proposals-git-apply-differential-audit-and-worktree-isolation/)
 ---
 
 > **关于作者**  
