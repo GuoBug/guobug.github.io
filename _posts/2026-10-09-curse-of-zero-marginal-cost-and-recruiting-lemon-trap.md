@@ -13,6 +13,8 @@ summary_en: "Generative AI has made resumes, code, and prototypes cheaper to pro
 tags: [Information Asymmetry, Signaling Theory, Proof of Work, AI Workflow Orchestration, DAG State Machine, Deterministic Systems, Product Engineer]
 lang: "zh-CN"
 image: "/assets/images/curse-of-zero-marginal-cost-cover.jpg"
+seo_description: "生成式 AI 降低了简历、代码和原型的生产成本，却没有让企业更容易判断一个人的真实能力。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **TL;DR**: AI 正在降低简历、代码和项目原型的制作成本，但招聘真正需要的不是更多材料，而是更可靠的能力判断。简历可以被优化，Demo 可以被快速拼装，自动筛选也可以处理海量申请；然而，这些变化并没有消除求职者与企业之间的信息不对称，反而可能让双方更难识别真实能力。与其继续堆叠材料和过滤规则，不如把注意力放到工程决策、问题排查、长期项目演进以及真实业务反馈上。
@@ -56,7 +58,7 @@ image: "/assets/images/curse-of-zero-marginal-cost-cover.jpg"
 
 ---
 
-![双向零边际成本通缩圈 vs 状态流高信用防御架构图]({{ '/assets/images/flowchart-zero-marginal-cost-lemon-market.svg' | relative_url }})
+![双向零边际成本通缩圈 vs 状态流高信用防御架构图]({{ '/assets/images/flowchart-zero-marginal-cost-lemon-market.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -188,7 +190,7 @@ Star 数、下载量、用户数量和社区讨论，能够说明一个项目获
 
 ---
 
-![抽象扭曲的齿轮与“米字”星芒：时间演进的工程状态流]({{ '/assets/images/curse-of-zero-marginal-cost-pow-inflation.jpg' | relative_url }})
+![抽象扭曲的齿轮与“米字”星芒：时间演进的工程状态流]({{ '/assets/images/curse-of-zero-marginal-cost-pow-inflation.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -275,7 +277,7 @@ DAG，即有向无环图，常用于描述任务之间的依赖关系。它能�
 
 ---
 
-![持灯涉过泥泞急流的构建者：性能瓶颈与异常处理中的真实设计取舍]({{ '/assets/images/curse-of-zero-marginal-cost-muddy-friction.jpg' | relative_url }})
+![持灯涉过泥泞急流的构建者：性能瓶颈与异常处理中的真实设计取舍]({{ '/assets/images/curse-of-zero-marginal-cost-muddy-friction.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 

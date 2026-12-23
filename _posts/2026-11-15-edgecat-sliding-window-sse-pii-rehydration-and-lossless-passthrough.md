@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, SSE Streaming, Slid
 series: "EdgeCat · Local-First AI Inference Governance"
 lang: "zh-CN"
 image: "/assets/images/cover-edgecat-sse-sliding-window-rehydration.jpg"
+seo_title: "EdgeCat：流式 SSE 帧级滑动窗口零泄漏 PII 脱敏还原"
+seo_description: "在本地优先的 AI 推理网关中，对提示词中的手机号、密钥与内网 IP 进行入站掩码很容易，难的是在流式 SSE（Server-Sent Events）响应中将占位符无损还原。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - EdgeCat](https://github.com/GuoBug/EdgeCat) · 对应源码实现：[internal/filter/pii.go: 内存 Vault 与双游标滑动窗口](https://github.com/GuoBug/EdgeCat/blob/main/internal/filter/pii.go)、[internal/proxy/sse_rehydrator.go: 帧级三通道流式还原器](https://github.com/GuoBug/EdgeCat/blob/main/internal/proxy/sse_rehydrator.go)、[internal/proxy/protocol.go: 协议无损透传层](https://github.com/GuoBug/EdgeCat/blob/main/internal/proxy/protocol.go) 与 [internal/proxy/review_fixes_test.go: 跨帧双花括号断裂与多通道回归测试](https://github.com/GuoBug/EdgeCat/blob/main/internal/proxy/review_fixes_test.go)  
@@ -170,7 +173,7 @@ func (r *SlidingRehydrator) findUnclosedPrefixCut(s string) int {
 4. `findUnclosedPrefixCut` 返回 `len(s)`，把半截 `{{EC_PII_PHONE_1}` 直接刷给了客户端；等第 2 帧的 `}` 到达时，早已无法挽回。
 {% endraw %}
 
-![双花括号跨帧断裂与机械缓冲仓 哲思插图]({{ '/assets/images/illustration-edgecat-token-slicing-brace-trap.jpg' | relative_url }})
+![双花括号跨帧断裂与机械缓冲仓 哲思插图]({{ '/assets/images/illustration-edgecat-token-slicing-brace-trap.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 {% raw %}
 定位到这个切口后，我们在 `internal/filter/pii.go` 第 307 行补上了极其克制的三行手术刀修补：

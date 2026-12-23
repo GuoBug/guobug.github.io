@@ -14,6 +14,9 @@ series: "AI-Native Architecture & Paradigms"
 lang: "zh-CN"
 image: "/assets/images/ai-native-architecture-cover.jpg"
 alternate_en: "/posts/2026/10/09/visual-guide-to-ai-native-applications-and-architecture/"
+seo_title: "AI-Native 应用图解：结合 PatchCat 拆解原生架构"
+seo_description: "市面上充斥着在传统 CRUD 侧边栏硬塞聊天气泡的'+AI'套壳，而真正的 AI-Native 应用从第一天起就以大模型为核心发动机，以确定性状态机为制导轨道。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -51,7 +54,7 @@ IBM 曾给 **AI-Native（AI 原生）** 下过一个精准的行业定义：
 
 ---
 
-![传统 + AI 外挂与真正的 AI-Native 确定性架构全景对比]({{ '/assets/images/flowchart-ai-native-vs-traditional-app.svg' | relative_url }})
+![传统 + AI 外挂与真正的 AI-Native 确定性架构全景对比]({{ '/assets/images/flowchart-ai-native-vs-traditional-app.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -124,7 +127,7 @@ PatchCat 引入了基于不可变快照的 Checkpoint 机制：
 
 ---
 
-![确定性轨道制导概率性智能]({{ '/assets/images/ai-native-probabilistic-engine-rails.jpg' | relative_url }})
+![确定性轨道制导概率性智能]({{ '/assets/images/ai-native-probabilistic-engine-rails.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 

@@ -10,6 +10,7 @@ on:
       - 'llms-full.txt'
       - 'index.html'
       - 'about.html'
+      - 'about/index.html'
       - 'projects.html'
       - 'sitemap.xml'
   workflow_dispatch:

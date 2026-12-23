@@ -12,6 +12,8 @@ read_time: "8 MIN READ"
 tags: [Community Governance, Product Engineer, Mechanism Design, Proof of Work, Deterministic Systems, Input Friction]
 lang: "zh-CN"
 image: "/assets/images/community-cycle-genesis.jpg"
+seo_description: "新技术层出不穷，但多数新平台的治理形态仍停留在二十年前。。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 ![历史周期的十字路口]({{ '/assets/images/community-cycle-genesis.jpg' | relative_url }})
@@ -46,7 +48,7 @@ image: "/assets/images/community-cycle-genesis.jpg"
 
 问题根源在输入机制上。面对毫无限制的空白输入框，功利心会让用户本能选择阻力最小的路径：直接复制粘贴现成的小作文。在产品设计上，寄希望于用户的审美与自觉向来行不通。
 
-![信息密度的倾轧与窒息]({{ '/assets/images/community-imbalance-overload.jpg' | relative_url }})
+![信息密度的倾轧与窒息]({{ '/assets/images/community-imbalance-overload.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -64,7 +66,7 @@ image: "/assets/images/community-cycle-genesis.jpg"
 
 ---
 
-![社区演化与治理分岔机制图谱]({{ '/assets/images/flowchart-community-lifecycle.svg' | relative_url }})
+![社区演化与治理分岔机制图谱]({{ '/assets/images/flowchart-community-lifecycle.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -84,7 +86,7 @@ image: "/assets/images/community-cycle-genesis.jpg"
 
 一个成熟的社区不需要所有人彼此认同。它只需要明晰的物理边界，给气味相投的人划出一片干净的自留地。
 
-![用物理硬约束隔绝混乱漩涡]({{ '/assets/images/community-deterministic-sanctuary.jpg' | relative_url }})
+![用物理硬约束隔绝混乱漩涡]({{ '/assets/images/community-deterministic-sanctuary.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 
 ### 延伸阅读

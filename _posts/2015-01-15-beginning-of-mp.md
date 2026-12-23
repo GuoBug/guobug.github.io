@@ -9,6 +9,7 @@ summary: "来自腾讯产品经理的经典分享：腾讯内部不谈“产品�
 read_time: "8 MIN READ"
 tags: ['product manager', 'Tencent', 'Service Design']
 lang: "zh-CN"
+seo_description: "来自腾讯产品经理的经典分享：腾讯内部不谈“产品”和“功能”，谈的是“服务”和“特性”。"
 ---
 
 腾讯善于做产品，世人皆知。但其实在腾讯内部，很少提“产品”和“功能”。

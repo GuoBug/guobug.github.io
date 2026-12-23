@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, TOCTOU, Code Review
 series: "FerryCat · Multi-Agent Contract Orchestration"
 lang: "zh-CN"
 image: "/assets/images/cover-align-baseline-whole-file-fingerprint.jpg"
+seo_description: "在多智能体协作编程中，大模型频繁出现的‘胡说八道’与假性报错，根源往往是输入上下文在磁盘上遭遇了物理静默脏读与 TOCTOU 竞争。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应架构决策：[ADR-0002: 指针指纹与 TOCTOU 防御](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0002-fingerprint-toctou-and-cross-model-audit_zh.md) 与 [ADR-0004: 审议分离协议与软失败缓冲](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0004-review-mutation-separation-and-toctou-buffer_zh.md)  
@@ -50,7 +52,7 @@ export interface ContractPointer {
 
 计算一个 100KB 的源码文件的 SHA-256 哈希仅仅耗时几十微秒，但这个微小的物理锚点，让后续任何 Agent 领单时的校验动作拥有了绝对的数学确定性。
 
-![FerryCat TOCTOU 防御与审议分离架构图]({{ '/assets/images/flowchart-ferrycat-toctou-separation-architecture.svg' | relative_url }})
+![FerryCat TOCTOU 防御与审议分离架构图]({{ '/assets/images/flowchart-ferrycat-toctou-separation-architecture.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 二、 真实事故复盘：一次“好心办坏事”引发的血案
 
@@ -73,7 +75,7 @@ export interface ContractPointer {
 
 审查方觉得委屈：我明明找出了系统漏洞，顺手帮忙修好，凭什么直接抹杀我的劳动成果？看门狗也觉得冤枉：我的系统规约写得清清楚楚，基线在脚底下被改动了，绝不能允许在受污染的代码上交单。
 
-![看门狗与软失败救济 思想交锋插图]({{ '/assets/images/illustration-toctou-soft-fail-dialectic.jpg' | relative_url }})
+![看门狗与软失败救济 思想交锋插图]({{ '/assets/images/illustration-toctou-soft-fail-dialectic.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 三、 架构深层矛盾：“证据通道”与“交付通道”的互斥
 

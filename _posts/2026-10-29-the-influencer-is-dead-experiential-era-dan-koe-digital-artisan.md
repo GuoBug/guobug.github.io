@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, Digital Artisan, Pr
 series: "Solo Product Engineering · Modern Playbook"
 lang: "zh-CN"
 image: "/assets/images/cover-dan-koe-digital-artisan-experiential-era.jpg"
+seo_description: "当大众不再为流水线包装的虚假光环买单，以真实个体经历为支点的轻量数字产品正在规模化爆发。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 往期专栏回顾：📖 [长跑任务不空手：FerryCat 的惰性心跳续期与超时残片打捞机制]({{ '/posts/2026/10/26/never-return-empty-handed-lazy-heartbeat-and-salvage/' | relative_url }})  
@@ -45,7 +47,7 @@ image: "/assets/images/cover-dan-koe-digital-artisan-experiential-era.jpg"
 
 在做软件系统设计时，我们经常强调系统的确定性。做个人内容同样如此：关注度与商业回报，只是高质量交付后自然附带的副产物。数字手艺人拒绝把精力耗费在迎合算法短时波动的微操上，而是将每一次公开发布，当成**确定性工作流**中的一次原型验证。
 
-![Dan Koe 数字手艺人工作流引擎架构图]({{ '/assets/images/flowchart-dan-koe-digital-artisan-workflow.svg' | relative_url }})
+![Dan Koe 数字手艺人工作流引擎架构图]({{ '/assets/images/flowchart-dan-koe-digital-artisan-workflow.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 二、 落地管线：构建个人的思想资产引擎
 
@@ -71,7 +73,7 @@ $$\text{高穿透力内容} = \text{偏爱看板的深度视角} \times \text{�
 - 长期订阅具有严苛筛选标准的垂直技术架构博客；
 - 仅保留极少数每次表达都能提供实质性增量信息的严肃作者。
 
-![5 维切角棱镜折射哲思油画]({{ '/assets/images/illustration-five-prisms-perspective-refraction.jpg' | relative_url }})
+![5 维切角棱镜折射哲思油画]({{ '/assets/images/illustration-five-prisms-perspective-refraction.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 模块二：反向工程与 5 维切角矩阵
 
@@ -115,7 +117,7 @@ $$\text{高穿透力内容} = \text{偏爱看板的深度视角} \times \text{�
 如果某个角度立不住，直接指出来。不要直接帮我写成品帖子。
 ```
 
-![刚需痛点信号与轻量 MVP 交付哲思油画]({{ '/assets/images/illustration-mvp-pain-signal-resonance.jpg' | relative_url }})
+![刚需痛点信号与轻量 MVP 交付哲思油画]({{ '/assets/images/illustration-mvp-pain-signal-resonance.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 模块三：基于痛点信号的轻量商业化
 

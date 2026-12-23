@@ -14,6 +14,18 @@ series: "AI-Native Architecture & Paradigms"
 lang: "en"
 image: "/assets/images/ai-native-architecture-cover.jpg"
 alternate_zh: "/posts/2026/10/08/ai-native-architecture-and-patchcat-visual-guide/"
+seo_title: "Visual Guide to AI-Native Architecture with PatchCat"
+seo_description: "A visual, first-principles guide to genuine AI-Native software architecture."
+last_modified_at: "2026-12-23T03:28:01Z"
+faqs:
+  - q: "What is the mathematical litmus test for an AI-Native application?"
+    a: "The definitive test is causal indispensability: if you set the model invocation probability or response vector to null, does the software collapse entirely? If the primary workflow can still execute through legacy deterministic fallbacks, the system is a \"+AI\" wrapper. In an AI-Native system, the generative engine performs essential cognitive routing and synthesis without which the pipeline cannot proceed."
+  - q: "Why does PatchCat use Kahn's algorithm for client-side DAG scheduling?"
+    a: "Kahn's algorithm operates with optimal time complexity of O(|V| + |E|). Unlike simple depth-first search (DFS) which outputs a flat sequential order, Kahn's algorithm partitions graph nodes into distinct Wavefront Concurrency matrices based on zero-in-degree resolution. This allows independent nodes in the same wavefront to execute in parallel while guaranteeing topological ordering."
+  - q: "How does dual-anchor pruning prevent the \"lost in the middle\" attention degradation?"
+    a: "Transformer attention decays when key system directives are buried beneath long histories of verbose tool calls. Dual-anchor pruning locks the system instructions (messages[0]) and original user objective (messages[1]) at the beginning of the context window. Intermediate tool logs are compressed into high-density summaries, allowing the model's attention budget to remain focused on the original prompt anchors."
+  - q: "Why build a browser-based local-first engine rather than a Python FastAPI backend?"
+    a: "Server-based orchestrators introduce infrastructure maintenance, credential leaks, and round-trip network latency. Running 100% in-browser via GitHub Pages eliminates cloud hosting costs, offers instantaneous visual feedback at 60 FPS, and preserves data privacy through Bring-Your-Own-Key (BYOK) architecture where credentials never touch third-party servers."
 ---
 
 > Open-Source Repository: [https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -45,7 +57,7 @@ To visualize this generational divide, the architectural differences between a l
 
 ---
 
-![Traditional + AI Wrapper vs True AI-Native Deterministic Architecture Diagram]({{ '/assets/images/flowchart-ai-native-vs-traditional-app-en.svg' | relative_url }})
+![Traditional + AI Wrapper vs True AI-Native Deterministic Architecture Diagram]({{ '/assets/images/flowchart-ai-native-vs-traditional-app-en.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -118,7 +130,7 @@ PatchCat incorporates an immutable JSON Checkpoint architecture:
 
 ---
 
-![Guiding Probabilistic Power with Deterministic Rails]({{ '/assets/images/ai-native-probabilistic-engine-rails.jpg' | relative_url }})
+![Guiding Probabilistic Power with Deterministic Rails]({{ '/assets/images/ai-native-probabilistic-engine-rails.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 

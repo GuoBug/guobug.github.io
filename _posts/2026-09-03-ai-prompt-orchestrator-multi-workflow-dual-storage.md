@@ -12,6 +12,9 @@ tags: [AI, React Flow, Zustand, FastAPI, SQLAlchemy, StorageAdapter, Architectur
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/drawer-ui-showcase.png"
+seo_title: "PatchCat 04：状态机分层解耦与双模本地存储实战"
+seo_description: "深度复盘 AI 提示流编排器 PatchCat 架构升级：突破单画布限制，抽屉式多流程可视化管理、useProjectStore 与 useWorkflowStore 状态机分层解耦（0 脏重绘 / 60fps）。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -57,7 +60,7 @@ image: "/assets/images/drawer-ui-showcase.png"
 
 如果把所有数据混在同一个 Store 里，侧边栏切换时极易引起整个画布无意义的重绘。我们将前端状态机划分为两个清晰的职责层：
 
-![前端状态机分层解耦架构]({{ '/assets/images/state-machine-architecture.png' | relative_url }})
+![前端状态机分层解耦架构]({{ '/assets/images/state-machine-architecture.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 - **`useProjectStore`（工程管理层）**：只管理目录树、工作流列表元数据与激活 ID，负责持久化落盘与远端同步；
 - **`useWorkflowStore`（画布调度层）**：专注于当前画布上的节点坐标、连线拓扑与实时执行状态；
@@ -82,7 +85,7 @@ image: "/assets/images/drawer-ui-showcase.png"
 
 为了兼顾关系检索的高性能与工作流图的灵活性，同时让初次接触项目的开发者无需搭建复杂容器即可极速起步，我们采用了**混合 ORM 建模**与**自适应连接引擎**：
 
-![后端底座：DAG 图建模与环境感知自适应引擎]({{ '/assets/images/backend-architecture-code.png' | relative_url }})
+![后端底座：DAG 图建模与环境感知自适应引擎]({{ '/assets/images/backend-architecture-code.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 1. **DAG 混合建模设计**：关系表字段（`id`、`folder_id`、`name`）用于高频索引与级联目录检索；节点与连线拓扑采用 `JSONB` 原生落盘（SQLite 下自适应回退为 `JSON`），兼备无模式灵活性与极速读取性能。
 2. **环境感知自适应机制**：
@@ -106,7 +109,7 @@ image: "/assets/images/drawer-ui-showcase.png"
 
 ### 2. 代码对比：写死判断 vs 契约抽象适配器
 
-![StorageAdapter 适配器设计模式对比]({{ '/assets/images/storage-adapter-comparison.png' | relative_url }})
+![StorageAdapter 适配器设计模式对比]({{ '/assets/images/storage-adapter-comparison.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 - ❌ **传统反模式**：每次保存都要手动写 `if (mode === 'local') ... else if (mode === 'server') ...`，胶水逻辑散落整个项目，扩展性极其脆弱；
 - ✅ **标准适配器契约**：通过定义 `IStorageAdapter` 统一接口，工厂动态派发对应实例。上层 UI 彻底解放，只需调用 `await adapter.saveWorkflow(...)`，一行代码搞定保存。
@@ -127,7 +130,7 @@ image: "/assets/images/drawer-ui-showcase.png"
 
 在落地双模切换时，我们还解决了一个非常关键的“冷启动”体验问题：当用户第一次把存储模式从本地切换到全新的后端数据库时，新数据库往往是空的，如果直接展示会导致侧边栏一片空白，给用户造成“数据丢失”的困惑。
 
-![平滑冷启动与自动种子初始化机制]({{ '/assets/images/storage-auto-seed.png' | relative_url }})
+![平滑冷启动与自动种子初始化机制]({{ '/assets/images/storage-auto-seed.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 我们在 `syncWithStorage()` 中加入了**智能自动播种（Auto-Seed）**机制：
 - **状态嗅探**：首次连入后端时探查远程目录与流程列表；

@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, Architectural Purity, Schem
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/architectural-purity-mcnemar-cover.jpg"
+seo_title: "PatchCat 16：架构纯度清洗与 McNemar 统计检验复盘"
+seo_description: "在搭建完物理受限解码、契约守卫、自愈状态机与终极兜底防线后，PatchCat 迎来 Module 0 阶段复盘：一是引擎核心代码被具体业务工单 Schema 污染。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -147,7 +150,7 @@ export function getSchema(name: string): z.ZodTypeAny | undefined {
 
 经过前四篇的迭代、踩坑与回滚，我们为 PatchCat 构建了分层防御体系：
 
-![Module 0 确定性结构化输出与分层防御全景图谱]({{ '/assets/images/flowchart-module-0-full-defense-architecture.svg' | relative_url }})
+![Module 0 确定性结构化输出与分层防御全景图谱]({{ '/assets/images/flowchart-module-0-full-defense-architecture.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 - L1 负责物理语法：通过受限解码与协商机制统一各厂商接口行为，保障 JSON 语法闭合；
 - L2 负责业务契约：以 Zod 作为单一事实来源，拦截数值越界与逻辑冲突；

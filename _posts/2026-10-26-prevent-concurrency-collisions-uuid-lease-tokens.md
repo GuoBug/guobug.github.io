@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, CAS, Lease Token, F
 series: "FerryCat · Multi-Agent Contract Orchestration"
 lang: "zh-CN"
 image: "/assets/images/cover-prevent-concurrency-collisions-uuid-lease.jpg"
+seo_description: "在多智能体协作系统中，当多个同类 Worker 实例在毫秒级内同时争抢工单时，传统的先查后改与粗暴身份校验会瞬间引发严重的任务撞车与同名越权串单。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应检查点：[FC-301: 独占租约令牌安全防御](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts#L1511-L1626) 与 [ADR-0005: 受控守护进程与原子 CAS 租约](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0005-controlled-daemon-and-process-supervision_zh.md)  
@@ -42,7 +44,7 @@ image: "/assets/images/cover-prevent-concurrency-collisions-uuid-lease.jpg"
 
 我们需要的方案必须极其轻量：它运行在无网络依赖的单文件 SQLite 之上，依靠单条 SQL 语句底层的原子性，实现微秒级的**无锁乐观抢占（Lock-Free CAS）**。
 
-![FerryCat 原子 CAS 与租约令牌治理架构图]({{ '/assets/images/flowchart-ferrycat-cas-lease-token-concurrency.svg' | relative_url }})
+![FerryCat 原子 CAS 与租约令牌治理架构图]({{ '/assets/images/flowchart-ferrycat-cas-lease-token-concurrency.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 二、 第一道防线：单语句 SQL CAS 原子抢单
 
@@ -103,7 +105,7 @@ if (Number(updateResult.changes) !== 1) {
 
 在 **AI 工作流编排** 的体系里，仅凭一个静态的身份字符串，根本无法区分“谁才是这次认领执行周期的真正主人”。
 
-![令牌门禁与同名防冒充 思想交锋插图]({{ '/assets/images/illustration-uuid-token-impersonation-guard.jpg' | relative_url }})
+![令牌门禁与同名防冒充 思想交锋插图]({{ '/assets/images/illustration-uuid-token-impersonation-guard.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 四、 核心破局：UUID 独占租约令牌（FC-301）与全生命周期守卫
 

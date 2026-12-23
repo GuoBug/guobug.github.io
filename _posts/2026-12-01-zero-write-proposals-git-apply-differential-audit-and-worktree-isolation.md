@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, MCP, Git Worktree, 
 series: "FerryCat · Multi-Agent Contract Orchestration"
 lang: "zh-CN"
 image: "/assets/images/cover-ferrycat-proposal-worktree-isolation.jpg"
+seo_title: "FerryCat：零改盘提案、git apply 差分审计与 Worktree 隔离"
+seo_description: "当两个桌面 IDE 里的 AI 编程助手共享同一个本地代码仓库并同时改动文件，原本为了提效的并发协同很快就会演变成静默覆盖与脏状态死锁。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 核心架构文档：[ADR-0007: 角色裁剪、零改盘提案与自愈信封](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0007-scoped-mcp-surface-proposal-patch-and-remediation_zh.md)、[ADR-0008: 终态存储清理、冲突导出与 Git Worktree 隔离](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0008-prune-patch-export-and-worktree-isolation_zh.md) · 测试验证：[Test 23 ~ Test 24](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts)  
@@ -73,7 +76,7 @@ ADR-0007 第一版写完、23 组测试全绿并且推送之后，看着改动�
 
 这一查，果然在 JS 解析器与 C 语言 `git apply` 的差分行为、SQLite 并发 CAS 以及 Windows 文件系统上，接连挖出了 6 个极具代表性的底层坑。
 
-![补丁解析差分安全哨兵 概念插图]({{ '/assets/images/illustration-git-apply-differential-sentinel.jpg' | relative_url }})
+![补丁解析差分安全哨兵 概念插图]({{ '/assets/images/illustration-git-apply-differential-sentinel.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. C 引号八进制 `\000` 路径截断绕过
 Git 的 diff 路径支持 C 语言转义引号（例如 `"b/path with space"`）。初版解析器把引号里的八进制序列简单还原后直接交给正则黑名单检查。AI 在审计时构造了一个极其刁钻的样本：
@@ -134,7 +137,7 @@ new file mode 100644
 
 在 ADR-0008 中，我们在不新增任何 npm 依赖、也不新增任何契约状态的前提下，在 `supervisor` 与 `daemon` 层引入了可选的 `isolation: "worktree"`（[src/worktree.ts](https://github.com/GuoBug/FerryCat/blob/main/src/worktree.ts)）：
 
-![临时分离 Worktree 隔离岛 概念插图]({{ '/assets/images/illustration-ephemeral-worktree-sandbox.jpg' | relative_url }})
+![临时分离 Worktree 隔离岛 概念插图]({{ '/assets/images/illustration-ephemeral-worktree-sandbox.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 - 分离 `HEAD` 隔离运行：拉起子进程前，在 `os.tmpdir()/ferrycat-wt-*` 创建分离 `HEAD` 工作树，并校验临时树内的 `pointers` 与派单基线 SHA-256 完全一致（如果宿主有未提交改动导致与 `HEAD` 不符，直接报 `WORKTREE_HEAD_MISMATCH` 快速失败）。子进程在临时树里可以随意改文件、生成二进制、跑完整构建和测试，宿主 IDE 的文件监听器完全不受打扰。
 - 双轨产物回收：在 `proposal` 模式下，Worker 只要在隔离树里改好代码并跑通测试，就算 stdout 没手动拼接 diff，Supervisor 也会自动用 `git add -N` 加 `git diff --relative HEAD` 提取标准 `proposed_patch`，宿主磁盘依旧零改动；在 `direct` 模式下，则突破 512KB 限制支持原始二进制 Buffer 原子同步回宿主，并在写盘前二次核验宿主基线 SHA-256（若执行期间人手改了宿主文件，立刻报 `WORKTREE_HOST_BASELINE_DRIFTED` 拒绝覆盖）。

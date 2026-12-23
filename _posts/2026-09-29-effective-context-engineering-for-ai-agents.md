@@ -12,6 +12,9 @@ read_time: "15 MIN READ"
 tags: [Context Engineering, AI Workflow Orchestration, DAG State Machine, Transformer Attention Budget, Context Rot, Compaction, Multi-Agent Architecture, Claude Code, Product Engineer]
 lang: "zh-CN"
 image: "/assets/images/anthropic-context-engineering-og.png"
+seo_title: "AI Agent 上下文工程：从 Prompt 到 Context 的演进"
+seo_description: "在应用 AI 领域，工程重心正从打磨提示词转向设计最优上下文配置。。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 原文作者：Anthropic Applied AI 团队（Prithvi Rajasekaran, Ethan Dixon, Carly Ryan, Jeremy Hadfield 等）  
@@ -40,7 +43,7 @@ image: "/assets/images/anthropic-context-engineering-og.png"
 
 提示词工程侧重于如何编写和编排给模型的指令文本，以获得最优结果。而上下文工程则是指一套在推理期间精选、组织和维护最优 Token（信息）集合的综合策略，这涵盖了提示词之外的所有动态信息。
 
-![提示词工程 vs. 上下文工程]({{ '/assets/images/anthropic-prompt-vs-context-engineering.png' | relative_url }})
+![提示词工程 vs. 上下文工程]({{ '/assets/images/anthropic-prompt-vs-context-engineering.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 *在单次提示词工程（左）中，上下文是离散静态的；而在面向智能体的上下文工程（右）中，环境信息与工具调用结果在多轮循环中持续涌入，系统必须在每轮推理决策前进行动态提纯与精简。*
 
@@ -60,7 +63,7 @@ image: "/assets/images/anthropic-context-engineering-og.png"
 
 虽然不同模型表现出的衰退斜率有所差异，但这种现象在所有前沿架构中普遍存在。上下文是一项边际收益递减的有限资源。正如人类受限于有限的工作记忆容量，LLM 在解析庞大上下文时同样消耗着有限的**注意力预算**（Attention Budget）。新注入的每个 Token 都会在某种程度上消耗这一预算，因而对输入给模型的 Token 进行审慎剪裁显得尤为关键。
 
-![注意力预算与高信噪比 Token 提纯]({{ '/assets/images/context-engineering-attention-budget.jpg' | relative_url }})
+![注意力预算与高信噪比 Token 提纯]({{ '/assets/images/context-engineering-attention-budget.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 注意力稀缺源于 LLM 底层的 Transformer 架构。在该架构下，上下文内的每个 Token 都会与其他所有 Token 建立注意力关联。对于 $n$ 个 Token，系统需要维护 $O(n^2)$ 的两两成对关系。
 
@@ -87,7 +90,7 @@ image: "/assets/images/anthropic-context-engineering-og.png"
 
 合适的高度既具体到足以明确引导动作走向，又灵活到为模型留出充足的启发式判断空间。
 
-![校准系统提示词的合适高度]({{ '/assets/images/anthropic-calibrating-system-prompt.png' | relative_url }})
+![校准系统提示词的合适高度]({{ '/assets/images/anthropic-calibrating-system-prompt.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 *在提示词光谱的两端，一端是脆弱写死的 if-else 规则，另一端是过于空泛或默认共享先验知识的指令。优秀的设计应处于兼顾指导性与灵活性的适中高度（Just right）。*
 
@@ -137,7 +140,7 @@ Anthropic 的终端编程 Agent 产品 Claude Code 便采用了这一思路：�
 
 等待物理上下文窗口的无限扩大并不现实。在可预见的未来，无论窗口如何扩容，上下文污染与注意力退化在长程复杂推理中依然是工程瓶颈。为了支持 Agent 在长时序下稳定工作，Anthropic 沉淀了**长周期任务三级防御**体系：
 
-![Anthropic 上下文工程架构与长周期防御体系]({{ '/assets/images/flowchart-context-engineering-architecture.svg' | relative_url }})
+![Anthropic 上下文工程架构与长周期防御体系]({{ '/assets/images/flowchart-context-engineering-architecture.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 上下文压实（Compaction）
 
@@ -167,7 +170,7 @@ Anthropic 的终端编程 Agent 产品 Claude Code 便采用了这一思路：�
 
 这种设计实现了关注点分离：嘈杂的排查上下文被有效隔绝在子智能体内部，主智能体得以专注于全局推演与综合裁决。
 
-![结构化记忆核心与子智能体认知隔离]({{ '/assets/images/context-engineering-subagent-memory.jpg' | relative_url }})
+![结构化记忆核心与子智能体认知隔离]({{ '/assets/images/context-engineering-subagent-memory.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 4. 方案选型权衡
 

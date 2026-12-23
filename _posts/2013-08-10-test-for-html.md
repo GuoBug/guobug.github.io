@@ -9,6 +9,7 @@ summary: "从 Flash embed 到 iframe 视频嵌入，记录早期在 Markdown 静
 read_time: "2 MIN READ"
 tags: ['Markdown', 'Hugo', 'HTML']
 lang: "zh-CN"
+noindex: true
 ---
 
 这个是用HTML的

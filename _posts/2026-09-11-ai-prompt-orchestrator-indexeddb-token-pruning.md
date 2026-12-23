@@ -12,6 +12,9 @@ tags: [AI, IndexedDB, Context Pruning, Token Budget, Session Storage, React Flow
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/indexeddb-session-storage-architecture.png"
+seo_title: "PatchCat 08：IndexedDB 会话存储与动态 Token 修剪"
+seo_description: "深度复盘 AI 提示流编排器 PatchCat 从单次交互迈向多轮工业级对话的底层重构：打破 sessionStorage 的 5MB 同步阻塞枷锁。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -70,7 +73,7 @@ image: "/assets/images/indexeddb-session-storage-architecture.png"
 
 针对多工作流隔离与跨环境测试两大核心诉求，我们通过复合主键与环境探针建立了底层安全防线：
 
-![复合主键隔离与双模环境降级架构]({{ '/assets/images/indexeddb-keypath-ci-fallback.png' | relative_url }})
+![复合主键隔离与双模环境降级架构]({{ '/assets/images/indexeddb-keypath-ci-fallback.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 命名空间隔离与复合主键（Composite KeyPath）
 为了根治多工作流之间的记忆串台，会话记录摒弃了全局扁平存储，采用 `${workflowId}::${sessionId}` 作为 ObjectStore 的复合主键。无论用户在左侧如何自由切换工作流画布，各流程的会话记录在底层索引空间中绝对物理正交，彻底杜绝了“智能客服”与“SQL 转换器”等异构提示词上下文相互污染。
@@ -86,12 +89,12 @@ image: "/assets/images/indexeddb-session-storage-architecture.png"
 
 为此，我们在 `pruneConversationMessages` 中实现了兼顾**问答配对、Token 预算与混合防溢出**的三级决策矩阵：
 
-![多轮对话上下文动态修剪与零配置变量注入]({{ '/assets/images/token-pruning-context-injection.png' | relative_url }})
+![多轮对话上下文动态修剪与零配置变量注入]({{ '/assets/images/token-pruning-context-injection.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 策略 A：成对滑动窗口（Sliding Window）
 大模型交互必须以“用户提问 + 助手回答”成对闭环。滑动窗口按对话轮次执行成对保留：
 
-![成对滑动窗口容量决策算法]({{ '/assets/images/sliding-window-formula.png' | relative_url }})
+![成对滑动窗口容量决策算法]({{ '/assets/images/sliding-window-formula.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 有效杜绝了只截出半句回复或丢失上文提问的语义断裂问题。
 
@@ -150,7 +153,7 @@ inputsBag['history'] = plainTextHistory;
 根据上述背景回答当前用户问题：{{input}}
 ```
 
-![多轮上下文自由插拔：告别蜘蛛网连线的优雅消费]({{ '/assets/images/context-history-hot-plug.png' | relative_url }})
+![多轮上下文自由插拔：告别蜘蛛网连线的优雅消费]({{ '/assets/images/context-history-hot-plug.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 **正如上图所示：底层引擎自动完成上下文捕获、多轮修剪与变量注入。工程师就像拿着热插拔记忆插头，无需在画布上额外拉出任何蜘蛛网般的连线，就能在不同工作流之间随心所欲自由复用多轮记忆！**
 

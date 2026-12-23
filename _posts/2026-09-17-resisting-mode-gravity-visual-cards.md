@@ -12,6 +12,9 @@ tags: [AI, Mode Gravity, Xiaohongshu, Visual Cards, Prompt Engineering, PatchCat
 series: "AI Engineering Philosophy"
 lang: "zh-CN"
 image: "/assets/images/xhs-mode-gravity-01-cover.png"
+seo_title: "抵抗众数引力图文集：为何更强 AI 反而产出废话"
+seo_description: "将 4000 字深度长文《抵抗众数引力》升维重构为 5 张新野兽派（Neo-Brutalism）高信息密度图文卡片：拆解模型众数、人类惰性与 RLHF 谄媚的三重锁死飞轮。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源仓库**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -42,7 +45,7 @@ image: "/assets/images/xhs-mode-gravity-01-cover.png"
 
 ## 02 / 05 · 根因剖析：众数引力与三重锁死负向飞轮
 
-![02 / 05 · 根因剖析：众数引力与三重锁死负向飞轮]({{ '/assets/images/xhs-mode-gravity-02-flywheel.png' | relative_url }})
+![02 / 05 · 根因剖析：众数引力与三重锁死负向飞轮]({{ '/assets/images/xhs-mode-gravity-02-flywheel.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### ⚙️ 三重锁死飞轮拆解：
 平庸绝不是模型的随机 Bug，而是概率采样的底层物理法则与人类本能协同的结果：
@@ -57,7 +60,7 @@ image: "/assets/images/xhs-mode-gravity-01-cover.png"
 
 ## 03 / 05 · 破局之道：认知重构——从语义接龙走向差分做功
 
-![03 / 05 · 破局之道：认知重构：从语义接龙走向差分做功]({{ '/assets/images/xhs-mode-gravity-03-diffing.png' | relative_url }})
+![03 / 05 · 破局之道：认知重构：从语义接龙走向差分做功]({{ '/assets/images/xhs-mode-gravity-03-diffing.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 🚀 从补全到度量（Diffing）的三大质变：
 要想挣脱众数引力，必须向交互系统持续注入一个外力源——**挂载显式目标标尺（Target Anchor Scale）**：
@@ -73,7 +76,7 @@ image: "/assets/images/xhs-mode-gravity-01-cover.png"
 
 ## 04 / 05 · 工程解耦：Model 纯算力 vs Harness 业务护城河
 
-![04 / 05 · 工程解耦：系统级工程解耦：Model 纯算力 vs Harness 业务护城河]({{ '/assets/images/xhs-mode-gravity-04-decoupling.png' | relative_url }})
+![04 / 05 · 工程解耦：系统级工程解耦：Model 纯算力 vs Harness 业务护城河]({{ '/assets/images/xhs-mode-gravity-04-decoupling.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 🛡️ 架构铁律：绝不能让模型“既当选手，又当裁判”！
 在自研 **PatchCat** 提示流编排器的实践中，我们彻底推翻了“在长 Prompt 中让模型自检漏洞”的脆弱模式，实现了两层严格工程解耦：
@@ -91,7 +94,7 @@ image: "/assets/images/xhs-mode-gravity-01-cover.png"
 
 ## 05 / 05 · 认知收敛：三大工程法则与实战大讨论
 
-![05 / 05 · 认知收敛：三大工程法则与实战大讨论]({{ '/assets/images/xhs-mode-gravity-05-summary.png' | relative_url }})
+![05 / 05 · 认知收敛：三大工程法则与实战大讨论]({{ '/assets/images/xhs-mode-gravity-05-summary.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 📋 落地准则与行动清单：
 1. **法则一 · 显式标尺优先**：未定义质量水位线之前，绝不启动无意义的上下文漫谈；

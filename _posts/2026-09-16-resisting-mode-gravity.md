@@ -13,6 +13,8 @@ series: "AI Engineering Philosophy"
 lang: "zh-CN"
 image: "/assets/images/mode-gravity-vs-differential-scale.png"
 alternate_en: "/posts/2026/09/22/resisting-mode-gravity-why-bigger-llms-produce-mediocre-output/"
+seo_description: "深入剖析人机协同中的“众数引力”与隐性平庸茧房：为什么盲目追求高智商底座反而产出正确的废话？"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源仓库**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -71,7 +73,7 @@ alternate_en: "/posts/2026/09/22/resisting-mode-gravity-why-bigger-llms-produce-
 
 真正具备工业级韧性的人机协同架构，必须实现**底座引擎（Model）与业务控制框架（Harness）的系统级解耦**：
 
-![底座模型与业务 Harness 系统级解耦]({{ '/assets/images/model-harness-decoupled-architecture.png' | relative_url }})
+![底座模型与业务 Harness 系统级解耦]({{ '/assets/images/model-harness-decoupled-architecture.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 * **Model 只负责提供马力**：底座模型就是汽车发动机——今天考虑性价比调 DeepSeek，明天需要深度推理换 Claude，即插即用。模型的切换应是工程运维决策，而非系统架构决策。
 * **Harness 才是护城河**：业务约束、质量阈值、红蓝对抗规则与多阶段编排，才是不可替代的核心资产。目标标尺绝非一句空泛的人设声明，而是 Harness 里实打实的断言规则和拦截评估器——生成物未达水位线，系统直接拦截打回重跑。

@@ -12,6 +12,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, Constrained Decoding, Logit
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/structured-output-eval-prerequisite-cover.jpg"
+seo_title: "PatchCat 14：结构化输出约束与 Eval 评测业务契约"
+seo_description: "模型输出不稳定时，下游的 JSON.parse 和 Eval 断言随时会炸。。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -47,9 +50,9 @@ Demo 层面上，它算是个成型的项目了。但我想要的不是"截图�
 
 在聊天框里，模型开头加一句"好的，这是为您整理的数据："，或者结尾漏一个右括号，人眼会自动补上，不当回事。但在编排系统里，只要几十次调用里有一次吐出未闭合的括号、混进 Markdown 围栏、或者把数值 `1` 写成字符串 `"1"`，下游的 `JSON.parse` 或评分脚本就抛一个未捕获的 `SyntaxError`，整条 DAG 当场断掉。
 
-![传统脆弱断流 vs PatchCat 确定性闭环防线]({{ '/assets/images/flowchart-fragile-vs-deterministic-pipeline.svg' | relative_url }})
+![传统脆弱断流 vs PatchCat 确定性闭环防线]({{ '/assets/images/flowchart-fragile-vs-deterministic-pipeline.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
-![确定性白盒铁轨 vs 脆弱断裂的概率湍流]({{ '/assets/images/deterministic-rails-vs-fragile-flow.jpg' | relative_url }})
+![确定性白盒铁轨 vs 脆弱断裂的概率湍流]({{ '/assets/images/deterministic-rails-vs-fragile-flow.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 - 脆弱的传统链路：`LLM 自由输出` $\to$ 混杂文本 / 残缺括号 $\to$ `JSON.parse()` 抛出 `SyntaxError` $\to$ 整条 DAG 中断；
 - PatchCat 的做法：`LLM 节点` $\to$ `L1 约束解码协商 + 物理修补` $\to$ `L2 Zod safeParse 契约截流` $\to$ 强类型 Payload 交给下游节点和 Eval。
@@ -123,9 +126,9 @@ $$
 
 为了抹平这道坎，引擎里做了 `negotiateResponseFormat` 运行时协商分发：
 
-![模型能力探针与三级平滑降级矩阵]({{ '/assets/images/flowchart-three-tier-negotiation-matrix.svg' | relative_url }})
+![模型能力探针与三级平滑降级矩阵]({{ '/assets/images/flowchart-three-tier-negotiation-matrix.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
-![三级自适应协商矩阵与物理修剪导管]({{ '/assets/images/three-tier-negotiation-conduit.jpg' | relative_url }})
+![三级自适应协商矩阵与物理修剪导管]({{ '/assets/images/three-tier-negotiation-conduit.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 - **Tier 1 (Strict Schema)**：给有原生受限解码的模型（如 gpt-4o），启用物理级 Logits 语法掩码；
 - **Tier 2 (JSON Mode)**：给 DeepSeek 这类只支持 `json_object` 的端点，自适应启用并把 Schema 注入 Prompt；
@@ -238,13 +241,13 @@ export const TicketContractSchema = z.object({
 
 L1 和 L2 拼起来，就是 LLM 节点发起调用时的完整前置防线：
 
-![运行时交互时序：L1 与 L2 防线协同流水线]({{ '/assets/images/flowchart-runtime-sequence-dag-l1-l2.svg' | relative_url }})
+![运行时交互时序：L1 与 L2 防线协同流水线]({{ '/assets/images/flowchart-runtime-sequence-dag-l1-l2.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 实测：故意喂脏数据
 
 我构造了几组用例：括号故意不闭合、`urgency` 注入 9、`summary` 给空串、`isRefundRequested` 为 false 却带退款金额。跑下来，L1 把结构补齐，L2 拦住非法字段并给出 issue 明细，主事件循环全程没抛异常。
 
-![实测 Mock 注入与防线拦截]({{ '/assets/images/04-token-truncated-never-throw.png' | relative_url }})
+![实测 Mock 注入与防线拦截]({{ '/assets/images/04-token-truncated-never-throw.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 需要说明的是，这些是 Mock 注入的结果，不是线上真实流量的统计。真实分布还得等跑起来再看。
 

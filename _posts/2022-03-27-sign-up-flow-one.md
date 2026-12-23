@@ -10,6 +10,7 @@ read_time: "5 MIN READ"
 tags: ['product manager', 'register', 'workflow']
 lang: "zh-CN"
 image: "/assets/images/sign-up.png"
+seo_description: "对于产品的注册流程的分析，由于注册对于产品非常重要，且注册率也是很多公司的关键KPI。实现一个高效的注册流程时产品经理直接面对的问题。"
 ---
 
 > 📖 **Friction** is “the psychological resistance that your visitors experience when trying to complete an action.” It’s also a conversion killer.
@@ -58,7 +59,7 @@ flowchart LR
 
 另一个优势就是，这个流程可以提高注册用户的质量，因为需要验证关键信息，促使用户在注册流程中投入更多的资源（如邮箱、手机号等）。这会直接减少产品内不良内容产生的概率。
 
-![sign-up gitlab]({{ '/assets/images/sign-up-1.png' | relative_url }})
+![sign-up gitlab]({{ '/assets/images/sign-up-1.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 上图就是GitLab的一种注册流程的前半段，可以看出，填入信息后，会强制要求验证邮箱。只有完成邮箱的验证，才能正常使用产品。
 

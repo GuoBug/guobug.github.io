@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, Product Engineering
 series: "Product Engineering & Architecture Insights"
 lang: "zh-CN"
 image: "/assets/images/cover-ai-hollows-out-middle-engineering-backbone.jpg"
+seo_description: "Anthropic 内部数据显示，AI 代理工时已达人类员工 6 倍，但初级技术岗位招聘比例暴跌至 9%。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 最近 Anthropic 披露的一份内部报告在圈内流传：他们公司 AI 代理的工作时长已达人类员工的 6 倍，工程师人均代码提交量半年内翻了 5 倍。
@@ -73,7 +75,7 @@ image: "/assets/images/cover-ai-hollows-out-middle-engineering-backbone.jpg"
 
 数字产物的供给已然泛滥，但用户的注意力与信任不可复制。
 
-![生产力过剩与商业化暗礁 概念油画]({{ '/assets/images/illustration-production-abundance-vs-distribution-scarcity.jpg' | relative_url }})
+![生产力过剩与商业化暗礁 概念油画]({{ '/assets/images/illustration-production-abundance-vs-distribution-scarcity.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 四、 接口地带：最贵的永远是交界处的暗病排查
 
@@ -96,7 +98,7 @@ image: "/assets/images/cover-ai-hollows-out-middle-engineering-backbone.jpg"
 
 如果说把产品卖出去是进攻端的基本盘，那么守住系统边界就是防守端的生命线。两条线都依赖同一种人：有跨模块经验、能为结果负责的人。
 
-![复杂系统接口隐秘断裂与排查 概念油画]({{ '/assets/images/illustration-silent-system-interface-fracture.jpg' | relative_url }})
+![复杂系统接口隐秘断裂与排查 概念油画]({{ '/assets/images/illustration-silent-system-interface-fracture.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 结语
 
@@ -108,7 +110,7 @@ image: "/assets/images/cover-ai-hollows-out-middle-engineering-backbone.jpg"
 
 未来敲键盘写样板代码的人将加速贬值，唯有真正能 **签字负责** 的工程师，才是稀缺的底牌。
 
-![潮水退去后的基石与责任 概念油画]({{ '/assets/images/illustration-engineering-responsibility-and-dawn.jpg' | relative_url }})
+![潮水退去后的基石与责任 概念油画]({{ '/assets/images/illustration-engineering-responsibility-and-dawn.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 > 下一篇：📖 [为什么我开始做 FerryCat：当你的电脑上同时开着两个 AI 编程软件]({{ '/posts/2026/10/22/why-we-built-ferrycat-cross-host-agent-review-bus/' | relative_url }})
 

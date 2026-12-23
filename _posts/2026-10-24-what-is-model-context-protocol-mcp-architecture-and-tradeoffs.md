@@ -14,6 +14,8 @@ series: "Deterministic AI Systems & Runtime Infrastructure"
 lang: "zh-CN"
 image: "/assets/images/cover-what-is-model-context-protocol-mcp.jpg"
 alternate_en: "/posts/2026/10/24/what-is-model-context-protocol-mcp-architecture-and-tradeoffs-en/"
+seo_description: "Model Context Protocol (MCP) 作为开放标准协议，正在迅速统合大语言模型与外部工具、本地数据源之间的连接方式。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 开源协议规范：[modelcontextprotocol.io](https://modelcontextprotocol.io) · 关联项目：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat)  
@@ -35,7 +37,7 @@ MCP 既不是高不可攀的魔法，也绝非简单的 HTTP 接口封装。它�
 
 当市场上有 5 个主流 AI 宿主客户端，而你需要接入 10 种不同的数据库、内部 API 或本地文件系统时，整个行业需要维护 $5 \times 10 = 50$ 套互不兼容的胶水适配代码。一旦某家客户端调整了插件格式，下层所有的插件开发者都得跟着返工。
 
-![传统网状胶水孤岛与标准化星型协议对比 概念油画]({{ '/assets/images/illustration-mcp-usb-interconnect-landscape.jpg' | relative_url }})
+![传统网状胶水孤岛与标准化星型协议对比 概念油画]({{ '/assets/images/illustration-mcp-usb-interconnect-landscape.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 这与当年各大编程语言和集成开发环境（IDE）面临的困境完全一样。在微软提出语言服务协议（LSP）之前，给每一个编辑器开发特定语言的代码跳转、语法高亮和补全支持，都是一场无休止的重复劳动。LSP 制定了一套统一的通信标准，把编辑器与编程语言编译器彻底解耦。
 
@@ -49,7 +51,7 @@ MCP 在大模型领域做的事情一模一样：将混乱的 **M × N 到 M + N
 | 能力抽象 | 混杂在一起的函数回调声明 | 清晰分层的三大原语（Tools、Resources、Prompts） |
 | 接入代价 | 学习成本随客户端数量线性增加 | 遵循统一契约，支持零门槛轻量本地集成 |
 
-![MCP 架构全景与三大能力原语解构]({{ '/assets/images/flowchart-model-context-protocol-mcp-architecture.svg' | relative_url }})
+![MCP 架构全景与三大能力原语解构]({{ '/assets/images/flowchart-model-context-protocol-mcp-architecture.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 二、 协议解构：三大角色与三大能力原语
 
@@ -112,7 +114,7 @@ safeLog("MCP Bus connected cleanly via stdio.");
 
 技术社区在面对新概念时，往往容易陷入狂热。然而工程是一门权衡的科学。MCP 解决的是连接标准的下限问题，但它不仅不是万灵药，还在实际工程中引入了新的代价：
 
-![上下文膨胀与确定性边界防线 概念油画]({{ '/assets/images/illustration-mcp-token-inflation-dag-boundary.jpg' | relative_url }})
+![上下文膨胀与确定性边界防线 概念油画]({{ '/assets/images/illustration-mcp-token-inflation-dag-boundary.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 上下文膨胀与 Token 贫困
 每一个挂载到 Host 的 MCP Server，都必须在会话伊始将自己所有 Tools 的 JSON Schema 完整声明塞入 Prompt。如果你挂载了 5 个包含几十个工具的 Server，可能还没等用户正式输入第一个需求，两三千个 Token 的宝贵上下文窗口就已经被冗长的参数定义填满了。

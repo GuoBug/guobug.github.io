@@ -14,6 +14,16 @@ series: "Deterministic AI Systems & Runtime Infrastructure"
 lang: "en"
 image: "/assets/images/cover-what-is-model-context-protocol-mcp.jpg"
 alternate_zh: "/posts/2026/10/24/what-is-model-context-protocol-mcp-architecture-and-tradeoffs/"
+seo_title: "What is MCP? Architecture Patterns & Real Trade-offs"
+seo_description: "Model Context Protocol (MCP), an emerging open standard, is rapidly unifying how LLMs interface with external tools, repositories."
+last_modified_at: "2026-12-23T03:28:01Z"
+faqs:
+  - q: "How does MCP differ from traditional OpenAI Function Calling?"
+    a: "Function Calling is a model-level feature that parses natural language into JSON arguments. MCP is a higher-level protocol standardizing how tools, read-only data (Resources), and prompts are discovered, served, and authenticated across heterogeneous hosts (Claude, Cursor, custom agents) without vendor lock-in."
+  - q: "Can I run MCP servers without an internet connection?"
+    a: "Yes. When using the stdio transport, the MCP Server runs as a local child process communicating entirely over standard OS I/O streams. It operates 100% offline with zero cloud latency."
+  - q: "Does MCP replace workflow orchestration frameworks like PatchCat?"
+    a: "No. MCP is an atomic execution pipe, not an orchestrator. It possesses no awareness of graph topology, cycle detection, or multi-step rollback. Reliable systems use AI Workflow Orchestration engines to direct control flow, calling MCP tools only at individual execution nodes."
 ---
 
 > *TL;DR*: Model Context Protocol (MCP) is an open JSON-RPC 2.0 specification that replaces messy $M \times N$ custom tool adapters with a clean $M + N$ star topology, decoupling AI hosts from heterogeneous data sources just like LSP decoupled compilers from IDEs. However, MCP is purely a stateless transport pipe—it does not provide execution determinism, self-healing, or loop defenses. Production-grade agentic delivery requires binding MCP tools under deterministic **AI Workflow Orchestration** and strict **DAG Engine** state machines.
@@ -37,7 +47,7 @@ Imagine authoring a simple tool that inspects local Git commit histories. To exp
 
 When the ecosystem contains 5 leading AI desktop hosts and you need access to 10 local or remote resources (databases, Git providers, terminal daemons, local filesystems), the community ends up writing and maintaining $5 \times 10 = 50$ distinct glue connectors. Any breaking change on an upstream host invalidates dozens of downstream plugins.
 
-![Legacy M*N Mesh vs Standardized Star Topology]({{ '/assets/images/illustration-mcp-usb-interconnect-landscape.jpg' | relative_url }})
+![Legacy M*N Mesh vs Standardized Star Topology]({{ '/assets/images/illustration-mcp-usb-interconnect-landscape.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 This mirrors the crisis that code editors faced a decade ago. Before Microsoft introduced the Language Server Protocol (LSP), implementing syntax highlighting, jump-to-definition, and refactoring across $N$ languages in $M$ editors was an unsustainable $O(M \times N)$ sinkhole. LSP standardized the JSON-RPC interface, decoupling editor clients from language servers.
 
@@ -51,7 +61,7 @@ MCP achieves the exact same architectural transformation: collapsing **M × N to
 | Capability Model | Monolithic, mixed callback declarations | Orthogonal three-tier primitives (Tools, Resources, Prompts) |
 | Integration Cost | Linear overhead scaling with every host release | Zero-friction local integration adhering to typed contracts |
 
-![MCP Architecture and Primitives Deconstruction]({{ '/assets/images/flowchart-model-context-protocol-mcp-architecture-en.svg' | relative_url }})
+![MCP Architecture and Primitives Deconstruction]({{ '/assets/images/flowchart-model-context-protocol-mcp-architecture-en.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 2. Runtime Topology and Three Capability Primitives
 
@@ -113,7 +123,7 @@ This verification confirmed a timeless engineering truth: protocol beauty is wor
 
 Technical communities frequently over-hype emerging protocols. Engineering, however, is the science of trade-offs. MCP solves connection interoperability, but it introduces distinct operational costs:
 
-![Token Inflation and Deterministic Boundaries]({{ '/assets/images/illustration-mcp-token-inflation-dag-boundary.jpg' | relative_url }})
+![Token Inflation and Deterministic Boundaries]({{ '/assets/images/illustration-mcp-token-inflation-dag-boundary.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. Context Window Bloat and Token Depletion
 Every MCP Server mounted to a Host injects its complete tool catalog—including verbose JSON schemas and descriptions—into the system prompt upon session initialization. If you mount five servers containing dozens of tools, thousands of precious context tokens are consumed before the user types their first prompt.

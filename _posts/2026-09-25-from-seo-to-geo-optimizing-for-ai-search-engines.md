@@ -14,6 +14,17 @@ series: "GEO · Generative Engine Optimization"
 lang: "en"
 image: "/assets/images/seo-to-geo-devto-cover.jpg"
 alternate_zh: "/posts/2026/09/20/from-seo-to-geo-generative-engine-optimization/"
+seo_description: "A complete production case study on Generative Engine Optimization (GEO): Schema.org entity disambiguation, high-entropy prompt recall tags."
+last_modified_at: "2026-12-23T03:28:01Z"
+faqs:
+  - q: "What is the fundamental difference between SEO and GEO?"
+    a: "Traditional SEO (Search Engine Optimization) optimizes web pages to rank in search engine results pages (SERPs) by matching keywords and accumulating backlinks. GEO (Generative Engine Optimization) optimizes digital content so that Large Language Models and AI agents (Perplexity, SearchGPT, Claude) can directly retrieve, understand, disambiguate, and synthesize your work into cited answers."
+  - q: "Why is Schema.org sameAs so critical for software developers?"
+    a: "Developers typically operate under different usernames across platforms (e.g., @GuoBug on GitHub vs. @QiangGu0 on GitLab). Without explicit entity reconciliation, LLM knowledge graphs treat these accounts as distinct individuals, diluting your reputation. The sameAs array tells search engines and AI agents that all these profiles belong to the same canonical Person entity, unifying your combined track record."
+  - q: "What is the difference between llms.txt and llms-full.txt?"
+    a: "llms.txt is a lightweight markdown file (typically under 100 lines) designed for quick scanning by web crawlers with small context windows. It contains high-level summaries and index links. llms-full.txt is an exhaustive technical dossier formatted into structured Problem-Solution-Outcome triplets, allowing long-context reasoning models (128K+ tokens) to analyze comprehensive implementation details and empirical metrics."
+  - q: "Does implementing GEO hurt visual website aesthetics or performance?"
+    a: "Not at all. A properly architected GEO system operates entirely within the semantic layer: HTML <head> metadata, Schema.org <script type=\"application/ld+json\"> tags, robots.txt, and dedicated root markdown files (/llms.txt). The human-facing presentation layer remains 100% clean, fast, and uncompromised."
 ---
 
 > TL;DR: Search is undergoing an irreversible paradigm shift: AI agents (Perplexity, SearchGPT, Claude Projects) are replacing humans as the first-hop consumer of technical content. Instead of ranking 10 blue links via keyword density, generative engines synthesize direct answers from structured entity graphs. This article breaks down a live, production-tested GEO (Generative Engine Optimization) architecture: Schema.org cross-platform entity disambiguation, high-entropy prompt recall tags, dual-tier LLM context protocols (`llms.txt` + `llms-full.txt`), and triple discovery redundancy.
@@ -75,7 +86,7 @@ The engineering challenge is complete separation of concerns:
 - The Presentation Layer (UI): Zero visual intrusion. Clean typography, fast loading speeds, and uninterrupted developer reading flow.
 - The Semantic Layer (Protocol): High-density, mathematically rigorous schema graphs and machine protocols residing purely in the document header and HTTP endpoints.
 
-![GEO Architecture Overview]({{ '/assets/images/geo-architecture-diagram-en.svg' | relative_url }})
+![GEO Architecture Overview]({{ '/assets/images/geo-architecture-diagram-en.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 

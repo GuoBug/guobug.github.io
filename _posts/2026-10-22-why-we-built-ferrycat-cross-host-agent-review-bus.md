@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, FerryCat, Model Con
 series: "FerryCat · Multi-Agent Contract Orchestration"
 lang: "zh-CN"
 image: "/assets/images/cover-ferrycat-why-we-built-cross-host-agent-bus.jpg"
+seo_description: "在借助 AI 辅助编程推进日常开发时，让同一个模型既写代码又做代码审查，本质上是“自己批改自己的作业”。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 真实三模型互审轨迹存档：[real-mesh-trajectory.json](https://github.com/GuoBug/FerryCat/blob/main/docs/real-mesh-trajectory.json)  
@@ -42,7 +44,7 @@ image: "/assets/images/cover-ferrycat-why-we-built-cross-host-agent-bus.jpg"
 
 没有工具协助的时候，想让左边的窗口 A 写完代码、交给右边的窗口 B 审查，你只能靠双手硬扛三个极其折磨人的问题：
 
-![FerryCat 跨宿主协同痛点与工作流全景]({{ '/assets/images/flowchart-ferrycat-cross-host-demand-and-workflow.svg' | relative_url }})
+![FerryCat 跨宿主协同痛点与工作流全景]({{ '/assets/images/flowchart-ferrycat-cross-host-demand-and-workflow.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 复制粘贴到手软，两边都在白烧额度
 改完三个文件，我得在左边窗口把背景说明、修改意图、几百行源码全选复制，切到右边窗口粘贴进去；等右边审完了，再把那一大坨审查意见复制回来，粘给左边去改。几百行代码在两个窗口的聊天框里来回塞，不仅经常因为超长被截断，两边的对话额度更是哗哗地重复消耗。
@@ -59,7 +61,7 @@ image: "/assets/images/cover-ferrycat-why-we-built-cross-host-agent-bus.jpg"
 ### 3. 写两千字小作文，就是不给准话
 你让右边的模型审代码，它往往极其热情地给你输出一篇两千字的长篇散文：先夸奖一番代码结构清晰，再列举七八条不痛不痒的风格建议。把它粘回左边窗口，开发模型看懵了：到底算通过还是不通过？哪几条是必须改的硬伤，哪几条只是顺嘴一提？两边经常在咬文嚼字里陷入无休止的拉锯。
 
-![人肉剪贴板搬运与旧文件静默盲审 概念油画]({{ '/assets/images/illustration-ferrycat-copy-paste-ferryman-and-blind-review.jpg' | relative_url }})
+![人肉剪贴板搬运与旧文件静默盲审 概念油画]({{ '/assets/images/illustration-ferrycat-copy-paste-ferryman-and-blind-review.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 三、 关键节点共创：向物理限制低头，做一个诚实的工具
 
@@ -88,7 +90,7 @@ image: "/assets/images/cover-ferrycat-why-we-built-cross-host-agent-bus.jpg"
 2. 我按一下快捷键切到右边的独立审查 Agent，说一句：“领单审代码。” 它自动抢下工单，核对硬盘文件一字未改后，就地读文件、按规定表格交卷；如果在它审代码的这几分钟里我手欠改了原文件，交卷那一刻工单会直接作废，绝不让脏结论蒙混过关；
 3. 我切回左边窗口：“看下审查结果。” 一份结构清晰、逐条对齐的体检报告直接摆在眼前。
 
-![人类扳道工与确定性契约铁轨 概念油画]({{ '/assets/images/illustration-ferrycat-human-scheduler-contract-rail.jpg' | relative_url }})
+![人类扳道工与确定性契约铁轨 概念油画]({{ '/assets/images/illustration-ferrycat-human-scheduler-contract-rail.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 四、 证明它真实存在：用 FerryCat 审 FerryCat 自己
 

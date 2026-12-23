@@ -12,6 +12,9 @@ tags: [AI, PatchCat, Asuswrt-Merlin, Router, Edge Computing, Go, ARM64, Local Fi
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/merlin-router-ai-orchestrator-hero.png"
+seo_title: "PatchCat 12：华硕 Merlin 路由器边缘 AI 网关实战"
+seo_description: "一方面为了实测 PatchCat 在极端严苛资源下的轻量运行极限，另一方面源于作者长期折腾路由器插件的极客情怀。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -62,7 +65,7 @@ image: "/assets/images/merlin-router-ai-orchestrator-hero.png"
 
 在和 AI 伙伴结对推演架构方案时，我们迅速排除了传统方案，确立了必须跨越的四大硬核关卡：
 
-![路由器极端物理约束 vs 系统级工程破局方案]({{ '/assets/images/router-constraints-vs-solution-architecture.png' | relative_url }})
+![路由器极端物理约束 vs 系统级工程破局方案]({{ '/assets/images/router-constraints-vs-solution-architecture.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### （一）选型权衡：彻底放弃 Python，重构 3MB 静态 Go 网关
 

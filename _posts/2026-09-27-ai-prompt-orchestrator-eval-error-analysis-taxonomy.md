@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, Error Analysis Taxonomy, Se
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/eval-error-analysis-taxonomy-cover.jpg"
+seo_title: "PatchCat 番外 1：大模型自愈病理诊断与双轴归因报告"
+seo_description: "当我们在 42 组配对样本上跑出合规率由 69.0% 飙升至 92.9% 的漂亮数据时，另一项指标却拉响了警报：意图分类准确率从 85.7% 跌落到了 78.6%（-7.1pt）。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

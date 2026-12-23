@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, MemoryNode, Convers
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/cover-patchcat-memory-node-canvas-primitive.jpg"
+seo_title: "PatchCat 25：MemoryNode 画布显式原语与会话调度"
+seo_description: "PatchCat 是一个纯浏览器运行的 AI 工作流编排工具。此前，多轮会话记忆依赖调试面板隐式注入全局变量，DAG 状态机对此完全不可见，导致画布调试缺少变量、记忆策略全。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat)
@@ -104,7 +107,7 @@ inputsBag['chat_history'] = injection.chat_history;
 
 基于上述决策，我们将 MemoryNode 落地为模块化执行器，整体流转架构如下图所示：
 
-![PatchCat MemoryNode Architecture & Deterministic Scheduling]({{ '/assets/images/flowchart-patchcat-memory-node-deterministic-scheduling.svg' | relative_url }})
+![PatchCat MemoryNode Architecture & Deterministic Scheduling]({{ '/assets/images/flowchart-patchcat-memory-node-deterministic-scheduling.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 节点内部划分为三个正交提取通道，下游可按需勾选启用：
 
@@ -126,7 +129,7 @@ inputsBag['chat_history'] = injection.chat_history;
 
 在具体代码工程中，这一套设计通过三道防御措施融入了底层引擎。
 
-![PatchCat MemoryNode Read-Only Safety Dam]({{ '/assets/images/intext-patchcat-memory-node-read-only-safety.jpg' | relative_url }})
+![PatchCat MemoryNode Read-Only Safety Dam]({{ '/assets/images/intext-patchcat-memory-node-read-only-safety.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 执行器无异常保证
 

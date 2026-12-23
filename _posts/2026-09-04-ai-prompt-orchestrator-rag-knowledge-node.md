@@ -12,6 +12,9 @@ tags: [AI, RAG, Dify, Vector Search, React Flow, FastAPI, Architecture, Open Sou
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/dify-knowledge-hierarchy.png"
+seo_title: "PatchCat 05：私有文档检索与端侧 RAG 画布节点"
+seo_description: "向顶流开源项目 Dify 学习知识库系统架构，在 PatchCat 编排器中从零落地三层数据模型（KnowledgeBase ➔ Document ➔ DocumentChunk）。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -107,7 +110,7 @@ def clean_document_text(text: str) -> str:
 
 同时，我们配套设计了 `POST /api/v1/preview-chunks` 接口，让前端能在用户上传文本时，零副作用地在内存中实时展示切片数量与 Token 分布预览。
 
-![带重叠的滑动窗口分块器与边界保护机制]({{ '/assets/images/sliding-window-chunker.png' | relative_url }})
+![带重叠的滑动窗口分块器与边界保护机制]({{ '/assets/images/sliding-window-chunker.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 3. 余弦相似度检索与引文格式化（坦承目前的理解状态）
 在切片被嵌入模型转化为向量之后，检索器负责在用户提问时找出最相关的段落。
@@ -133,7 +136,7 @@ def clean_document_text(text: str) -> str:
 3. **紧凑的数据流状态呈现**：  
    节点卡片内以精致的微型标签动态呈现当前选定的目标知识库名称、引用的 `query` 槽位以及预设的 `Top-K` 召回数量，让整条知识检索的数据流在画布上一目了然、所见即所得。
 
-![前端画布【知识库检索节点】与端到端拓扑设计]({{ '/assets/images/knowledge-node-canvas-flow.png' | relative_url }})
+![前端画布【知识库检索节点】与端到端拓扑设计]({{ '/assets/images/knowledge-node-canvas-flow.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 

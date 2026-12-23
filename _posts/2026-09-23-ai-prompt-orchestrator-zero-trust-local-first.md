@@ -12,6 +12,9 @@ tags: [AI Workflow Orchestration, Zero Trust, Local First, DAG State Machine, Pr
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/zero-trust-rails-cover.jpg"
+seo_title: "零信任本地优先架构：如何为大模型失控与误操作兜底"
+seo_description: "面对代码工具隐蔽上传源码与实习生将敏感数据误传网盘的现实，将核心资产寄托于中心化黑盒或人肉自律是一场高危豪赌。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -58,7 +61,7 @@ image: "/assets/images/zero-trust-rails-cover.jpg"
 - 很多团队习惯了把业务源码、关键参数、高价值 Prompt 与真实 API Key 毫无防备地交由第三方 SaaS 接管；
 - 习惯性地假设：“如此体量的平台，总不至于窃取我的数据吧？”“用户隐私协议里的安全条款，总能保障合规吧？”
 
-![虚妄信任与中心化泄露 vs 端侧主权与物理边界]({{ '/assets/images/zero-trust-cloud-vs-local-contrast.jpg' | relative_url }})
+![虚妄信任与中心化泄露 vs 端侧主权与物理边界]({{ '/assets/images/zero-trust-cloud-vs-local-contrast.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 **但在商业利益、资本博弈与不可抗力面前，单纯的道德自律往往脆弱不堪。**
 
@@ -87,7 +90,7 @@ image: "/assets/images/zero-trust-rails-cover.jpg"
 
 深层根源在于：**管理团队居然将维系企业命脉的核心资产，押注在毫无工程护栏的“人肉自律”上！**
 
-![人肉自律的溃败与系统工程护栏]({{ '/assets/images/zero-trust-human-fallibility.jpg' | relative_url }})
+![人肉自律的溃败与系统工程护栏]({{ '/assets/images/zero-trust-human-fallibility.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 任何寄希望于“全员时刻高度警惕”、“每名员工绝不违规操作”的业务流程，本质上都是形同虚设的草台班子。只要系统允许任何人轻而易举地将原始数据复制并转移出去、只要架构缺乏物理级的隔离手段，泄密就不是一个“会不会发生”的概率问题，而是一个“何时发生”的时间必然。
 

@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, Context Engineering, Prompt
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/context-blackhole-dual-anchor-cover.jpg"
+seo_title: "PatchCat 17：双锚点滑动窗口与原子事务上下文裁剪"
+seo_description: "在多轮 ReAct 智能体调度中，无节制累积历史会导致‘物理熔断、认知失真、延迟雪崩与前缀缓存击穿’四大工程硬墙。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -73,7 +76,7 @@ for (let iter = 1; iter <= maxIterations; iter++) {
 
 针对上述痛点，我们摒弃了一步到位的激进方案，按照平台工程标准建立了 `Layer 0（可观测） → Layer 1（工具截断） → Layer 2（双锚点滑动裁剪）` 的三层流水线：
 
-![三层纵深上下文工程与双锚点滑动裁剪架构]({{ '/assets/images/flowchart-dual-anchor-context-pipeline.svg' | relative_url }})
+![三层纵深上下文工程与双锚点滑动裁剪架构]({{ '/assets/images/flowchart-dual-anchor-context-pipeline.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 在分工协作的关键节点上：
 - 我从产品可用性与端侧体验出发，指出单次工具输出常有上万字符（如抓取到的完整 HTML），导致浏览器主线程卡顿，且用户无法得知当前任务消耗了多少比例的上下文窗口，要求必须具备免配置的透明水位监控；
@@ -129,7 +132,7 @@ Hint: Apply filters or pagination parameters to retrieve smaller targeted result
 
 单步突发被 Layer 1 拦截后，多轮交互的历史增长依旧存在。为此，我们在 Layer 2 推出了基于滑动窗口的裁剪引擎，并确立了两大不可侵犯的系统契约：
 
-![双锚点锁死与原子事务守护]({{ '/assets/images/context-dual-anchor-guard.jpg' | relative_url }})
+![双锚点锁死与原子事务守护]({{ '/assets/images/context-dual-anchor-guard.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 契约 1：双锚点不可变性（Dual-Anchor Immutability）
 
@@ -230,7 +233,7 @@ npm run typecheck
 
 作为兼具平台工程底蕴与业务增长视角的 Product Engineer，我们在这一阶段的思考不仅关乎算法，更关乎产品体验与系统确定性：
 
-![为大模型焊上确定性安全气囊]({{ '/assets/images/context-deterministic-airbag.jpg' | relative_url }})
+![为大模型焊上确定性安全气囊]({{ '/assets/images/context-deterministic-airbag.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 1. 底层硬实力是基石：面对多轮 Agent 编排，不要试图用提示词去祈祷大模型的自律。双锚点、原子事务与滑动窗口，是用确定性的系统契约给概率性的大模型焊上了工程安全气囊；
 2. 业务与用户体验平权：在完成底层引擎重构的同时，我们在前端 [属性面板](https://github.com/GuoBug/PatchCat/blob/main/src/components/panels/properties/AgentNodeProperties.tsx) 中暴露了“上下文窗口上限（0=自动）”与“工具截断字符数”，配齐中英双语国际化，让开发者既能一键开箱免配置，又能针对极端场景灵活微调。

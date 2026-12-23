@@ -13,6 +13,8 @@ series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/kahn-topological-sort.png"
 alternate_en: "/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-algorithm/"
+seo_title: "PatchCat 02：Kahn 拓扑排序与安全变量异步运行时"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/ai-prompt-orchestrator](https://github.com/GuoBug/ai-prompt-orchestrator)  
@@ -57,7 +59,7 @@ alternate_en: "/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-a
 
 为了更直观地理解算法在内存中消除入度与提取二维波次矩阵的全过程，其执行状态流转如下：
 
-![Kahn 分层波次算法执行全流程解构]({{ '/assets/images/kahn-wavefront-flowchart.png' | relative_url }})
+![Kahn 分层波次算法执行全流程解构]({{ '/assets/images/kahn-wavefront-flowchart.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 * **逻辑拆解**：
   1. **初始化**：以 `O(V)` 开销建立哈希容器，将所有节点初始入度置为 `0`。
@@ -86,7 +88,7 @@ alternate_en: "/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-a
 
 ### 4. 核心代码实现
 
-![图静态语义校验与循环依赖熔断]({{ '/assets/images/graph-semantic-validation.png' | relative_url }})
+![图静态语义校验与循环依赖熔断]({{ '/assets/images/graph-semantic-validation.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -107,7 +109,7 @@ alternate_en: "/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-a
 
 ### 4. 核心代码实现
 
-![深层嵌套属性安全提取与防原型链投毒]({{ '/assets/images/nested-property-security.png' | relative_url }})
+![深层嵌套属性安全提取与防原型链投毒]({{ '/assets/images/nested-property-security.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -130,7 +132,7 @@ alternate_en: "/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-a
 
 ### 4. 核心代码实现
 
-![容错型动态模板变量插值引擎]({{ '/assets/images/template-variable-resolver.png' | relative_url }})
+![容错型动态模板变量插值引擎]({{ '/assets/images/template-variable-resolver.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -141,7 +143,7 @@ alternate_en: "/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-a
 
 ### 2. 核心代码实现
 
-![运行时波次并发调度器与 In-Flight 熔断模型]({{ '/assets/images/runtime-wavefront-scheduler.png' | relative_url }})
+![运行时波次并发调度器与 In-Flight 熔断模型]({{ '/assets/images/runtime-wavefront-scheduler.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -149,7 +151,7 @@ alternate_en: "/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-a
 
 项目通过 Node.js 24 原生测试框架构建了 **5 大测试套件、18 项严密断言**，全量测试在 **574ms** 内全部通过：
 
-![全量工程基准与混沌压力实测看板]({{ '/assets/images/chaos-benchmark-results.png' | relative_url }})
+![全量工程基准与混沌压力实测看板]({{ '/assets/images/chaos-benchmark-results.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 

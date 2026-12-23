@@ -11,6 +11,9 @@ summary: "【全文转载说明】本文全文引用自 DeepSeek Harness 团队�
 summary_en: "A full reprint of DeepSeek Harness team's architectural discussion on engineering autonomous agent systems. The article explores transitioning from single-session conversational bots to continuous, persistent Super-agents through two-tier routing/worker separation, event-driven reactive loops, full-duplex human interaction, compute-state-environment decoupling, and independent watchdog control loops."
 tags: [DeepSeek, Super-agent, AI Workflow Orchestration, DAG Engine, Multi-Agent Collaboration, System Architecture, State Machine]
 lang: "zh-CN"
+seo_title: "DeepSeek Harness Super-Agent 系统架构工程思路探讨"
+seo_description: "【全文转载说明】本文全文引用自 DeepSeek Harness 团队（原作者：Yujia Qiao 及 DeepSeek 团队伙伴）面向工程实践的架构思路探讨。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **【全文转载与引用声明】**  

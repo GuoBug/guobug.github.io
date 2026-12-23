@@ -12,6 +12,8 @@ summary_en: "Complete Chinese translation of Anthropic's 'Anthropic Economic Ind
 tags: [Anthropic Economic Index, Labor Productivity, AI Economics, Labor Market, Total Factor Productivity, Difference-in-Differences, Translation]
 series: "Tech & AI Translations"
 lang: "zh-CN"
+seo_description: "本文为 Anthropic 于 2026 年 12 月 15 日发布的《Anthropic Economic Index report: Undercurrents》中文完整译文。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **原文标题**：Anthropic Economic Index report: Undercurrents  

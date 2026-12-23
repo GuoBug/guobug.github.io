@@ -13,6 +13,9 @@ series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/agent-architecture-react-loop.png"
 alternate_en: "/posts/2026/11/17/agent-nodes-and-tool-calling-in-visual-workflow-engines/"
+seo_title: "PatchCat 09：Agent 节点与 Tools 工具调用体系设计"
+seo_description: "深度复盘 AI 提示流编排器 PatchCat 从“静态流水线”跃升至“自主智能体”的内核演进：拒绝意面式环路画布，将 ReAct 自主思考循环内聚于单个 Agent 节点中；"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -66,7 +69,7 @@ alternate_en: "/posts/2026/11/17/agent-nodes-and-tool-calling-in-visual-workflow
 
 在 `v0.4.2` 中，我们在 Agent 节点的属性抽屉中提供了开箱即用的可视化配置体系，原生支持 **3 种核心工具形态**：
 
-![PatchCat 三大核心工具形态与执行协议]({{ '/assets/images/agent-tools-three-modalities.png' | relative_url }})
+![PatchCat 三大核心工具形态与执行协议]({{ '/assets/images/agent-tools-three-modalities.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 沙箱代码工具 (`builtin_code`) —— 专治大模型的“算术硬伤”
 * **核心价值**：针对高精度代数运算、日期时间差计算、复杂正则提取、数组过滤重排等确定性逻辑。大模型本质是概率模型，算浮点数乘除、百分比折算经常产生幻觉。

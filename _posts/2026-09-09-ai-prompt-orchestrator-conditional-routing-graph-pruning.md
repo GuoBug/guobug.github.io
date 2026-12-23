@@ -12,6 +12,9 @@ tags: [AI, DAG, Kahn Algorithm, Conditional Routing, Variable Aggregator, HTTP, 
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/conditional-branch-skipping.png"
+seo_title: "PatchCat 06：条件分支路由、Kahn 图剪枝与 HTTP 节点"
+seo_description: "深度复盘 AI 提示流编排器 PatchCat 核心引擎跃迁：从静态单向管道升级为图灵完备的动态控制流。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -130,7 +133,7 @@ if (shouldSkip) {
 
 为此，我们在画布中引入了 **紫色聚合节点（AggregatorNode）**，作为多分支合流的显式网关契约：
 
-![打破多路汇聚死锁：变量聚合器契约设计]({{ '/assets/images/aggregator-reconvergence.png' | relative_url }})
+![打破多路汇聚死锁：变量聚合器契约设计]({{ '/assets/images/aggregator-reconvergence.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 针对不同的业务合流场景，我们在运行时底层设计了 **3 种自适应聚合模式**：
 
@@ -157,7 +160,7 @@ if (shouldSkip) {
 
 为了让 PatchCat 走出纯文本沙盒，我们落地了具备科技墨绿配色的 **HTTP 请求节点（HttpNode）**，让工作流能够直接调用真实世界中的 OpenAPI 与企业内部微服务。
 
-![HTTP 弹性请求节点：协议防线与指数退避重试]({{ '/assets/images/http-node-resilience-retry.png' | relative_url }})
+![HTTP 弹性请求节点：协议防线与指数退避重试]({{ '/assets/images/http-node-resilience-retry.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 在属性抽屉中，我们为其配备了 `Params`（URL 参数）/ `Headers`（请求头）/ `Body`（负载）/ `Auth`（鉴权）/ `Settings`（超时）五维配置面板。而在运行时底层，为了确保工业级健壮性，我们构筑了三道弹性安全防线：
 

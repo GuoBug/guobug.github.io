@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, Local-First, Multi-
 series: "Sovereign AI Infrastructure · 三猫架构演进"
 lang: "zh-CN"
 image: "/assets/images/cover-cat-trilogy-sovereign-ai-runtime.jpg"
+seo_title: "PatchCat × FerryCat × EdgeCat：主权 AI 运行时愿景"
+seo_description: "过去几个月，我通过 AI 辅助编程与干中学的方式先后构建了三个看似独立的开源项目：浏览器端 DAG 编排器 PatchCat、跨宿主契约总线 FerryCat。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 关联开源仓库：[PatchCat](https://github.com/GuoBug/PatchCat) · [FerryCat](https://github.com/GuoBug/FerryCat) · [EdgeCat](https://github.com/GuoBug/EdgeCat)  
@@ -69,7 +72,7 @@ Agent 之间不靠礼貌的自然语言寒暄交接，而是靠 UUID 租约防�
 
 {% endraw %}
 
-![从混沌走向秩序：三层架构融合 抽象油画插图]({{ '/assets/images/illusion-three-pillars-convergence.jpg' | relative_url }})
+![从混沌走向秩序：三层架构融合 抽象油画插图]({{ '/assets/images/illusion-three-pillars-convergence.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 {% raw %}
 ---
@@ -112,7 +115,7 @@ Agent 之间不靠礼貌的自然语言寒暄交接，而是靠 UUID 租约防�
 如果你也在折腾 **AI 工作流编排**、本地优先架构或多 Agent 工程治理，非常欢迎来仓库提 Issue 或交流拍砖，一起把这套个人数字工厂的拼图补得更扎实。
 {% endraw %}
 
-![主权边界与开放视界 抽象油画插图]({{ '/assets/images/illusion-sovereign-boundary-horizon.jpg' | relative_url }})
+![主权边界与开放视界 抽象油画插图]({{ '/assets/images/illusion-sovereign-boundary-horizon.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 
 ### 延伸阅读

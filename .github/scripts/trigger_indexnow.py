@@ -75,7 +75,7 @@ def main():
             urls.add(f"https://{HOST}/llms-full.txt")
         elif f_norm == "index.html":
             urls.add(f"https://{HOST}/")
-        elif f_norm == "about.html":
+        elif f_norm in ("about.html", "about/index.html"):
             urls.add(f"https://{HOST}/about/")
         elif f_norm == "projects.html":
             urls.add(f"https://{HOST}/projects.html")

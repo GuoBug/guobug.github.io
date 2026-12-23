@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, Write-Ahead Log, Cr
 series: "FerryCat · Multi-Agent Contract Orchestration"
 lang: "zh-CN"
 image: "/assets/images/cover-daemon-journal-crash-recovery.jpg"
+seo_description: "在多智能体系统从玩具走向生产级后台常驻的跃迁中，偶发性 SIGKILL、断电或宿主崩溃是无法逃避的物理现实。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应源码实现：[src/daemon.ts: 预写式日志与自愈调度](https://github.com/GuoBug/FerryCat/blob/main/src/daemon.ts)、[src/fingerprint.ts: Git 差异补丁三重闸门](https://github.com/GuoBug/FerryCat/blob/main/src/fingerprint.ts) 与 [测试套件 Test 19 ~ Test 20: 跨分支自包含补丁与崩溃自愈验证](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts#L3055-L3520)  
@@ -83,7 +85,7 @@ FerryCat 严格执行 **CK-05 防 PID 复用误杀规约**：
 
 我们通过非破坏性的探测手段 `isProcessAlive(pid)`（在 Node.js 中使用只探测权限与存活性、绝不向目标发送任何真实终止信号的 `process.kill(pid, 0)`），结合严格的业务三叉决策矩阵，彻底杜绝了并发破坏：
 
-![FerryCat 守护进程预写日志与自愈矩阵架构图]({{ '/assets/images/flowchart-ferrycat-daemon-journal-crash-recovery.svg' | relative_url }})
+![FerryCat 守护进程预写日志与自愈矩阵架构图]({{ '/assets/images/flowchart-ferrycat-daemon-journal-crash-recovery.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 分支 A：孤儿仍在活动，坚决隔离熔断
 如果探测显示原本的子进程依然存活（`childAlive === true`），说明虽然父级守护进程崩溃了，但底层代码依然在操作系统中真实执行。
@@ -168,7 +170,7 @@ FerryCat 严格执行 **CK-05 防 PID 复用误杀规约**：
 
 在面对崩溃、超时或环境不一致时，很多系统的本能反应往往是两种极端：要么盲目乐观地假设“下次重试就好了”，结果引发并发踩踏；要么粗暴强硬地下发一刀切的终止令，将之前推演的所有成果彻底粉碎。
 
-![确定性自愈与打捞 哲思插图]({{ '/assets/images/illustration-deterministic-self-healing-salvage.jpg' | relative_url }})
+![确定性自愈与打捞 哲思插图]({{ '/assets/images/illustration-deterministic-self-healing-salvage.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 真正的确定性系统，从来不是假定系统永远不会出错，而是在灾难降临的那一刻，系统能以何种姿态接住残局。
 

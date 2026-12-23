@@ -13,6 +13,9 @@ series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/drop-to-add-interaction-flow.png"
 alternate_en: "/posts/2026/09/23/canvas-ergonomics-aabb-collision-avoidance-in-node-editors/"
+seo_title: "PatchCat 11：画布交互人体工学与 AABB 碰撞避让"
+seo_description: "真正的生产力工具，绝不仅仅是把功能堆齐，更要保护好使用者的思路不被打断。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -113,7 +116,7 @@ const overlapY = y < ny + nh + gap && y + nodeHeight + gap > ny;
 2. **太宽了就换一行（防止无休止横向拉伸）**：
    如果一条链条太长，一直向右排，横向坐标一旦超过了 1800 像素（普通显示器差不多快装不下了），算法就会自动让新节点折到下一行、从左侧重新起排。
 
-![长方形防撞规则（AABB）与智能避让逻辑]({{ '/assets/images/aabb-collision-avoidance-logic.png' | relative_url }})
+![长方形防撞规则（AABB）与智能避让逻辑]({{ '/assets/images/aabb-collision-avoidance-logic.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 
 为了确保避让逻辑不会在节点密集时陷入死循环，我专门编写了极端单元测试（`tests/canvas-ergonomics.node.test.ts`）：模拟在只有几个像素的狭窄空间里连续塞入 10 个节点，验证最大 20 次安全跳出的防死锁机制，确保新节点无论何时都能稳妥就位。
@@ -138,7 +141,7 @@ const overlapY = y < ny + nh + gap && y + nodeHeight + gap > ny;
 
 为了让撤销利落，我们在 `HistoryManager` 中将“新增节点”与“建立连线”捆绑为一次完整动作进行快照归档：
 
-![把加节点和连线绑在一起：干净利落的撤销架构]({{ '/assets/images/atomic-undo-redo-architecture.png' | relative_url }})
+![把加节点和连线绑在一起：干净利落的撤销架构]({{ '/assets/images/atomic-undo-redo-architecture.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 
 这样一来，当用户按一下 `Ctrl+Z` 时，新生成的节点和刚刚连上的那根线会**同时干干净净地消失**，绝对不留任何残缺数据。

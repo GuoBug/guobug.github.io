@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, Placebo Control, Single Var
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/eval-placebo-control-cover.jpg"
+seo_title: "PatchCat 番外 2：假药对照实验揪出大模型自愈真凶"
+seo_description: "在上一篇复盘中，自愈状态机出现了契约合规率暴涨至 92.9% 但核心意图分类准确率倒跌 7.1% 的反常现象。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -44,7 +47,7 @@ image: "/assets/images/eval-placebo-control-cover.jpg"
 
 我和 AI 结对伙伴选择了一条极克制的路径：**单变量隔离（Single-Variable Isolation）**。我们设计了三组独立实验，每次只动一个物理变量，观察指标的真实因果联动。
 
-![单变量隔离实验树与哨兵监控流水线]({{ '/assets/images/flowchart-placebo-control-and-sentinel.svg' | relative_url }})
+![单变量隔离实验树与哨兵监控流水线]({{ '/assets/images/flowchart-placebo-control-and-sentinel.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 实验 E0：关掉受限解码（真的是解码器把模型逼歪了吗？）
 - 怀疑：是不是底层的 JSON 受限解码（L1）在强制干预 Token 采样时，把模型的概率分布强行压扁了？
@@ -82,7 +85,7 @@ image: "/assets/images/eval-placebo-control-cover.jpg"
 
 作为 Product Engineer，在架构演进中最警惕的事情，就是为了修一个特异性 Bug，把原本跑得好好的老功能干崩了（俗称“按下葫芦浮起瓢”）。
 
-![哨兵监控与零误伤防线]({{ '/assets/images/eval-sentinel-watchlist-guard.jpg' | relative_url }})
+![哨兵监控与零误伤防线]({{ '/assets/images/eval-sentinel-watchlist-guard.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 为了杜绝这种次生灾害，我们在评测运行脚本中挂载了专门的 **哨兵监控（Sentinel Watch-List）**，在终端实时巡检三类最容易被误伤的边界用例：
 
@@ -143,7 +146,7 @@ image: "/assets/images/eval-placebo-control-cover.jpg"
 
 这个坑，绝不仅仅存在于客服工单。
 
-![受限解码保下限，业务判据定上限]({{ '/assets/images/eval-criteria-intelligence-upper-bound.jpg' | relative_url }})
+![受限解码保下限，业务判据定上限]({{ '/assets/images/eval-criteria-intelligence-upper-bound.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 当你使用确定性框架编排合同法务审查、金融信贷审批、代码自动生成等严肃业务时，完全相同的隐患会随时爆发：
 - 把选项枚举顺序调整一百遍，不如在 Schema 里明确一句“以承担实质违约义务方为准”；

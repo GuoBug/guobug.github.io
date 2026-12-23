@@ -12,6 +12,9 @@ tags: [AI, Observability, Chat Debug, FastAPI, REST API, SSE Streaming, React Fl
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/chat-debug-drawer-trace.png"
+seo_title: "PatchCat 07：对话调试抽屉、节点耗时追踪与 API 发布"
+seo_description: "深度复盘 AI 提示流编排器 PatchCat 从“画布玩具”走向“生产级微服务”的最后一公里攻坚：实现类 Dify 的侧边交互式 Chat 调试抽屉（快捷键 Ctrl+Shift+D）。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -144,7 +147,7 @@ try {
 
 为了让工作流能够被企业系统调用，我们在 FastAPI 后端新增了专用的执行路由：`POST /api/v1/workflows/{workflow_id}/run`。
 
-![一键发布生产 REST API 与安全鉴权架构]({{ '/assets/images/workflow-api-publishing.png' | relative_url }})
+![一键发布生产 REST API 与安全鉴权架构]({{ '/assets/images/workflow-api-publishing.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 后端双模执行引擎（FastAPI 源码剖析）
 在 `server/app/api/v1/endpoints/workflows.py` 中，我们为接口设计了双重响应机制——调用方只需通过请求参数 `?stream=true` 即可自由切换：

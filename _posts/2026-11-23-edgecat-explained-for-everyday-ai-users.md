@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, EdgeCat, Local-Firs
 series: "EdgeCat · Local-First AI Inference Governance"
 lang: "zh-CN"
 image: "/assets/images/cover-edgecat-sse-sliding-window-rehydration.jpg"
+seo_title: "EdgeCat 使用指南：本地与 NAS 上的 AI 流量隐私门卫"
+seo_description: "过去一个多月，我借助 AI 辅助编程把 EdgeCat 从最初的防泄密小工具，一路推进到了完整的本地优先 AI 推理治理网关（覆盖智能分流、流式隐私打码还原。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - EdgeCat](https://github.com/GuoBug/EdgeCat) · 完整演进路线与架构决策：[Roadmap 需求路线图](https://github.com/GuoBug/EdgeCat/blob/main/docs/roadmap_zh.md) · [ADR-0002 定位与家庭内网治理](https://github.com/GuoBug/EdgeCat/blob/main/docs/adr/0002-positioning-and-homelab-governance_zh.md) · [ADR-0004 可选分层记忆插件](https://github.com/GuoBug/EdgeCat/blob/main/docs/adr/0004-opt-in-layered-memory-plugin_zh.md)  
@@ -80,7 +83,7 @@ image: "/assets/images/cover-edgecat-sse-sliding-window-rehydration.jpg"
 3. **本地算力免费无限用，云端降级按设备每日硬限额**：大家平时问问题，优先蹭 NAS 上的免费本地模型，聊一万句也不扣额度；只有当本地忙不过来触发云端降级时，才开始扣除对应设备的每日云端次数（比如给自己设每天 500 次，给家人平板设每天 50 次，给测试脚本设 `-1` 严禁走云端）。计数直接存在本地 SQLite 里，NAS 重启也不会清零，彻底防住脚本死循环或前端异常刷爆信用卡。
 {% endraw %}
 
-![家庭 NAS 共享网关与隐私配额金库 抽象油画插图]({{ '/assets/images/illustration-edgecat-token-slicing-brace-trap.jpg' | relative_url }})
+![家庭 NAS 共享网关与隐私配额金库 抽象油画插图]({{ '/assets/images/illustration-edgecat-token-slicing-brace-trap.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 {% raw %}
 ### 场景三：接上自动化工作流与可选本地记忆（稳健输出 + 各记各的账）

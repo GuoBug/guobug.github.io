@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, ReAct Loop, Deadlock Breake
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/agent-deadlock-circuit-breaker-cover.jpg"
+seo_title: "PatchCat 19：Agent 连续 3 次死锁检测与硬熔断实战"
+seo_description: "在自主 ReAct 智能体循环中，大语言模型因局部概率深井极易陷入拿着完全相同参数反复调用同一工具的原地死锁。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -86,7 +89,7 @@ image: "/assets/images/agent-deadlock-circuit-breaker-cover.jpg"
 | 自主纠偏几率 | 0%（无反思机会） | 极低（模型缺乏外部刺激） | 高（通过系统提示唤醒反思） |
 | 空间复杂度 | $O(N)$ 历史全记录 | $O(1)$ 仅计数器 | $O(1)$ 仅暂存上一次签名 |
 
-![柔性自纠偏引导与看门狗硬熔断的双道梯级防御]({{ '/assets/images/soft-hint-vs-hard-breaker.jpg' | relative_url }})
+![柔性自纠偏引导与看门狗硬熔断的双道梯级防御]({{ '/assets/images/soft-hint-vs-hard-breaker.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -94,7 +97,7 @@ image: "/assets/images/agent-deadlock-circuit-breaker-cover.jpg"
 
 整个机制被内置在 PatchCat 的执行引擎 [`src/engine/browser-engine.ts`](https://github.com/GuoBug/PatchCat/blob/main/src/engine/browser-engine.ts) 中，贯穿整个自主 ReAct 循环。
 
-![Agent 鬼打墙检测与双道防御状态机架构]({{ '/assets/images/flowchart-agent-deadlock-and-circuit-breaker.svg' | relative_url }})
+![Agent 鬼打墙检测与双道防御状态机架构]({{ '/assets/images/flowchart-agent-deadlock-and-circuit-breaker.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 签名计算与极简状态暂存
 
@@ -206,7 +209,7 @@ if (maxTokenBudget > 0 && totalUsage.total >= maxTokenBudget) {
 
 无论是参数微调的伪装循环，还是多工具震荡死锁，只要累积消耗的 Token 触达用户设定的红线，引擎均会立即切断循环，守护用户的账户余额。
 
-![看门狗与 Token 预算金库守护]({{ '/assets/images/watchdog-token-vault.jpg' | relative_url }})
+![看门狗与 Token 预算金库守护]({{ '/assets/images/watchdog-token-vault.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 3. 单步看门狗协作：防范主线程假死
 

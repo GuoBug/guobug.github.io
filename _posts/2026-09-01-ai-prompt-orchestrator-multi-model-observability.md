@@ -12,6 +12,8 @@ tags: [AI, Multi-Model, DeepSeek, Gemini, Logging, React Flow, TypeScript, Open 
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/fallback-mapping.jpg"
+seo_title: "PatchCat 03：多模型适配、流式思维链与三级日志"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/ai-prompt-orchestrator](https://github.com/GuoBug/ai-prompt-orchestrator)  
@@ -117,7 +119,7 @@ export function resolveTargetModel(
 * **下游提取瘫痪**：下游的 JSON 抽取器或 JavaScript 代码沙箱试图解析输出时，会被冗长的思考文字干扰导致语法报错；
 * **画布界面爆炸**：长达几千字的思维链直接撑爆画布节点卡片。
 
-![双流 SSE 吐字与思维链独立渲染]({{ '/assets/images/dual-stream-sse.jpg' | relative_url }})
+![双流 SSE 吐字与思维链独立渲染]({{ '/assets/images/dual-stream-sse.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 
 ### 2. 核心架构解法
@@ -197,7 +199,7 @@ export function sanitizeData(data: unknown): unknown {
   2. 环路相关节点边框显示红色呼吸高亮；
   3. 画布顶部弹出警示横幅（Banner），明确告知用户形成死锁的节点链路。
 
-![实时环路死锁阻断机制]({{ '/assets/images/cycle-detection.jpg' | relative_url }})
+![实时环路死锁阻断机制]({{ '/assets/images/cycle-detection.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 
 ### 2. 节点卡片抽屉化解耦

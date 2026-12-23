@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, Flow Preflight, Static Lint
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/flow-preflight-static-lint-cover.jpg"
+seo_title: "PatchCat 21：Flow Preflight 静态分析与画布连线自查"
+seo_description: "在复杂的拓扑画布中，未配置 Key 盲跑报错、悬空连线以及幽灵变量引用，常导致工作流在执行中途意外断裂并浪费大量 Token。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -70,7 +73,7 @@ image: "/assets/images/flow-preflight-static-lint-cover.jpg"
 
 为了在不消耗网络请求的前提下彻底排除拓扑隐患，我们在引擎执行入口前架设了一套纯前端静态分析流水线。
 
-![Flow Preflight 架构设计：静态 AST 巡检、幽灵依赖分析与零成本仿真引擎]({{ '/assets/images/flowchart-flow-preflight-inspection.svg' | relative_url }})
+![Flow Preflight 架构设计：静态 AST 巡检、幽灵依赖分析与零成本仿真引擎]({{ '/assets/images/flowchart-flow-preflight-inspection.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 拓扑环路与孤儿连线扫描
 
@@ -96,7 +99,7 @@ $$E_{\text{expected}} \setminus E_{\text{connected}} \neq \emptyset$$
 
 这是整个静态检查中最关键的一道防线。在节点输入配置中，用户通过 `extractVariableReferences(str)` 提取出所有形态如 `{{nodeId.output.path}}` 的模板引用。
 
-![幽灵变量依赖推导与传递闭包检查]({{ '/assets/images/flow-preflight-ghost-dependency.jpg' | relative_url }})
+![幽灵变量依赖推导与传递闭包检查]({{ '/assets/images/flow-preflight-ghost-dependency.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 问题的隐蔽性在于：很多开发者以为只要节点在画布上，变量就可以全局读取。但事实并非全局共享内存，而是依赖显式的拓扑时序。
 

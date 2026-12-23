@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, Model Routing, Cheap-First 
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/model-routing-cascade-failover-cover.jpg"
+seo_title: "PatchCat 20：模型级联路由、语义门禁与轮换自愈池"
+seo_description: "全量顶配模型通跑成本高昂，纯轻量模型面对复杂长难工单频频翻车，粗暴级联则会导致 20% 契约合规但语义错误的异常工单静默放行。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -53,7 +56,7 @@ image: "/assets/images/model-routing-cascade-failover-cover.jpg"
 
 这一架构的成型并非单向的代码堆砌，而是源于人和 AI 在关键架构节点上的双向推演。
 
-![人机双向共创如星海寻锚，最亮的一颗星标定确定性航向]({{ '/assets/images/model-routing-brightest-guiding-star.jpg' | relative_url }})
+![人机双向共创如星海寻锚，最亮的一颗星标定确定性航向]({{ '/assets/images/model-routing-brightest-guiding-star.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 作为系统设计者，我提出的关键要求根植于实际产品定位与使用门槛：
 1. 零成本启动体验：PatchCat 面向个人开发者与中小团队，必须做到即使用户不配置昂贵的付费 API Key，依靠各厂商的免费试用配额，也能把工作流平稳跑通；
@@ -70,7 +73,7 @@ AI 搭档则在底层工程规约上指出了数个致命隐患：
 
 ## 三、 核心架构解构：Cheap-First 级联与多候选容灾
 
-![PatchCat Cheap-First 级联路由与多候选容灾状态机架构]({{ '/assets/images/flowchart-model-routing-cascade-state-machine.svg' | relative_url }})
+![PatchCat Cheap-First 级联路由与多候选容灾状态机架构]({{ '/assets/images/flowchart-model-routing-cascade-state-machine.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 整个级联调度流水线划分为三个严格解耦的处理波次：
 
@@ -149,7 +152,7 @@ interface DiagnosticTriplet {
 
 ## 五、 工程权衡与代价剖析：不讲神话，直面边界
 
-![成本算力与确定性架构的天平]({{ '/assets/images/cheap-first-cascade-balance.jpg' | relative_url }})
+![成本算力与确定性架构的天平]({{ '/assets/images/cheap-first-cascade-balance.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 任何工业级方案都不是灵丹妙药。作为兼具底层架构与增长视角的系统工程师，必须清醒地交代架构的代价、局限与边界条件。
 
@@ -181,7 +184,7 @@ interface DiagnosticTriplet {
 
 大模型本身像一台充满灵性却不可预测的引擎。如果放任它单打独斗，开发者要么被昂贵账单拖垮，要么在无穷无尽的长尾边缘错误中疲于奔命。
 
-![山巅远眺的古代骑兵：在概率与不确定性风暴中守望确定性阵地]({{ '/assets/images/model-routing-ancient-cavalry-lookout.jpg' | relative_url }})
+![山巅远眺的古代骑兵：在概率与不确定性风暴中守望确定性阵地]({{ '/assets/images/model-routing-ancient-cavalry-lookout.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 PatchCat 的工程实践给出的答案是分层设防：用经济模型接住大体量的规则性常态，用业务门禁守住底线逻辑，用多候选状态机在危机时刻从容调度后备力量。唯有让不确定性的探索受到确定性架构的牵引，AI 提示流编排器才能真正走出实验室玩具的范畴，成为开发者手中坚实可靠的生产力基石。
 

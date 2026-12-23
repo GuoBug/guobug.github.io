@@ -12,6 +12,8 @@ tags: [GEO, SEO, Schema.org, LLMs.txt, Entity Disambiguation, Knowledge Graph, A
 series: "GEO · Generative Engine Optimization"
 lang: "zh-CN"
 alternate_en: "/posts/2026/09/25/from-seo-to-geo-optimizing-for-ai-search-engines/"
+seo_description: "大模型时代，技术决策与信息免费分发链路发生质的颠覆。。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 ## 1. 范式转移：为什么技术站点需要 GEO？

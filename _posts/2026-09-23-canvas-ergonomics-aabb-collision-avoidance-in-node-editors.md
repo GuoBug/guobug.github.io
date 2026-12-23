@@ -14,6 +14,17 @@ series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "en"
 image: "/assets/images/canvas-ergonomics-devto-cover.jpg"
 alternate_zh: "/posts/2026/09/19/ai-prompt-orchestrator-canvas-ergonomics-spatial-collision/"
+seo_description: "How to engineer fluid canvas ergonomics in visual node editors: Drop-to-Add connection release, AABB spatial collision avoidance."
+last_modified_at: "2026-12-23T03:28:01Z"
+faqs:
+  - q: "What is AABB collision detection and why use it in web node editors?"
+    a: "AABB (Axis-Aligned Bounding Box) is a 2D collision detection algorithm designed for non-rotating rectangles aligned with coordinate axes. In web node editors where nodes are rectangular cards with fixed orientations, AABB determines whether two boxes overlap using four basic inequality comparisons. It requires minimal CPU cycles (O(1) per pair) compared to complex polygon collision algorithms."
+  - q: "How do you handle coordinate transformation between screen pixels and canvas space during zoom and pan?"
+    a: "To map screen mouse coordinates (clientX, clientY) to canvas world coordinates, you must apply an inverse affine transformation: $x_{\\text{canvas}} = \\frac{x_{\\text{screen}} - \\text{viewport.x}}{\\text{viewport.zoom}} y_{\\text{canvas}} = \\frac{y_{\\text{screen}} - \\text{viewport.y}}{\\text{viewport.zoom}}$ In libraries like React Flow, this is encapsulated via screenToFlowPosition(). Failing to calculate this transformation causes menus and spawned nodes to drift away from the cursor when zoomed or panned."
+  - q: "Why does standard Undo/Redo cause runtime crashes in visual DAG engines?"
+    a: "Standard undo implementations often treat node creation and edge creation as two separate sequential events. If an undo action removes a target node while leaving the upstream edge intact, it creates an \"orphaned edge\" pointing to a non-existent ID. When the runtime topological sorting algorithm (such as Kahn's algorithm) resolves graph dependencies, it crashes trying to read properties of the missing target node. Bundling node and edge creation into an atomic transaction eliminates this failure mode."
+  - q: "How does Drop-to-Add compare to traditional drag-and-drop palettes in terms of interaction cost?"
+    a: "Traditional palettes require a 4-step round-trip: navigating to a sidebar, dragging a card across the screen, dropping it into an empty space, and returning to wire ports. Drop-to-Add condenses this into a single continuous gesture: dragging a wire handle directly to where you want the next step to appear and releasing to choose the node. This reduces cursor travel distance by over 70% and prevents focus disruption."
 ---
 
 > TL;DR: Building production-grade visual node editors isn't just about graph state—it's about protecting developer flow state. This article deconstructs canvas ergonomics in visual AI workflow orchestrators: solving the connection snap-back friction with Drop-to-Add release, implementing AABB (Axis-Aligned Bounding Box) spatial collision avoidance with a 40px breathing gap and 1800px line-wrapping, and bundling nodes and edges into atomic undo/redo operations.

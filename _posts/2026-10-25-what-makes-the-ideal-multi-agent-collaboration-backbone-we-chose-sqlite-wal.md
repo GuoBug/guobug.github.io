@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, SQLite WAL, FerryCa
 series: "FerryCat · Multi-Agent Contract Orchestration"
 lang: "zh-CN"
 image: "/assets/images/cover-multi-agent-backbone-sqlite-wal.jpg"
+seo_description: "在桌面端同时调度多个异构 AI 编程助手时，首要难题是给它们搭建一个可靠的数据总线。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应架构决策：[ADR-0001: 跨宿主 SQLite WAL 总线](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0001-cross-host-sqlite-wal-and-poll-model_zh.md) 与 [ADR-0005: 受控守护进程与短事务 CAS](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0005-controlled-daemon-and-process-supervision_zh.md)  
@@ -44,7 +46,7 @@ image: "/assets/images/cover-multi-agent-backbone-sqlite-wal.jpg"
 
 我们需要一个既不需要起外部网络服务、又能提供严格 ACID 事务与有限状态机支持的本地存储。
 
-![多 Agent 协作底座架构范式对比图]({{ '/assets/images/flowchart-sqlite-wal-vs-traditional-broker.svg' | relative_url }})
+![多 Agent 协作底座架构范式对比图]({{ '/assets/images/flowchart-sqlite-wal-vs-traditional-broker.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 二、 原生扩展的暗坑：从 better-sqlite3 到 node:sqlite
 
@@ -98,7 +100,7 @@ PRAGMA synchronous = NORMAL;
 
 在多 Agent 协同场景下，这一机制让所有的状态轮询与状态看板查询变成了完全无锁的轻量操作。
 
-![多智能体协作底座并发博弈与哲学对抗]({{ '/assets/images/illustration-sqlite-wal-concurrency-dialectic.jpg' | relative_url }})
+![多智能体协作底座并发博弈与哲学对抗]({{ '/assets/images/illustration-sqlite-wal-concurrency-dialectic.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 四、 拒绝长事务：SQLite 锁真相与短事务 CAS 租约
 

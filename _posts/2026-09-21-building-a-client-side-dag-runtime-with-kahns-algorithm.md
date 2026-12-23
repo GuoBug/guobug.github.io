@@ -14,6 +14,17 @@ series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "en"
 image: "/assets/images/ai-prompt-orchestrator-cover.jpg"
 alternate_zh: "/posts/2026/08/28/ai-prompt-orchestrator-kahn-runtime/"
+seo_description: "How to build a high-performance, browser-native DAG workflow execution engine using Kahn's topological sort, safe variable interpolation."
+last_modified_at: "2026-12-23T03:28:01Z"
+faqs:
+  - q: "What is Kahn's algorithm and why use it for DAG scheduling?"
+    a: "Kahn's algorithm performs topological sorting by iteratively removing nodes with zero in-degree (nodes with no pending dependencies). It has an optimal time complexity of O(|V| + |E|). Unlike standard DFS traversal which returns a linear array, Kahn's algorithm naturally decomposes nodes into discrete, parallelizable Wavefront Concurrency layers, allowing the runtime to execute mutually independent tasks concurrently in a client-side DAG State Machine."
+  - q: "How does BYOK work in PatchCat?"
+    a: "Bring Your Own Key (BYOK) means API credentials never leave the browser. The browser directly dispatches requests to LLM APIs (OpenAI, DeepSeek, Anthropic, or local Ollama endpoints) via native fetch and Web Worker sandboxes. Because no server relay is involved, credentials and prompts are never stored or logged on third-party servers."
+  - q: "How does the runtime handle node failure during wavefront execution?"
+    a: "The runtime implements barrier synchronization using Promise.all across each layer. If any node fails or throws an exception, the runtime emits a FAILED execution event and immediately signals the internal AbortController. This cancels all ongoing network requests across peer nodes in the same wavefront and prevents downstream layers from triggering."
+  - q: "Why build a browser-based DAG instead of using Python frameworks like LangGraph?"
+    a: "Python server frameworks are ideal for asynchronous, long-running background tasks. However, for interactive prompt experimentation, UI prototyping, and local data workflows, browser-based engines eliminate Docker orchestration overhead, run with zero server cost, and provide instantaneous visual feedback at 60fps."
 ---
 
 > TL;DR: I built a client-side DAG workflow engine using Kahn's topological sort algorithm for cycle detection, with BYOK architecture and zero backend dependency. This article breaks down the architecture decisions, edge cases, and production testing approach.

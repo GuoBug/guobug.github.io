@@ -12,6 +12,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, ReAct Agent, Circuit Breake
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/agent-runtime-guard-watchdog-hero.png"
+seo_title: "PatchCat 13：Agent 运行时看门狗与死循环熔断器"
+seo_description: "放任自主 Agent 缺乏物理约束地自由发挥，往往是深夜账单雪崩与主线程僵死的开始。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -51,7 +54,7 @@ image: "/assets/images/agent-runtime-guard-watchdog-hero.png"
 
 为了彻底终结“失控循环”与“账单雪崩”，我们在 PatchCat 的执行内核中构建了层层递进的四重防线：
 
-![PatchCat Agent 四重运行时防御纵深架构全景]({{ '/assets/images/agent-defense-in-depth-architecture.png' | relative_url }})
+![PatchCat Agent 四重运行时防御纵深架构全景]({{ '/assets/images/agent-defense-in-depth-architecture.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ```
 +-------------------------------------------------------------------------+

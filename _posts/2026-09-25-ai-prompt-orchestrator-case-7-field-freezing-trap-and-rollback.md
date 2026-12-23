@@ -12,6 +12,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, Field Freezing Trap, Semant
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/case7-field-freezing-cover.jpg"
+seo_title: "PatchCat 15：Case #7 字段冻结陷阱与代码回滚复盘"
+seo_description: "为了追求极致的 Token 经济性，我们曾设计过一套看似精妙的‘字段级冻结’局部修补逻辑，试图只让模型重写报错字段，结果却在 Case #7 的跨字段业务契约下遭遇死锁。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -69,7 +72,7 @@ Case #7 模拟的是售后工单中严苛的“高危工单深度阐述”与“
 4. 机械合并后的冲突再现：模型在缺少全局上下文的情况下随意重写了几个词；缝合后的对象再次送入 L2 校验，依然无法自洽；
 5. 循环彻底耗尽：报错信息又被喂回给模型，但由于 `urgency` 处于冻结盲区，模型无法通过主动调整优先级来化解冲突；模型被迫在残缺的上下文里反复横跳，直到重试次数彻底耗尽，测试全线崩溃。
 
-![Case #7 字段冻结死锁机理]({{ '/assets/images/flowchart-case7-field-freezing-deadlock.svg' | relative_url }})
+![Case #7 字段冻结死锁机理]({{ '/assets/images/flowchart-case7-field-freezing-deadlock.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -151,7 +154,7 @@ Case #7 模拟的是售后工单中严苛的“高危工单深度阐述”与“
 虽然回归全局修复在基准测试样本中大幅提升了自愈收敛率，但作为一个严肃的 [PatchCat](https://github.com/GuoBug/PatchCat) 编排引擎，我们必须面对不可回避的失效场景：
 > 如果模型遭遇了极端恶意的 Prompt 注入、API 彻底超时，或者 3 轮重试后依然无法合规，系统该怎么办？
 
-![L4 终极安全金库与 Never-Throw 确定性防线]({{ '/assets/images/l4-never-throw-vault.jpg' | relative_url }})
+![L4 终极安全金库与 Never-Throw 确定性防线]({{ '/assets/images/l4-never-throw-vault.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 传统代码的灾难做法：`throw new Error()`
 在单体脚本或简单的 Demo 里，很多人的做法是在 3 次失败后直接抛出异常：
@@ -201,7 +204,7 @@ return {
 
 在前端画布与链路追踪界面中，可以看到节点并未红屏崩溃，而是清晰呈现了 3 轮尝试的轨迹与最终平稳捕获的降级状态：
 
-![3轮耗尽优雅降级 Trace]({{ '/assets/images/self-healing-traces/06-max-retries-graceful-degradation.png' | relative_url }})
+![3轮耗尽优雅降级 Trace]({{ '/assets/images/self-healing-traces/06-max-retries-graceful-degradation.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 4. 实测证据二：物理 Token 严重截断时的瞬时兜底
 除了逻辑上的死循环，模型在现实中还会因为 `max_tokens` 设定过小而发生物理截断（只输出了半句 JSON 大括号未闭合）。以下为真实捕获的截断日志（截取自 `测试日志及截图/输出被 max_tokens 截断.log`）：
@@ -219,7 +222,7 @@ return {
 
 面对物理截断，L4 兜底同样保障了引擎不抛异常、不阻塞下游，平滑进入降级处理通道：
 
-![截断情况下的 Never-Throw 兜底]({{ '/assets/images/self-healing-traces/04-token-truncated-never-throw.png' | relative_url }})
+![截断情况下的 Never-Throw 兜底]({{ '/assets/images/self-healing-traces/04-token-truncated-never-throw.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 

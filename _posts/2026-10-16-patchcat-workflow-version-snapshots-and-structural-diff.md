@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, IndexedDB, Structur
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/cover-patchcat-workflow-version-snapshots-diff.jpg"
+seo_title: "PatchCat 26：IndexedDB 版本快照与结构化 DAG Diff"
+seo_description: "在纯浏览器端进行 AI 工作流编排时，画布缺乏版本快照与结构化比对会让开发者陷入改坏提示词无法回退的焦虑。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat)
@@ -86,7 +89,7 @@ image: "/assets/images/cover-patchcat-workflow-version-snapshots-diff.jpg"
 
 为了让系统能够准确回答“这两张画布在逻辑上是否完全等价”，我们在 `src/services/versioning/workflow-diff-engine.ts` 中构建了二阶段比对流水线：第一阶段计算抗噪的规范化拓扑指纹，第二阶段执行分层的结构化与行级比对。
 
-![PatchCat Structural DAG Diff & Canonical Hash Prism]({{ '/assets/images/intext-patchcat-structural-dag-diff-prism.jpg' | relative_url }})
+![PatchCat Structural DAG Diff & Canonical Hash Prism]({{ '/assets/images/intext-patchcat-structural-dag-diff-prism.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 剥离噪音的规范化指纹（Canonical Topological Hash）
 
@@ -166,7 +169,7 @@ export function computeLineDiff(oldText: string, newText: string): LineDiffHunk[
 
 版本快照不仅要看清差异，更要保证存得安全、回得稳妥。
 
-![PatchCat Zero-Plaintext Sanitizer & Temporal Rollback Sieve]({{ '/assets/images/intext-patchcat-audit-zero-plaintext-rollback.jpg' | relative_url }})
+![PatchCat Zero-Plaintext Sanitizer & Temporal Rollback Sieve]({{ '/assets/images/intext-patchcat-audit-zero-plaintext-rollback.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 递归敏感键擦除与白盒递归校验
 

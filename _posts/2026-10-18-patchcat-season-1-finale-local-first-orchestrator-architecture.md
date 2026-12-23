@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, Local-First, Softwa
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/cover-patchcat-season-1-finale-architecture.jpg"
+seo_title: "PatchCat 第一季收官：纯端侧 AI 工作流引擎架构全景"
+seo_description: "历经 26 篇持续攻坚与 592 项全量自动化测试，PatchCat 在 0.4.x 阶段完成了纯浏览器端 Local-First AI 工作流引擎的全部底层原语构建。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat) · 在线体验：[PatchCat 在线工作台](https://guobug.github.io/PatchCat/)  
@@ -48,7 +51,7 @@ image: "/assets/images/cover-patchcat-season-1-finale-architecture.jpg"
 
 立项时我们就定了 Local-First 的纯前端架构：除了调用大语言模型的外部接口，所有运算全部跑在用户的浏览器主线程和 Web Workers 里。
 
-![PatchCat Season 1 Full Architecture SVG]({{ '/assets/images/flowchart-patchcat-season-1-full-architecture.svg' | relative_url }})
+![PatchCat Season 1 Full Architecture SVG]({{ '/assets/images/flowchart-patchcat-season-1-full-architecture.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 在没有云端算力兜底的沙盒里跑工作流，数据和计算上我们做了三件事：
 
@@ -85,7 +88,7 @@ image: "/assets/images/cover-patchcat-season-1-finale-architecture.jpg"
 
 说实话，PatchCat 全程借助 AI 辅助编程、按标准的**边写边学**（Learning by Doing）一点一点敲出来的。那状态特别像大学在计算机和物理实验室做实验、做功课。
 
-![PatchCat Learning by Doing Lab Oil Painting]({{ '/assets/images/intext-patchcat-learning-by-doing-experiment-lab.jpg' | relative_url }})
+![PatchCat Learning by Doing Lab Oil Painting]({{ '/assets/images/intext-patchcat-learning-by-doing-experiment-lab.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 做实验没人能直接背出现成结论。规范做法永远是三步：
 

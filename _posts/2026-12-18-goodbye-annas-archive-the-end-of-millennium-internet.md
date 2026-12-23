@@ -12,6 +12,8 @@ summary_en: "On December 16, 2026, shadow library Anna's Archive replaced its se
 tags: [Open Access, Shadow Library, Annas Archive, Aaron Swartz, BitTorrent Seeding, Knowledge Infrastructure, AI Training Data, Walled Garden, Internet History]
 series: "Tech & Internet Essays"
 lang: "zh-CN"
+seo_description: "2026 年 12 月 16 日，影子图书馆 Anna's Archive（安娜的档案）在疑似执法行动后挂出白底黑字的告别信。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 2026 年 12 月 16 日，Anna's Archive（安娜的档案）发了一封白底黑字的告别信。

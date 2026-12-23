@@ -11,6 +11,8 @@ read_time: "5 MIN READ"
 tags: [AI, AI-Native, Product Management, Mental Model, Agent, Workflow]
 series: "AI-Native Architecture & Paradigms"
 lang: "zh-CN"
+seo_description: "深入剖析头部 AI 公司对人才与产品提出的“AI-Native”要求，从重新定义问题、新型人机协作范式到 Context 即界面的三大底层思维模型。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 最近和不少头部 AI 公司交流，也聊了许多正在一线招人的 AI 独角兽团队。

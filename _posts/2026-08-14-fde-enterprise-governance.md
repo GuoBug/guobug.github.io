@@ -10,6 +10,8 @@ summary_en: "Why enterprise AI adoption is not merely an algorithmic challenge, 
 read_time: "8 MIN READ"
 tags: [FDE, AI, Governance, Engineering, Digital Transformation]
 lang: "zh-CN"
+seo_description: "很多企业在推进FDE（前置部署工程）和大模型落地时项目烂尾，根源往往不在技术，而是试图用预算购买逃避组织治理难题的假象。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 很多公司在折腾了一圈高昂且低效的FDE后，纷纷大呼上当，认定这无非是给传统外包换了个高大上的包装。

@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, BM25 Engine, Reciprocal Ran
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/bm25-rrf-hybrid-search-cover.jpg"
+seo_title: "PatchCat 22：500 行零依赖端侧 BM25 与 RRF 融合实战"
+seo_description: "在纯端侧搭建知识库 RAG 时，沉重的后端向量库与大型 WASM 模型会显著推高部署门槛，而纯向量相似度搜索面对错误代码与精确标识符时极易发生语义漂移。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -70,7 +73,7 @@ image: "/assets/images/bm25-rrf-hybrid-search-cover.jpg"
 
 下图展示了 PatchCat 在纯浏览器内存中运转的混合检索流水线：
 
-![PatchCat 纯前端轻量混合检索与 RRF 倒数排名融合架构]({{ '/assets/images/flowchart-bm25-rrf-hybrid-search.svg' | relative_url }})
+![PatchCat 纯前端轻量混合检索与 RRF 倒数排名融合架构]({{ '/assets/images/flowchart-bm25-rrf-hybrid-search.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 轻量流式分词器：无词表 CJK Bi-gram 机制
 
@@ -120,7 +123,7 @@ $$\text{Score}(D, Q) = \sum_{q \in Q} \text{IDF}(q) \cdot \frac{f(q, D) \cdot (k
 
 但真实工业系统的本质，绝不是靠盲目的统计概率碰运气，而是在混沌未知的外部探索之上构筑稳固的 **确定性工作流**。
 
-![在概率迷雾中锚定确定性词法索引]({{ '/assets/images/bm25-semantic-drift-anchor.jpg' | relative_url }})
+![在概率迷雾中锚定确定性词法索引]({{ '/assets/images/bm25-semantic-drift-anchor.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 大模型和向量空间就像一片变幻莫测的概率迷雾。当用户明确给出精确到字符的机器指令或错误码时，词法倒排索引就像一座屹立于风暴中的大地基准站，以确定性的数学倒排链条牢牢锁死目标坐标。
 

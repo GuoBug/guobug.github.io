@@ -12,6 +12,9 @@ tags: [AI, Prompt Engineering, DAG, Workflow, React Flow, Vibe Coding, Open Sour
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/ai-prompt-orchestrator-cover.jpg"
+seo_title: "PatchCat 01：AI 提示流编排器双引擎与纯前端 DAG"
+seo_description: "从单次 Prompt 迷思走向确定性工作流，深入剖析轻量级 AI 提示流编排器的系统架构设计。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 在过去一年多的大模型应用落地探索中，很多初学者乃至产品技术团队都会陷入一个误区：**试图通过一段数千字的“万字神级 Prompt”去解决所有复杂的业务诉求。**
@@ -34,7 +37,7 @@ image: "/assets/images/ai-prompt-orchestrator-cover.jpg"
 
 单次对话调用与工作流编排的核心差异在于**“确定性控制”与“系统可观测性”**：
 
-![从单次 Prompt 迷思走向确定性工作流]({{ '/assets/images/single-prompt-vs-dag-flow.png' | relative_url }})
+![从单次 Prompt 迷思走向确定性工作流]({{ '/assets/images/single-prompt-vs-dag-flow.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 通过 DAG（有向无环图）工作流编排，系统在工程层面实现了四个跃升：
 
@@ -49,7 +52,7 @@ image: "/assets/images/ai-prompt-orchestrator-cover.jpg"
 
 为平衡**“开源零门槛试用”**与**“生产级扩展能力”**，本项目在初期就确立了**双引擎适配器（Dual-Engine Adapter）**架构：
 
-![双引擎适配器架构设计]({{ '/assets/images/dual-engine-architecture.png' | relative_url }})
+![双引擎适配器架构设计]({{ '/assets/images/dual-engine-architecture.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 体验层（零成本极速体验）
 * **痛点**：90% 的开发者看到开源项目时，会因为需要配 Python 环境、装 Docker、找 API Key 而放弃尝试。
@@ -67,7 +70,7 @@ image: "/assets/images/ai-prompt-orchestrator-cover.jpg"
 
 目前项目的整体工程骨架已落地如下：
 
-![规范先行：Vibe Coding 时代的工程骨架与 Schema 约束]({{ '/assets/images/vibe-coding-architecture-tree.png' | relative_url }})
+![规范先行：Vibe Coding 时代的工程骨架与 Schema 约束]({{ '/assets/images/vibe-coding-architecture-tree.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 通过将 **Graph Schema（节点、连线、数据协议）** 严格类型化，AI 生成的代码被严格限制在类型系统的沙盒内，大幅降低了大型 Refactor 时的逻辑断层。
 

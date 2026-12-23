@@ -11,6 +11,8 @@ read_time: "4 MIN READ"
 tags: [PatchCat, AI, Workflow, Visual Programming, Demo, YouTube, AI Pair Programming, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
+seo_description: "录制了一段 PatchCat 核心功能的实机演示视频：带大家直观体验如何从零在纯浏览器端完成可视化 DAG 提示流连线、多模型流式调度、条件分支与变量聚合流转。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源仓库**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

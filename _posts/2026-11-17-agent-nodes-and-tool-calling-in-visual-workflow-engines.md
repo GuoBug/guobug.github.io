@@ -14,6 +14,15 @@ series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "en"
 image: "/assets/images/cover-agent-nodes-tool-calling-en.jpg"
 alternate_zh: "/posts/2026/09/13/ai-prompt-orchestrator-agent-tools-reactive-loop/"
+seo_description: "How PatchCat v0.4.2 adds autonomous ReAct Agent Nodes and three tool modalities (Web Worker JS sandbox, REST API."
+last_modified_at: "2026-12-23T03:28:01Z"
+faqs:
+  - q: "Why encapsulate the ReAct loop inside a single Agent Node instead of drawing loop edges on the canvas?"
+    a: "Kahn's topological sort requires a Directed Acyclic Graph (DAG) to compute execution waves in O(|V| + |E|) time. Allowing visual back-edges breaks acyclicity, introduces visual spaghetti wiring, and complicates cycle detection. Encapsulating the loop inside a single State Machine node preserves a clean outer DAG while still supporting bounded iterative reasoning."
+  - q: "How does PatchCat prevent broken JSON during streaming tool calls?"
+    a: "During SSE streaming, providers send delta.tool_calls arguments in fragmented chunks. PatchCat maintains a per-tool-call-index string accumulator that buffers fragments until the stream signals finish_reason: \"tool_calls\", parsing the complete JSON payload only after assembly."
+  - q: "What stops an Agent Node from running forever and draining API credits?"
+    a: "Every Agent Node enforces a hard maxIterations watchdog (recommended 5–10 rounds), propagates an AbortSignal from the UI stop button down to active fetch and Web Worker calls, and pairs with temperature constraints (0.1–0.3) to reduce malformed tool-call retries."
 ---
 
 > **TL;DR**: Visual workflow builders often break down when they allow cyclic back-edges on the canvas to support autonomous agents, turning clean pipelines into unreadable spaghetti graphs. In [PatchCat](https://github.com/GuoBug/PatchCat) **v0.4.2**, we kept the outer **DAG Engine** strictly acyclic under Kahn's topological sort and encapsulated the entire ReAct loop inside a single Agent Node—complete with three tool modalities (`builtin_code`, `builtin_http`, `canvas_node`), an SSE `delta.tool_calls` fragment accumulator, and a hard `maxIterations` watchdog.
@@ -57,7 +66,7 @@ Encapsulating a multi-turn loop inside one node shifts risk from the canvas to t
 ### Engineering Restraint at v0.4.2
 After the initial prototype passed local checks, my AI partner suggested bumping the release straight to `v0.5.0`. I overruled that and pinned the milestone to `v0.4.2` instead. Jumping a minor version before stress-testing configuration ergonomics, error boundaries, and real-world tool prompts would have masked fragile assumptions.
 
-![Encapsulated ReAct Loop and 3-Modality Tool Dispatch]({{ '/assets/images/flowchart-agent-nodes-react-loop-en.svg' | relative_url }})
+![Encapsulated ReAct Loop and 3-Modality Tool Dispatch]({{ '/assets/images/flowchart-agent-nodes-react-loop-en.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -78,7 +87,7 @@ To keep mental models clear for workflow authors, PatchCat separates single-shot
 
 Inside the Agent Node's inspector drawer, builders can attach any combination of three tool modalities. Each modality targets a distinct class of LLM weakness.
 
-![PatchCat Three Core Tool Modalities]({{ '/assets/images/agent-tools-three-modalities.png' | relative_url }})
+![PatchCat Three Core Tool Modalities]({{ '/assets/images/agent-tools-three-modalities.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. Sandboxed Code (`builtin_code`)
 Autoregressive models are unreliable at floating-point arithmetic, date deltas, and deterministic array transformations. The `builtin_code` modality executes user-defined JavaScript inside an isolated client-side Web Worker, completely stripped of DOM, `localStorage`, and network access:
@@ -124,7 +133,7 @@ In the built-in preset *Autonomous Agent with Tool Calling*, running the 450 USD
 
 ## 6. Verification, Trade-offs, and Operational Boundaries
 
-![Runtime Watchdog and Web Worker Sandbox Rails]({{ '/assets/images/illustration-agent-sandbox-watchdog-rails.jpg' | relative_url }})
+![Runtime Watchdog and Web Worker Sandbox Rails]({{ '/assets/images/illustration-agent-sandbox-watchdog-rails.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### Automated Edge-Case Verification
 In `tests/agent-node.node.test.ts`, we wrote targeted tests covering hostile runtime conditions:

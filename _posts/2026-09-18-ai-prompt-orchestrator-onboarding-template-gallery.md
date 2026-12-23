@@ -12,6 +12,9 @@ tags: [AI, PatchCat, Onboarding, React Flow, UX, Template Gallery, Canvas, Produ
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/onboarding-rocket-welcome.png"
+seo_title: "PatchCat 10：空白画布引导与场景模板 Onboarding 实践"
+seo_description: "做硬核技术，更要让用户能用上、用明白。剖析技术导向项目中常见的“重功能、轻上手”现象，设身处地探讨人对自主选择的天然好感，详述 PatchCat 如何用自适应卡片替代常。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -59,7 +62,7 @@ image: "/assets/images/onboarding-rocket-welcome.png"
 
 所以，我们选择不在界面上加任何打断式的遮罩蒙版，而是在画布正中央放一张随取随用、安安静静的**自适应引导卡片**，把主动权完全留给大家。
 
-![传统打断式蒙版 vs 自适应卡片与自主选择]({{ '/assets/images/modal-mask-vs-user-choice.png' | relative_url }})
+![传统打断式蒙版 vs 自适应卡片与自主选择]({{ '/assets/images/modal-mask-vs-user-choice.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -112,7 +115,7 @@ image: "/assets/images/onboarding-rocket-welcome.png"
 
 在每一个模板卡片上，我们把整个工作流的数据流动链路，像项链一样一条一条地直观呈现在卡片表面。用户根本不需要点进画布，只看卡片上的胶囊标签和链路流转，一眼就能看清整个链路上下游的数据依赖：输入给谁、从哪检索、谁在负责质检。
 
-![五级拓扑小胶囊：数据流转与契约透明化]({{ '/assets/images/pipeline-capsule-flow.png' | relative_url }})
+![五级拓扑小胶囊：数据流转与契约透明化]({{ '/assets/images/pipeline-capsule-flow.png' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 2. 精选 8 大成熟生产场景
 

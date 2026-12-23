@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, Process Supervision
 series: "FerryCat · Multi-Agent Contract Orchestration"
 lang: "zh-CN"
 image: "/assets/images/cover-supervisor-lazy-heartbeat-salvage.jpg"
+seo_description: "在多智能体协同流水线中，复杂的代码生成与深度架构审查动辄耗时数分钟。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应源码实现：[src/supervisor.ts: 执行主管与长任务看门狗](https://github.com/GuoBug/FerryCat/blob/main/src/supervisor.ts) 与 [测试用例 Test 13: 崩溃与超时残片打捞验证](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts#L1820-L1980)  
@@ -60,7 +62,7 @@ image: "/assets/images/cover-supervisor-lazy-heartbeat-salvage.jpg"
 
 一个工业级的协同中枢，绝不能在下属努力工作时盲目按下斩首开关。
 
-![FerryCat 执行主管与残片打捞架构图]({{ '/assets/images/flowchart-ferrycat-supervisor-heartbeat-salvage.svg' | relative_url }})
+![FerryCat 执行主管与残片打捞架构图]({{ '/assets/images/flowchart-ferrycat-supervisor-heartbeat-salvage.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 二、 第一道防线：心跳配额早衰陷阱与惰性续期
 
@@ -126,7 +128,7 @@ const res = engine.extendTtl({
 
 当 5 次续期配额真正合法耗尽时（`budgetExhausted`），系统同样保持克制：停止发起无意义的网络续期，转而维持最终的倒计时警戒线（Guard Armed），留给子进程最后的安全宽限期（`killGraceMs`），为接下来的终极打捞做好准备。
 
-![看门狗与残片打捞 思想交锋插图]({{ '/assets/images/illustration-salvage-output-watchdog.jpg' | relative_url }})
+![看门狗与残片打捞 思想交锋插图]({{ '/assets/images/illustration-salvage-output-watchdog.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 四、 核心破局：超时残片打捞机制（CK-07）
 

@@ -9,6 +9,7 @@ summary: "在树莓派 Raspberry Pi 运行 Pidora 发行版时安装中文字体
 read_time: "2 MIN READ"
 tags: ['Raspberry-Pi', 'Linux', 'Hardware']
 lang: "zh-CN"
+noindex: true
 ---
 
 * 安裝中文字形

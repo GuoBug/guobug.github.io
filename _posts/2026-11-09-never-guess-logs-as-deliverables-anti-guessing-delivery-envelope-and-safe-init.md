@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, Delivery Envelope, 
 series: "FerryCat · Multi-Agent Contract Orchestration"
 lang: "zh-CN"
 image: "/assets/images/cover-align-baseline-whole-file-fingerprint.jpg"
+seo_title: "FerryCat v0.5.0：防猜契约、智能注入与零配置沙箱"
+seo_description: "很多多智能体系统在从原型走向实用时，总会撞上一道隐形高墙：为了试用它，用户必须手动在多个 IDE 间搬运繁琐的 MCP 配置；"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应源码实现：[src/delivery.ts: 交付信封防猜解析器](https://github.com/GuoBug/FerryCat/blob/main/src/delivery.ts)、[src/init.ts: 多宿主安全配置注入向导](https://github.com/GuoBug/FerryCat/blob/main/src/init.ts)、[src/demo.ts: 零配置沙箱演练](https://github.com/GuoBug/FerryCat/blob/main/src/demo.ts) 与 [测试套件 Test 21 ~ Test 22: 交付信封与向导防漂移测试](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts#L3827-L4240)  
@@ -182,7 +185,7 @@ FerryCat 选择了一条更加克制的工程路径。我们基于内置模块�
 2. **异步非阻塞不变量守卫**：调度中枢要求高响应性，静态检查会彻底扫描生产模块，严禁出现诸如同步挂起等破坏事件循环活跃度的原始调用；
 3. **元数据规约自动化对齐**：针对官方模型上下文协议注册表的模式限制，门禁会自动抓取配置文件中的元数据字段，一旦描述文本超过字符上限便直接报错，在本地提交流程中把所有格式隐患彻底掐灭。
 
-![代码防腐与确定性铁轨 哲思插图]({{ '/assets/images/illustration-toctou-soft-fail-dialectic.jpg' | relative_url }})
+![代码防腐与确定性铁轨 哲思插图]({{ '/assets/images/illustration-toctou-soft-fail-dialectic.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 

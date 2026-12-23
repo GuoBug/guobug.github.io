@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, Web Crypto API, AES-256-GCM, IndexedDB, PBKDF2
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/cover-patchcat-crypto-vault.jpg"
+seo_description: "PatchCat 是一个运行在浏览器中的 AI 工作流编排工具。此前，服务商 API Key 会随配置保存在 LocalStorage 中。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat)
@@ -110,7 +112,7 @@ LocalStorage 只保存非敏感配置。需要长期保存的 API Key 经加密�
 - 将加密数据放到独立的 IndexedDB 存储中。
 - 在会话锁定时清理应用持有的敏感运行时状态。
 
-![PatchCat Web Crypto Vault Architecture SVG]({{ '/assets/images/flowchart-web-crypto-vault-architecture.svg' | relative_url }})
+![PatchCat Web Crypto Vault Architecture SVG]({{ '/assets/images/flowchart-web-crypto-vault-architecture.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 三、加密实现：PBKDF2 与 AES-256-GCM
 
@@ -282,7 +284,7 @@ for (const [id, provider] of Object.entries(state.providers)) {
 
 完成第一版后，我们进行了两轮白盒代码审查，重点检查迁移、页面生命周期和事务处理。
 
-![PatchCat Vault Audit Remediation Intext Impasto]({{ '/assets/images/intext-vault-audit-remediation.jpg' | relative_url }})
+![PatchCat Vault Audit Remediation Intext Impasto]({{ '/assets/images/intext-vault-audit-remediation.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 旧版本升级时，密钥可能丢失
 

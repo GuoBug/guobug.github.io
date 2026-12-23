@@ -13,6 +13,9 @@ tags: [AI Workflow Orchestration, DAG State Machine, Reverse BFS, Checkpoint Res
 series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/checkpoint-resumption-reverse-bfs-cover.jpg"
+seo_title: "PatchCat 18：逆向 BFS 拓扑回溯与 DAG 断点续跑"
+seo_description: "在复杂长链路 AI 工作流中，末端节点因网络波动崩溃导致整条流水线推倒重跑，是极大的算力与时间浪费。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  
@@ -78,7 +81,7 @@ image: "/assets/images/checkpoint-resumption-reverse-bfs-cover.jpg"
 | 故障重跑范围 | 仅支持浅层重试 | 调度复杂度高 | 局部子图精准剪枝重排 |
 | 系统认知负荷 | 极低但无法生产可用 | 运维与网络依赖沉重 | 极简自包含 JSON，无重放黑盒 |
 
-![以 Linux 工具哲学构建自包含的不可变快照金库]({{ '/assets/images/checkpoint-immutable-snapshot-vault.jpg' | relative_url }})
+![以 Linux 工具哲学构建自包含的不可变快照金库]({{ '/assets/images/checkpoint-immutable-snapshot-vault.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 
@@ -86,7 +89,7 @@ image: "/assets/images/checkpoint-resumption-reverse-bfs-cover.jpg"
 
 确立了快照模型后，真正的算法考验在于调度器如何确定重跑子图。
 
-![逆向 BFS 拓扑回溯与菱形依赖空洞自适应扩充架构]({{ '/assets/images/flowchart-dag-checkpoint-and-reverse-bfs.svg' | relative_url }})
+![逆向 BFS 拓扑回溯与菱形依赖空洞自适应扩充架构]({{ '/assets/images/flowchart-dag-checkpoint-and-reverse-bfs.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 1. 经典菱形依赖空洞陷阱
 初学者设计断点续跑时，往往采用朴素的前向扩散思维：用户指定节点 X 失败，那就只执行 X 以及 X 的所有后代节点：
@@ -161,7 +164,7 @@ const prunedNodeIds = new Set<string>([...targetNodesToRun, ...targetDescendants
 
 这一微小却关键的判据修正，彻底消灭了极速运行场景下的快照错序偶发偶现问题。
 
-![5-Record FIFO 环形淘汰与毫秒级时间戳仲裁机制]({{ '/assets/images/fifo-ring-buffer-tie-breaker.jpg' | relative_url }})
+![5-Record FIFO 环形淘汰与毫秒级时间戳仲裁机制]({{ '/assets/images/fifo-ring-buffer-tie-breaker.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ---
 

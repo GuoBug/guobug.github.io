@@ -14,6 +14,8 @@ series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "zh-CN"
 image: "/assets/images/cover-patchcat-browser-native-vector-search.jpg"
 alternate_en: "/posts/2026/10/18/zero-backend-browser-native-hybrid-search-bm25-rrf/"
+seo_description: "PatchCat 是一个纯浏览器运行的 AI 工作流编排工具。此前，前端检索主要依赖字面重合度打分，遇到同义表达时容易漏检。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat)
@@ -101,7 +103,7 @@ PatchCat 已经有现成的服务端 Embedding 管道，FastAPI 适配器支持 
 - **网络失败。** 浏览器直连本地 Ollama 可能被 CORS 拦截，CSP 放行并不能解决这个问题。
 - **向量失效。** 不同服务商或模型可能输出不同维度的向量。切换配置后，旧向量不能直接沿用；即使维度相同，不同模型的向量空间也未必兼容。
 
-![PatchCat Tri-Modal Hybrid Retrieval Architecture SVG]({{ '/assets/images/flowchart-browser-native-tri-modal-rag.svg' | relative_url }})
+![PatchCat Tri-Modal Hybrid Retrieval Architecture SVG]({{ '/assets/images/flowchart-browser-native-tri-modal-rag.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 三、三模检索的实现
 
@@ -237,7 +239,7 @@ $$
 
 这样做的目的不是让几个分数看起来更整齐，而是避免升级检索算法时，连带改变已有工作流对分数的理解。
 
-![PatchCat Vector Degradation Airbag Illustration]({{ '/assets/images/intext-patchcat-vector-degradation-airbag.jpg' | relative_url }})
+![PatchCat Vector Degradation Airbag Illustration]({{ '/assets/images/intext-patchcat-vector-degradation-airbag.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ### 三级降级机制
 

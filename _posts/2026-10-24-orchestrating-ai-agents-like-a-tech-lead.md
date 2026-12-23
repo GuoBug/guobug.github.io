@@ -13,6 +13,8 @@ tags: [AI Workflow Orchestration, DAG Engine, State Machine, FerryCat, Multi-Age
 series: "FerryCat · Multi-Agent Contract Orchestration"
 lang: "zh-CN"
 image: "/assets/images/cover-orchestrate-agents-like-a-tech-lead.jpg"
+seo_description: "把多个异构 AI 编程窗口当成下属员工开代码评审会，绝不是让它们漫无边际地自由聊天，而是由人类主管定议题、锁指纹、立规矩。"
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 三方智能体真实验收决议：[2026-10-24-phase-3-multi-agent-consensus-audit_zh.md](https://github.com/GuoBug/FerryCat/blob/main/docs/audits/2026-10-24-phase-3-multi-agent-consensus-audit_zh.md)  
@@ -41,7 +43,7 @@ image: "/assets/images/cover-orchestrate-agents-like-a-tech-lead.jpg"
 
 在这群性格迥异的员工面前，人类主管的价值从来不是帮他们贴代码，而是构建一个不可逾越的**确定性工作流**与制度底座。
 
-![FerryCat 契约编排中枢与智能体评审会架构图谱]({{ '/assets/images/flowchart-ferrycat-agent-review-council-architecture.svg' | relative_url }})
+![FerryCat 契约编排中枢与智能体评审会架构图谱]({{ '/assets/images/flowchart-ferrycat-agent-review-council-architecture.svg' | relative_url }}){: loading="lazy" decoding="async"}
 
 主管在这个中枢里只执掌三项核心权力：
 * 定议程（Lock Scope）：开会前对改动目录拍下全文件 SHA-256 物理指纹，未经存盘或中途被篡改的文件坚决不准上会；
@@ -89,7 +91,7 @@ $$\text{ON CONFLICT}(id) \text{ DO UPDATE SET ... WHERE } expires\_at < now$$
 
 盲目剥离会导致它们读不到 `~/.config` 或 `%APPDATA%`，造成开箱即暴毙的“全员未登录”惨剧。最终架构采用了严格的平台化最小环境子集，剥离 `*_TOKEN`、`*_KEY` 的同时，完整保留登录锚点变量。
 
-![多智能体评审席与求真辩论 概念油画]({{ '/assets/images/illustration-multi-agent-review-board-dialectic.jpg' | relative_url }})
+![多智能体评审席与求真辩论 概念油画]({{ '/assets/images/illustration-multi-agent-review-board-dialectic.jpg' | relative_url }}){: loading="lazy" decoding="async"}
 
 ## 三、 主管的法槌：六大硬核实战关卡全景
 

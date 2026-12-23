@@ -9,6 +9,7 @@ summary: "2014 年苹果 WWDC 发布 Swift 后的初体验：相比 Objective-C 
 read_time: "4 MIN READ"
 tags: ['Swift', 'Apple', 'iOS']
 lang: "zh-CN"
+seo_description: "2014 年苹果 WWDC 发布 Swift 后的初体验：相比 Objective-C 的现代化语法、Xcode 6 Playground 实时求值交互、以及类似 Go 语言的简洁表达力。"
 ---
 
 这几天什么事情最吸引*程序员*眼球？无疑是[**苹果**](https://www.apple.com/cn/)的苹果全球开发者大会（WWDC）。这次 WWDC 没有一台新硬件出现，但是<STRIKE>糙</STRIKE>亮点还是非常多的。

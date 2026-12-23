@@ -14,6 +14,9 @@ series: "PatchCat · AI Prompt Flow Orchestrator"
 lang: "en"
 image: "/assets/images/flowchart-bm25-rrf-hybrid-search.png"
 alternate_zh: "/posts/2026/10/12/patchcat-browser-native-vector-embedding-and-hybrid-search/"
+seo_title: "Zero-Backend AI: Browser Embeddings, BM25 & RRF Search"
+seo_description: "Why pay monthly cloud bills for hosted vector databases when modern browsers can run quantized embeddings, an in-memory BM25 index."
+last_modified_at: "2026-12-23T03:28:01Z"
 ---
 
 > Open-Source Repository: [GitHub - PatchCat](https://github.com/GuoBug/PatchCat)  

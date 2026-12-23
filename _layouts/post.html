@@ -137,6 +137,26 @@
       ]
     }
     </script>
+    {% if page.faqs and page.faqs.size > 0 %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {% for item in page.faqs %}
+        {
+          "@type": "Question",
+          "name": {{ item.q | jsonify }},
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": {{ item.a | jsonify }}
+          }
+        }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }
+    </script>
+    {% endif %}
 
     {%- comment -%}
       按需加载第三方渲染库：KaTeX / Mermaid / Prism 此前在每篇文章无条件加载，
