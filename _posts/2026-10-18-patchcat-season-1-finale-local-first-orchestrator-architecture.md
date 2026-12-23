@@ -11,6 +11,8 @@ summary: "历经 26 篇持续攻坚与 592 项全量自动化测试，PatchCat �
 summary_en: "Spanning 26 technical notes and 592 automated tests, PatchCat has completed all browser-native Local-First primitives throughout its 0.4.x era. As the Season 1 finale, this retrospective outlines the full architecture: deterministic DAG state machine scheduling, client-side vector embeddings, Web Crypto vaults, and structural diffing; documents human-AI co-creation and the lab-like learning-by-doing workflow; details architectural trade-offs; and seals core primitives as we step into v0.5.0."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, Local-First, Software Architecture, Learning by Doing, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/cover-patchcat-season-1-finale-architecture.jpg"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat) · 在线体验：[PatchCat 在线工作台](https://guobug.github.io/PatchCat/)  

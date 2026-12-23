@@ -8,6 +8,7 @@ pub_tag: "Code Practice"
 summary: "在缺乏数据库直接查询权限的场景下，使用 Go 语言并发抓取 PC 端 Sitemap XML，解析多层级结构体，提取参数重构无线站点地图（Mobile Sitemap）的实战记录与核心代码实现。"
 read_time: "6 MIN READ"
 tags: ['golang', 'coding', 'spider', 'sitemap']
+lang: "zh-CN"
 ---
 
 因为某些原因，需要写个 **无线网站 sitemap**（**手机网站 sitemap**）。

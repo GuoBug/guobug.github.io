@@ -11,6 +11,9 @@ summary: "Model Context Protocol (MCP), an emerging open standard, is rapidly un
 summary_en: "Model Context Protocol (MCP), an emerging open standard, is rapidly unifying how LLMs interface with external tools, repositories, and local system environments. By collapsing fragmented M*N proprietary connectors into an elegant M+N star topology, MCP mirrors what the Language Server Protocol (LSP) accomplished for code editors. Bypassing generic marketing prose, this essay unpacks the Host-Client-Server runtime, examines its three core capability primitives, exposes the fatal stdio buffer-poisoning pitfall encountered during real-world daemon integration, and confronts its architectural trade-offs: context window inflation, absence of execution determinism, and local privilege boundaries."
 tags: [Model Context Protocol, AI Workflow Orchestration, DAG Engine, State Machine, Protocol Engineering, Product Engineering, Software Architecture]
 series: "Deterministic AI Systems & Runtime Infrastructure"
+lang: "en"
+image: "/assets/images/cover-what-is-model-context-protocol-mcp.jpg"
+alternate_zh: "/posts/2026/10/24/what-is-model-context-protocol-mcp-architecture-and-tradeoffs/"
 ---
 
 > *TL;DR*: Model Context Protocol (MCP) is an open JSON-RPC 2.0 specification that replaces messy $M \times N$ custom tool adapters with a clean $M + N$ star topology, decoupling AI hosts from heterogeneous data sources just like LSP decoupled compilers from IDEs. However, MCP is purely a stateless transport pipe—it does not provide execution determinism, self-healing, or loop defenses. Production-grade agentic delivery requires binding MCP tools under deterministic **AI Workflow Orchestration** and strict **DAG Engine** state machines.

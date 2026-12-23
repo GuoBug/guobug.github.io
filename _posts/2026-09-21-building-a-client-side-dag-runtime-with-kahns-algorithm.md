@@ -11,6 +11,9 @@ summary_en: "How to build a high-performance, browser-native DAG workflow execut
 read_time: "14 MIN READ"
 tags: [Algorithms, TypeScript, AI, Open Source, Kahn Algorithm, Wavefront Concurrency, DAG State Machine, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "en"
+image: "/assets/images/ai-prompt-orchestrator-cover.jpg"
+alternate_zh: "/posts/2026/08/28/ai-prompt-orchestrator-kahn-runtime/"
 ---
 
 > TL;DR: I built a client-side DAG workflow engine using Kahn's topological sort algorithm for cycle detection, with BYOK architecture and zero backend dependency. This article breaks down the architecture decisions, edge cases, and production testing approach.

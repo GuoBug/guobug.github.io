@@ -11,6 +11,8 @@ summary: "过去几个月，我通过 AI 辅助编程与干中学的方式先后
 summary_en: "Over the past few months, through AI pair programming and learning by doing, I built three seemingly separate open-source projects: PatchCat (a browser-native DAG workflow orchestrator), FerryCat (a contract-driven cross-host MCP handoff bus), and EdgeCat (a pure-static Go inference governance and PII gateway). Viewed together, they form the architectural foundation of a Local-First Sovereign AI Runtime for individuals and small teams. This essay outlines the unified three-layer vision, concrete unattended engineering workflows, product entry-point trade-offs, and the real integration costs across heterogeneous runtimes."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, Local-First, Multi-Agent Systems, Model Context Protocol, EdgeCat, FerryCat, PatchCat, Product Engineering]
 series: "Sovereign AI Infrastructure · 三猫架构演进"
+lang: "zh-CN"
+image: "/assets/images/cover-cat-trilogy-sovereign-ai-runtime.jpg"
 ---
 
 > 关联开源仓库：[PatchCat](https://github.com/GuoBug/PatchCat) · [FerryCat](https://github.com/GuoBug/FerryCat) · [EdgeCat](https://github.com/GuoBug/EdgeCat)  

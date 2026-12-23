@@ -10,6 +10,9 @@ summary_en: "Why bleeding-edge LLMs still produce mediocre boilerplate without e
 read_time: "6 MIN READ"
 tags: [AI, Prompt Engineering, PatchCat, Mental Model, System Architecture, Harness, LLM, Agent]
 series: "AI Engineering Philosophy"
+lang: "zh-CN"
+image: "/assets/images/mode-gravity-vs-differential-scale.png"
+alternate_en: "/posts/2026/09/22/resisting-mode-gravity-why-bigger-llms-produce-mediocre-output/"
 ---
 
 > **项目开源仓库**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

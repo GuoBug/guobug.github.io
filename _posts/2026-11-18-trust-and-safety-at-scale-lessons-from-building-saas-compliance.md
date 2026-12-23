@@ -11,6 +11,8 @@ summary: "Lessons from leading SaaS Trust & Safety, multi-tenant registration ri
 summary_en: "Lessons from leading SaaS Trust & Safety, multi-tenant registration risk defense (Epic #5398), upstream compliance gates (#2578), and decoupled async replica telemetry (#2672 / #2735) at JiHu GitLab—lifting enterprise onboarding completion by +8% and week-one retention by +10%."
 tags: [Security, SaaS, DevOps, Compliance, Trust and Safety, State Machine, Product Engineering, GitLab]
 series: "Enterprise Systems & Platform Governance"
+lang: "en"
+image: "/assets/images/cover-trust-safety-saas-compliance-en.jpg"
 ---
 
 > **TL;DR**: Scaling Trust & Safety in a multi-tenant SaaS platform fails when teams treat compliance as ad-hoc hotfixes or try to outsource organizational ownership to external engineers. Drawing on production work at JiHu GitLab (Epic `#5398`, upstream gate `#2578`, decoupled async replica telemetry `#2672 / #2735`) and enterprise AI governance engagements, this article breaks down how treating compliance as an explicit **State Machine** lifted enterprise onboarding completion by **+8%** and week-one retention by **+10%**.

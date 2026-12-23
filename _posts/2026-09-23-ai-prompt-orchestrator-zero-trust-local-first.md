@@ -10,6 +10,8 @@ summary_en: "Relying on centralized black boxes or human diligence for mission-c
 read_time: "10 MIN READ"
 tags: [AI Workflow Orchestration, Zero Trust, Local First, DAG State Machine, Product Engineer, PatchCat, Kahn Algorithm]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/zero-trust-rails-cover.jpg"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

@@ -11,6 +11,8 @@ summary: "在纯端侧搭建知识库 RAG 时，沉重的后端向量库与大�
 summary_en: "When building client-side RAG workflows, bulky backend vector databases and heavy WASM runtime bundles introduce prohibitive deployment friction, while pure dense vector similarity frequently suffers from severe semantic drift on exact technical identifiers and error codes. This article dissects PatchCat's lightweight client-side hybrid search architecture: implementing a zero-external-dependency BM25 inverted index engine in 500 lines of TypeScript; designing a dictionary-free streaming CJK Bi-gram tokenizer with stopword suppression; applying Robertson-Spärck Jones smoothed non-negative IDF to eliminate negative score anomalies; and deploying Reciprocal Rank Fusion (RRF) to seamlessly bridge disparate score distributions. Furthermore, it transparently benchmarks client-side memory footprints and inverted index storage boundaries under massive document corpora."
 tags: [AI Workflow Orchestration, DAG State Machine, BM25 Engine, Reciprocal Rank Fusion, Hybrid Search, Client-Side RAG, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/bm25-rrf-hybrid-search-cover.jpg"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

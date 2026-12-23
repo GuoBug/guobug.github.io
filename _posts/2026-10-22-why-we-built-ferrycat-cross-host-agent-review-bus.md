@@ -11,6 +11,8 @@ summary: "在借助 AI 辅助编程推进日常开发时，让同一个模型既
 summary_en: "Relying on the same LLM to both write and audit code is equivalent to grading one's own homework. Opening multiple desktop AI coding hosts to cross-review code solves model blind spots, but immediately traps the developer in clipboard copy-paste fatigue, silent blind reviews on unsaved stale files, and unstructured essay responses. Setting aside low-level code details, this post explains the real-world demand behind FerryCat, its honest Demo-stage trade-offs under desktop process constraints, how its very first self-audit across three heterogeneous models caught 9 real production bugs, and its ultimate roadmap toward zero-intervention cross-agent dialogue."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, FerryCat, Model Context Protocol, Cross-Host Collaboration, Product Engineering]
 series: "FerryCat · Multi-Agent Contract Orchestration"
+lang: "zh-CN"
+image: "/assets/images/cover-ferrycat-why-we-built-cross-host-agent-bus.jpg"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 真实三模型互审轨迹存档：[real-mesh-trajectory.json](https://github.com/GuoBug/FerryCat/blob/main/docs/real-mesh-trajectory.json)  

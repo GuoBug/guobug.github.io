@@ -1,15 +1,33 @@
+{%- assign post_lang = page.lang | default: "zh-CN" -%}
+{%- assign post_image = page.image | default: "/assets/images/ai-prompt-orchestrator-cover.jpg" -%}
+{%- assign meta_desc = page.seo_description | default: page.summary | default: page.description | default: site.description -%}
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="{{ post_lang }}" data-lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-title-zh="{{ page.title }} · {{ site.author }}" data-title-en="{% if page.title_en %}{{ page.title_en }} · {{ site.author }}{% else %}{{ page.title }} · {{ site.author }}{% endif %}">{% if page.seo_title %}{{ page.seo_title }}{% elsif page.title.size > 35 %}{{ page.title }}{% elsif page.title %}{{ page.title }} · {{ site.author }}{% else %}{{ site.title }}{% endif %}</title>
-    <meta name="description" content="{% if page.summary %}{{ page.summary }}{% elsif page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+    <meta name="description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 160 }}">
     <meta name="author" content="{{ site.author }}">
+    {% if page.noindex %}
+    <meta name="robots" content="noindex, follow">
+    {% endif %}
 
-    <!-- Canonical URL -->
+    <!-- Canonical & Hreflang Alternates -->
     <link rel="canonical" href="{{ page.url | absolute_url }}">
+    {% if page.alternate_en %}
+    <link rel="alternate" hreflang="zh-CN" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="en" href="{{ page.alternate_en | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ page.alternate_en | absolute_url }}">
+    {% elsif page.alternate_zh %}
+    <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url }}">
+    <link rel="alternate" hreflang="zh-CN" href="{{ page.alternate_zh | absolute_url }}">
+    <link rel="alternate" hreflang="x-default" href="{{ page.url | absolute_url }}">
+    {% endif %}
+
+    <!-- Atom/RSS Feed Auto-Discovery -->
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
 
     <!-- Google Search Console Verification -->
     <meta name="google-site-verification" content="google6f8fbb64d5319944" />
@@ -27,9 +45,11 @@
     <!-- Open Graph / Article -->
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="{{ site.title }}">
-    <meta property="og:title" content="{{ page.title }}">
-    <meta property="og:description" content="{{ page.summary | default: page.excerpt | strip_html | strip_newlines | truncate: 160 }}">
+    <meta property="og:locale" content="{% if post_lang == 'en' %}en_US{% else %}zh_CN{% endif %}">
+    <meta property="og:title" content="{{ page.seo_title | default: page.title }}">
+    <meta property="og:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 160 }}">
     <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ post_image | absolute_url }}">
     <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
     {% if page.last_modified_at %}
     <meta property="article:modified_time" content="{{ page.last_modified_at | date_to_xmlschema }}">
@@ -40,9 +60,10 @@
     {% endfor %}
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{ page.title }}">
-    <meta name="twitter:description" content="{{ page.summary | default: page.excerpt | strip_html | strip_newlines | truncate: 160 }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.seo_title | default: page.title }}">
+    <meta name="twitter:description" content="{{ meta_desc | strip_html | strip_newlines | truncate: 160 }}">
+    <meta name="twitter:image" content="{{ post_image | absolute_url }}">
 
     <!-- Structured Data (JSON-LD) for Search Engines & AI Knowledge Graphs -->
     <script type="application/ld+json">
@@ -51,6 +72,10 @@
       "@type": "TechArticle",
       "headline": {{ page.title | jsonify }},
       "description": {{ page.summary | default: page.excerpt | strip_html | strip_newlines | jsonify }},
+      "image": "{{ post_image | absolute_url }}",
+      "inLanguage": "{{ post_lang }}",
+      "wordCount": {{ content | strip_html | number_of_words }},
+      "articleSection": {{ page.categories | first | default: "Engineering" | jsonify }},
       "url": "{{ page.url | absolute_url }}",
       "mainEntityOfPage": {
         "@type": "WebPage",

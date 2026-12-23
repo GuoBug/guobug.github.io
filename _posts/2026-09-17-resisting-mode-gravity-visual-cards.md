@@ -10,6 +10,8 @@ summary_en: "A 5-card Neo-Brutalism visual digest deconstructing Mode Gravity in
 read_time: "5 MIN READ"
 tags: [AI, Mode Gravity, Xiaohongshu, Visual Cards, Prompt Engineering, PatchCat, Mental Model, System Architecture, Harness, AI Pair Programming]
 series: "AI Engineering Philosophy"
+lang: "zh-CN"
+image: "/assets/images/xhs-mode-gravity-01-cover.png"
 ---
 
 > **项目开源仓库**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

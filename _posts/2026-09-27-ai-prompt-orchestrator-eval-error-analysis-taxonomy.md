@@ -11,6 +11,8 @@ summary_en: "While our self-healing pipeline boosted contract compliance from 69
 read_time: "14 MIN READ"
 tags: [AI Workflow Orchestration, DAG State Machine, Error Analysis Taxonomy, Semantic Masking, Dual-Axis Pathology, LLM Evaluation, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/eval-error-analysis-taxonomy-cover.jpg"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

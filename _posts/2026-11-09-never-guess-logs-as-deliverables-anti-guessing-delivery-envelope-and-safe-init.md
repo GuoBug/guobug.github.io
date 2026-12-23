@@ -11,6 +11,8 @@ summary: "很多多智能体系统在从原型走向实用时，总会撞上一�
 summary_en: "When transitioning multi-agent systems from prototype to production, developers inevitably face a frustrating barrier: users must manually sync complex MCP JSON configs across multiple IDEs, while automation runtimes frequently misinterpret arbitrary console logs as structured deliverables or fabricate success summaries upon silent exits. This article breaks down FerryCat v0.5.0's engineering solutions: from explicit delivery envelopes and silent-exit tripwires, to comment-preserving JSONC injection across 7 host editors, and an ephemeral zero-config sandbox, systematically eliminating guesswork in agentic collaboration."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, Delivery Envelope, MCP, JSONC, Developer Experience, FerryCat, Product Engineering]
 series: "FerryCat · Multi-Agent Contract Orchestration"
+lang: "zh-CN"
+image: "/assets/images/cover-align-baseline-whole-file-fingerprint.jpg"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应源码实现：[src/delivery.ts: 交付信封防猜解析器](https://github.com/GuoBug/FerryCat/blob/main/src/delivery.ts)、[src/init.ts: 多宿主安全配置注入向导](https://github.com/GuoBug/FerryCat/blob/main/src/init.ts)、[src/demo.ts: 零配置沙箱演练](https://github.com/GuoBug/FerryCat/blob/main/src/demo.ts) 与 [测试套件 Test 21 ~ Test 22: 交付信封与向导防漂移测试](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts#L3827-L4240)  

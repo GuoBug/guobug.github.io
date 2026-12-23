@@ -10,6 +10,8 @@ summary_en: "Deep dive into PatchCat's journey from canvas toy to production-gra
 read_time: "14 MIN READ"
 tags: [AI, Observability, Chat Debug, FastAPI, REST API, SSE Streaming, React Flow, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/chat-debug-drawer-trace.png"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

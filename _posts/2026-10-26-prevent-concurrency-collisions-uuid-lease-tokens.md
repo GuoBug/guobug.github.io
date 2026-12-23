@@ -11,6 +11,8 @@ summary: "在多智能体协作系统中，当多个同类 Worker 实例在毫�
 summary_en: "In multi-agent collaborative workflows, when multiple worker instances concurrently contest task dispatches within the same millisecond, naive check-then-act logic and coarse identity matching trigger catastrophic race conditions and identity cross-talk. This post explores why heavy Redis distributed locks and blunt filesystem locks fail in desktop environments, detailing how FerryCat leverages single-statement SQL CAS for zero-deadlock optimistic task claiming alongside kernel-level UUID exclusive lease tokens (FC-301) and strict Holder Guards to permanently eliminate same-agent impersonation and payload corruption."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, CAS, Lease Token, FerryCat, Multi-Agent Collaboration, Product Engineering]
 series: "FerryCat · Multi-Agent Contract Orchestration"
+lang: "zh-CN"
+image: "/assets/images/cover-prevent-concurrency-collisions-uuid-lease.jpg"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应检查点：[FC-301: 独占租约令牌安全防御](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts#L1511-L1626) 与 [ADR-0005: 受控守护进程与原子 CAS 租约](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0005-controlled-daemon-and-process-supervision_zh.md)  

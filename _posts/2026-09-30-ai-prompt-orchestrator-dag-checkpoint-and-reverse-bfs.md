@@ -11,6 +11,8 @@ summary: "在复杂长链路 AI 工作流中，末端节点因网络波动崩溃
 summary_en: "In long-horizon AI workflows, terminal node failures often force complete pipeline reruns, incurring severe token waste and developer frustration. This article deconstructs PatchCat's deterministic fault-tolerant architecture: bypassing heavy event sourcing in favor of self-contained immutable JSON snapshots; employing an adaptive reverse BFS traversal to eliminate diamond dependency voids while triggering Kahn topological sub-sorting for zero-cost ancestor reuse; and enforcing a 5-record FIFO ring buffer with sub-millisecond tie-breaking resolution to safeguard local IndexedDB quotas."
 tags: [AI Workflow Orchestration, DAG State Machine, Reverse BFS, Checkpoint Resumption, Kahn Algorithm, Local-First, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/checkpoint-resumption-reverse-bfs-cover.jpg"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

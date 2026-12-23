@@ -10,6 +10,8 @@ summary: "当团队面临一线销售的催单、大客户定制诉求、生态�
 summary_en: "When product teams face high-pressure customer requests, cross-team escalation tickets, strategic partner integrations, and upstream open-source merge windows simultaneously, unstructured planning quickly collapses into chaotic firefighting and delivery delays. This post reflects on the author's hands-on product planning workflow at GitLab CN, breaking down how labels-as-state-machine, a 4-quadrant value-complexity matrix, M-2 feasibility triage, and strict scope freezing construct a deterministic workflow, alongside an honest analysis of operational trade-offs and organizational boundaries."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, Product Engineering, GitLab Handbook, Planning Cycle, Deterministic Workflow]
 series: "Product Engineering & Deterministic Architecture"
+lang: "zh-CN"
+image: "/assets/images/cover-gitlab-cn-product-planning-workflow.jpg"
 ---
 
 作为一个兼具平台工程背景与业务增长诉求的 **Product Engineer**，我在不同阶段经历过很多团队的项目管理模式。最让人筋疲力竭的研发场景，往往来自于需求端无边界的随意性：销售在即时通信软件里催着救火，售前根据项目标书提来大批非标诉求，技术伙伴急于推进产品集成，而上游开源社区的主干合并窗口又在倒计时。

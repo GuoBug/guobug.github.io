@@ -11,6 +11,8 @@ summary: "在复杂的拓扑画布中，未配置 Key 盲跑报错、悬空连�
 summary_en: "In complex canvas graphs, running unconfigured workflows causes sudden mid-run crashes, wasting both network roundtrips and token budgets due to missing API credentials, dangling edges, and ghost variable dependencies. This article dissects PatchCat's three-tier Flow Preflight inspection and zero-token simulation engine: applying Kahn's topological sort to pinpoint cycles and unlinked branch dead-ends; deploying reverse BFS transitive closures to intercept ghost variables that reference outputs without directed edges; and orchestrating dual-branch preflight interception modals alongside contract-aware mock engines to complete end-to-end DAG data pipeline verification in 80ms, while transparently addressing static AST boundaries against dynamic runtime interpolation."
 tags: [AI Workflow Orchestration, DAG State Machine, Flow Preflight, Static Linting, Dry-Run Simulation, Ghost Dependency, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/flow-preflight-static-lint-cover.jpg"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

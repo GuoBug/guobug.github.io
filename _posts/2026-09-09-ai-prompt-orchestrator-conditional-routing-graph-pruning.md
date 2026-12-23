@@ -10,6 +10,8 @@ summary_en: "Deep dive into PatchCat's core engine evolution: from static DAG to
 read_time: "12 MIN READ"
 tags: [AI, DAG, Kahn Algorithm, Conditional Routing, Variable Aggregator, HTTP, React Flow, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/conditional-branch-skipping.png"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

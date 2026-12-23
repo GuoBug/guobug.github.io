@@ -11,6 +11,8 @@ summary: "在多轮 ReAct 智能体调度中，无节制累积历史会导致‘
 summary_en: "In autonomous multi-turn ReAct loops, unconstrained message accumulation triggers four systemic failures: physical token limits, lost-in-the-middle degradation, quadratic latency compounding, and prefix cache eviction. This article breaks down PatchCat's white-box audit and production overhaul: deploying a zero-dependency microsecond BPE estimator with a 75% capacity watermark (Layer 0); implementing a Head 60% / Tail 40% tool result clamping strategy with sentinel omission banners (Layer 1); and establishing dual-anchor immutability alongside atomic interaction turn bundling to safeguard protocol sequencing and maximize cloud KV cache hits within deterministic O(K) bounds."
 tags: [AI Workflow Orchestration, DAG State Machine, Context Engineering, Prompt Caching, Sliding Window Pruning, Atomic Turn Integrity, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/context-blackhole-dual-anchor-cover.jpg"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

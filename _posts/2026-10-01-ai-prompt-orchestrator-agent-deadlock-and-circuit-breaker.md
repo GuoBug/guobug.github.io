@@ -11,6 +11,8 @@ summary: "在自主 ReAct 智能体循环中，大语言模型因局部概率深
 summary_en: "In autonomous ReAct agent loops, large language models frequently fall into mode-gravity traps, triggering endless identical tool invocations with unchanged arguments. This article deconstructs PatchCat's deterministic dual-tier runtime safeguards: capturing invocation signatures with O(1) space complexity; injecting soft corrective reflection hints at the second identical call to preserve asynchronous polling tolerance; tripping a hard circuit breaker at the third consecutive call to force terminal synthesis; and analyzing trade-offs across JSON key serialization drift and token budget ceilings."
 tags: [AI Workflow Orchestration, DAG State Machine, ReAct Loop, Deadlock Breaker, Circuit Breaker, Token Budget, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/agent-deadlock-circuit-breaker-cover.jpg"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

@@ -11,6 +11,8 @@ summary: "PatchCat 是一个运行在浏览器中的 AI 工作流编排工具。
 summary_en: "PatchCat is a browser-based AI workflow orchestrator. This article documents the migration from plaintext API key storage to client-side encryption with PBKDF2, AES-256-GCM, and IndexedDB. It also covers issues found during code review, including legacy migration, page lifecycle handling, and atomic password rotation, along with the security limits of browser-side encryption."
 tags: [AI Workflow Orchestration, Web Crypto API, AES-256-GCM, IndexedDB, PBKDF2, Local-First, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/cover-patchcat-crypto-vault.jpg"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat)

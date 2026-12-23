@@ -10,6 +10,9 @@ summary_en: "A deep dive into PatchCat's canvas ergonomics: transforming brittle
 read_time: "11 MIN READ"
 tags: [AI, PatchCat, React Flow, Ergonomics, AABB, Canvas, Undo Redo, Frontend, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/drop-to-add-interaction-flow.png"
+alternate_en: "/posts/2026/09/23/canvas-ergonomics-aabb-collision-avoidance-in-node-editors/"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

@@ -8,6 +8,7 @@ pub_tag: "Cheatsheet"
 summary: "整理常用的 Markdown 格式对照表：标题层级、引用区块、有序/无序列表、代码块原生转义、分隔线与行内/引用链接的使用规范。"
 read_time: "4 MIN READ"
 tags: ['Markdown', 'Cheatsheet']
+lang: "zh-CN"
 ---
 
 Markdown 常用语法：

@@ -10,6 +10,9 @@ summary_en: "Deep dive into PatchCat's architectural leap from static DAG pipeli
 read_time: "15 MIN READ"
 tags: [AI, Agent, ReAct, Function Calling, Tools, React Flow, DAG, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/agent-architecture-react-loop.png"
+alternate_en: "/posts/2026/11/17/agent-nodes-and-tool-calling-in-visual-workflow-engines/"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

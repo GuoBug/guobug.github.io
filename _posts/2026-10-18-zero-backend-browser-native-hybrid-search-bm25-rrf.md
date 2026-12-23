@@ -11,6 +11,9 @@ summary: "Why pay monthly cloud bills for hosted vector databases when modern br
 summary_en: "Why pay monthly cloud bills for hosted vector databases when modern browsers can run quantized embeddings, an in-memory BM25 index, and reciprocal rank fusion locally? Here is how we engineered a zero-backend hybrid search pipeline in PatchCat with 0 server dependencies, sub-50ms latency, and 100% client-side privacy."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, Vector Search, BM25, Information Retrieval, Web Workers, Local-First, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "en"
+image: "/assets/images/flowchart-bm25-rrf-hybrid-search.png"
+alternate_zh: "/posts/2026/10/12/patchcat-browser-native-vector-embedding-and-hybrid-search/"
 ---
 
 > Open-Source Repository: [GitHub - PatchCat](https://github.com/GuoBug/PatchCat)  

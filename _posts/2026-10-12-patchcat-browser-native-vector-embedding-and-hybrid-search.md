@@ -11,6 +11,9 @@ summary: "PatchCat 是一个纯浏览器运行的 AI 工作流编排工具。此
 summary_en: "PatchCat is a browser-based AI workflow orchestrator. Previously, client-side retrieval relied on lexical overlap heuristics and struggled with synonym queries. This article documents browser-native multi-provider embeddings and tri-modal hybrid search without CSP changes or large model weights. It covers FlatVectorIndex, RRF ranking and similarity threshold decoupling, dimension invalidation fingerprints, three-tier degradation, browser memory limits, and API token costs."
 tags: [AI Workflow Orchestration, Vector Embedding, Hybrid Search, BM25, Reciprocal Rank Fusion, IndexedDB, Local-First, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/cover-patchcat-browser-native-vector-search.jpg"
+alternate_en: "/posts/2026/10/18/zero-backend-browser-native-hybrid-search-bm25-rrf/"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat)

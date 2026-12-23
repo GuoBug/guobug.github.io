@@ -1,0 +1,70 @@
+---
+layout: default
+title: "404 · Page Not Found"
+title_zh: "404 · 页面未找到"
+title_en: "404 · Page Not Found"
+description: "The requested page could not be found on guobug.github.io."
+noindex: true
+permalink: /404.html
+---
+<div class="section-header" style="margin-bottom: 2.5rem;">
+    <div>
+        <h1 class="section-title" style="font-size: clamp(2.5rem, 6vw, 4.5rem);">404</h1>
+    </div>
+    <p class="section-subtitle">
+        <span data-i18n="zh">你访问的地址不存在或已迁移。可以直接回到首页、项目矩阵或下方最新技术专栏。</span>
+        <span data-i18n="en">This URL does not exist or has moved. Jump back to the workspace, projects, or latest technical essays below.</span>
+    </p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3.5rem;">
+    <a href="{{ '/' | relative_url }}" class="featured-btn featured-btn-primary">
+        <span data-i18n="zh">返回首页 ↗</span>
+        <span data-i18n="en">BACK TO HOME ↗</span>
+    </a>
+    <a href="{{ '/posts/' | relative_url }}" class="featured-btn featured-btn-secondary">
+        <span data-i18n="zh">全部文章归档 ↗</span>
+        <span data-i18n="en">ALL WRITINGS ↗</span>
+    </a>
+    <a href="{{ '/projects.html' | relative_url }}" class="featured-btn featured-btn-secondary">
+        <span data-i18n="zh">开源项目矩阵 ↗</span>
+        <span data-i18n="en">PROJECTS ↗</span>
+    </a>
+    <a href="{{ '/about/' | relative_url }}" class="featured-btn featured-btn-secondary">
+        <span data-i18n="zh">关于我 ↗</span>
+        <span data-i18n="en">ABOUT ME ↗</span>
+    </a>
+</div>
+
+<div class="writings-grid">
+{% for post in site.posts limit:3 %}
+    <a href="{{ post.url | relative_url }}" class="writing-card">
+        <div>
+            <div class="writing-card-header">
+                <span class="writing-pub-tag">{% if post.pub_tag %}{{ post.pub_tag }}{% elsif post.categories %}{{ post.categories.first }}{% else %}Article{% endif %}</span>
+                <span class="writing-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+            </div>
+            <h3 class="writing-title">
+                {% if post.title_en %}
+                <span data-i18n="zh">{{ post.title }}</span>
+                <span data-i18n="en">{{ post.title_en }}</span>
+                {% else %}
+                {{ post.title }}
+                {% endif %}
+            </h3>
+            <p class="writing-excerpt">
+                {% if post.summary_en %}
+                <span data-i18n="zh">{{ post.summary | default: post.excerpt | strip_html }}</span>
+                <span data-i18n="en">{{ post.summary_en }}</span>
+                {% else %}
+                {{ post.summary | default: post.excerpt | strip_html | truncatewords: 25 }}
+                {% endif %}
+            </p>
+        </div>
+        <div class="writing-card-footer">
+            <span>{% if post.read_time %}{{ post.read_time }}{% else %}{{ post.date | date: "%b %d, %Y" }}{% endif %}</span>
+            <span class="writing-read-more">READ ARTICLE ↗</span>
+        </div>
+    </a>
+{% endfor %}
+</div>

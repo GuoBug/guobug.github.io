@@ -54,9 +54,9 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 
 ### 2.1 Static Build & Permalink Determinism (`_config.yml`)
 - Site generator: GitHub Pages Jekyll (`markdown: kramdown`, `permalink: /posts/:year/:month/:day/:title/`, `future: true`, `timezone: Asia/Shanghai`).
-- Enabled Jekyll plugins: `jekyll-seo-tag`.
-- Excluded from Jekyll output (not published to HTTP origin): `history`, `preview`, `devto`, `README.md`, `README_zh.md`.
-- Corpus inventory: 87 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-18 (84 with `title_en`, 72 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
+- Enabled Jekyll plugins: `jekyll-seo-tag`, `jekyll-feed`.
+- Excluded from Jekyll output (not published to HTTP origin): `history`, `preview`, `devto`, `devto-zero-backend-hybrid-search.md`, `GEMINI.md`, `README.md`, `README_zh.md`.
+- Corpus inventory: 87 posts in `_posts/*.md` spanning 2013-06-07 to 2026-12-18 (78 `zh-CN`, 9 `en`, 8 reciprocal bilingual `hreflang` pairs, 65 explicit cover `image` fields, 84 with `title_en`, 72 with `summary_en`, 33 with explicit `math: true`, 0 with `mermaid: true` or `highlight: true` in front matter).
 - Active `series` collections (15 total):
   - `PatchCat · AI Prompt Flow Orchestrator` (35)
   - `FerryCat · Multi-Agent Contract Orchestration` (9)
@@ -113,14 +113,14 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 - Font loading across all templates: direct `<link rel="preconnect">` to `https://fonts.googleapis.com` and `https://fonts.gstatic.com` (`crossorigin`), loading `Space Grotesk` (400, 600, 700, 900) and `Space Mono` (400, 700 regular & italic); zero CSS `@import`.
 
 ### 2.4 Triple GEO Discovery Redundancy & Schema.org Graph
-- HTML `<head>`: every layout (`_layouts/default.html`, `_layouts/post.html`) and root page (`index.html`, `about.html`, `about/index.html`, `projects.html`, `projects/index.html`) emits `<link rel="alternate" type="text/markdown" href="https://guobug.github.io/llms.txt" title="LLM Context Protocol">`.
-- `robots.txt`: declares `LLMs-Txt: https://guobug.github.io/llms.txt` and `Sitemap: https://guobug.github.io/sitemap.xml`; allows `Googlebot`, `Bingbot`, `Slurp`, `DuckDuckBot`, `Baiduspider`, `Yandex`, `Google-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai`, `Applebot`, `Applebot-Extended`, `Bytespider`, `Cohere-ai`; disallows `/history/`, `/preview/`, `/assets/css/*.map`.
-- `sitemap.xml`: Jekyll-rendered XML listing `/`, `/posts/`, `/about/`, `/projects.html`, `/about/index.md`, `/about/index-en.md`, `/llms.txt`, `/llms-full.txt`, and every post in `site.posts` (using `post.last_modified_at` if present, else `post.date`).
+- HTML `<head>`: every layout (`_layouts/default.html`, `_layouts/post.html`) and root page (`index.html`, `about.html`, `about/index.html`, `projects.html`, `projects/index.html`) emits `<link rel="alternate" type="text/markdown" href="https://guobug.github.io/llms.txt" title="LLM Context Protocol">`, Atom feed `<link rel="alternate" type="application/atom+xml" href="https://guobug.github.io/feed.xml">`, `og:image`, and `twitter:card="summary_large_image"`.
+- `robots.txt`: declares `LLMs-Txt: https://guobug.github.io/llms.txt` and `Sitemap: https://guobug.github.io/sitemap.xml`; allows `Googlebot`, `Bingbot`, `Slurp`, `DuckDuckBot`, `Baiduspider`, `Yandex`, `Google-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai`, `Applebot`, `Applebot-Extended`, `Bytespider`, `Cohere-ai`; disallows `/history/`, `/preview/`, `/assets/css/*.map`, `/GEMINI.md`, and `/devto-zero-backend-hybrid-search.html`.
+- `sitemap.xml`: Jekyll-rendered XML listing `/`, `/posts/`, `/about/`, `/projects.html`, `/about/index.md`, `/about/index-en.md`, `/llms.txt`, `/llms-full.txt`, and every non-`noindex` post in `site.posts` (using latest post date for dynamic hubs and `post.last_modified_at` or `post.date` for articles).
 - JSON-LD types:
   - `index.html`: `@graph` of `WebSite` (`#website`) + `Person` (`#author`).
   - `about.html` & `about/index.html`: `ProfilePage` with `mainEntity: Person` (`alumniOf`: GitLab, Ctrip, Bilibili).
-  - `projects.html`: `@graph` of `WebPage` (`#webpage`) + `Person` (`#author`).
-  - `_layouts/post.html`: `TechArticle` with `keywords` (`page.tags`) and conditional `isPartOf: CreativeWorkSeries` when `page.series` is set, plus `BreadcrumbList` (`Home -> Writings -> Article`).
+  - `projects.html`: `@graph` of `WebPage` (`#webpage`) + `Person` (`#author`) + `SoftwareApplication` entities for PatchCat, FerryCat, and EdgeCat.
+  - `_layouts/post.html`: `TechArticle` (`image`, `inLanguage`, `wordCount`, `articleSection`, `keywords`, conditional `isPartOf: CreativeWorkSeries`) + `BreadcrumbList` (`Home -> Writings -> Article`).
 
 ### 2.5 IndexNow Automated Push Pipeline (`.github/workflows/indexnow.yml` + `.github/scripts/trigger_indexnow.py`)
 - Trigger: `push` to `main` touching `_posts/**`, `llms.txt`, `llms-full.txt`, `index.html`, `about.html`, `projects.html`, `sitemap.xml`, or manual `workflow_dispatch`.
@@ -143,12 +143,14 @@ GIT_BEFORE=<prev_sha> GIT_AFTER=<head_sha> python .github/scripts/trigger_indexn
 ### 3.1 HTTP Routes & Query Parameters (All Static Read-Only `GET`)
 | Route | Query Params | Side Effects | Notes |
 | :--- | :--- | :--- | :--- |
-| `/` | `?lang=en\|zh` | Client `localStorage` write + `replaceState` | 6-scene 2.5D impasto parallax landing page (`#scene-1`..`#scene-6`) linking to canonical `/projects.html`, `/posts/`, `/about/`, and flagship essays |
+| `/` | `?lang=en\|zh` | Client `localStorage` write + `replaceState` | 6-scene 2.5D impasto parallax landing page (`#scene-1`..`#scene-6`, Scene 1 `fetchpriority="high"`, Scenes 2–6 `loading="lazy"`) linking to canonical `/projects.html`, `/posts/`, `/about/`, and flagship essays |
 | `/posts/` | `?page=1..8&lang=en\|zh` | Client `localStorage` + `pushState`/`replaceState` | Renders all 87 `.writing-card` nodes; paginates 12/page in DOM |
-| `/posts/:year/:month/:day/:title/` | `?lang=en\|zh` | Client DOM code/table wrapping, lightbox, conditional KaTeX/Mermaid/Prism | Canonical article route (`_layouts/post.html`); shows 6 relevance-ranked related posts (same-series neighbors/pillars + shared tags/category + chronological neighbor ring) |
+| `/posts/:year/:month/:day/:title/` | `?lang=en\|zh` | Client DOM code/table wrapping, lightbox, conditional KaTeX/Mermaid/Prism | Canonical article route (`_layouts/post.html`); dynamic `lang`, `hreflang`, `og:image`, and 6 relevance-ranked related posts |
 | `/about/` (and `/about.html`) | `?lang=en\|zh` | Client `localStorage` + `replaceState` | Canonical URL is `/about/`; dual static files `about/index.html` and `about.html` |
 | `/about/index-en.md`, `/about/index.md` | None | None (pure static Markdown) | Machine-readable EN / ZH profiles |
-| `/projects.html` (and `/projects/`) | `?lang=en\|zh` | Client `localStorage` + `replaceState` | Canonical URL is `/projects.html` (includes PatchCat + FerryCat); `/projects/index.html` omits FerryCat |
+| `/projects.html` (and `/projects/`) | `?lang=en\|zh` | Client `localStorage` + `replaceState` | Canonical URL is `/projects.html` (`SoftwareApplication` JSON-LD for PatchCat, FerryCat, EdgeCat) |
+| `/feed.xml` | None | None (Atom XML) | Auto-generated via `jekyll-feed` |
+| `/404.html` | None | None (`noindex, follow`) | Custom fallback routing users to Home, Writings, Projects, About, and latest 3 posts |
 | `/llms.txt`, `/llms-full.txt` | None | None (pure static Markdown) | Compact routing layer vs. full contract + archive |
 | `/sitemap.xml`, `/robots.txt` | None | None | Crawler index and allow/disallow rules |
 | `/1a80b0d890a5499d9a25fa10002f08df.txt` | None | None | IndexNow host ownership verification token |

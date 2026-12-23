@@ -8,6 +8,7 @@ pub_tag: "Memoir"
 summary: "2013 年博客发端时收录的一段音乐记忆与歌词片段，记录数字游民早期生活的原点足迹。"
 read_time: "2 MIN READ"
 tags: ['Life', 'Music', 'Memoir']
+lang: "zh-CN"
 ---
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">

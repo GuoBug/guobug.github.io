@@ -11,6 +11,8 @@ summary: "过去一个多月，我借助 AI 辅助编程把 EdgeCat 从最初的
 summary_en: "Over the past month, through AI pair programming and learning by doing, EdgeCat has evolved from a small PII redaction proxy into a complete local-first AI inference governance gateway—spanning local-first smart routing with cloud fallback, zero-leak streaming PII rehydration, homelab NAS multi-device token & daily quota governance, non-streaming JSON repair, and opt-in layered local memory. Written for everyday AI users, indie developers, and small teams rather than low-level systems specialists, this overview explains what EdgeCat actually does through three concrete daily scenarios, a 3-minute setup walkthrough, and an honest account of its trade-offs and boundaries."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, EdgeCat, Local-First, Homelab, Privacy, Ollama, Go, Product Engineering]
 series: "EdgeCat · Local-First AI Inference Governance"
+lang: "zh-CN"
+image: "/assets/images/cover-edgecat-sse-sliding-window-rehydration.jpg"
 ---
 
 > 项目开源地址：[GitHub - EdgeCat](https://github.com/GuoBug/EdgeCat) · 完整演进路线与架构决策：[Roadmap 需求路线图](https://github.com/GuoBug/EdgeCat/blob/main/docs/roadmap_zh.md) · [ADR-0002 定位与家庭内网治理](https://github.com/GuoBug/EdgeCat/blob/main/docs/adr/0002-positioning-and-homelab-governance_zh.md) · [ADR-0004 可选分层记忆插件](https://github.com/GuoBug/EdgeCat/blob/main/docs/adr/0004-opt-in-layered-memory-plugin_zh.md)  

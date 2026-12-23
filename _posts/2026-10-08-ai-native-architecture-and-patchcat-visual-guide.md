@@ -11,6 +11,9 @@ summary: "市面上充斥着在传统 CRUD 侧边栏硬塞聊天气泡的'+AI'�
 summary_en: "The market is saturated with legacy CRUD wrappers masquerading as AI applications by grafting a chat sidebar onto outdated workflows. True AI-Native systems treat generative models as the core propulsion while using deterministic state machines as guiding rails. Using the open-source PatchCat orchestrator as an architectural blueprint, this visual guide deconstructs native paradigms: transitioning from unstructured chat streams to Kahn-scheduled DAG workflows, from context black holes to dual-anchor atomic transaction pruning, and from blind trial-and-error to checkpoint reverse BFS recovery and watchdog circuit breakers. It transparently evaluates cognitive onboarding friction and DOM rendering overhead."
 tags: [AI Workflow Orchestration, DAG State Machine, Kahn Algorithm, Local-First, Product Engineer, PatchCat, AI-Native]
 series: "AI-Native Architecture & Paradigms"
+lang: "zh-CN"
+image: "/assets/images/ai-native-architecture-cover.jpg"
+alternate_en: "/posts/2026/10/09/visual-guide-to-ai-native-applications-and-architecture/"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

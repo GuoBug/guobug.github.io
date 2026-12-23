@@ -11,6 +11,7 @@ summary: "本文为 Anthropic 于 2026 年 12 月 15 日发布的《Anthropic Ec
 summary_en: "Complete Chinese translation of Anthropic's 'Anthropic Economic Index report: Undercurrents' (published December 15, 2026). Drawing on US macroeconomic statistics, privacy-preserving Claude usage data, and monthly worker surveys, the report examines AI's impact on labor productivity, unemployment, wages, college major enrollments, and task shifts within firms."
 tags: [Anthropic Economic Index, Labor Productivity, AI Economics, Labor Market, Total Factor Productivity, Difference-in-Differences, Translation]
 series: "Tech & AI Translations"
+lang: "zh-CN"
 ---
 
 > **原文标题**：Anthropic Economic Index report: Undercurrents  

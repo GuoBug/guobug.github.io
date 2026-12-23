@@ -11,6 +11,8 @@ summary: "PatchCat 是一个纯浏览器运行的 AI 工作流编排工具。此
 summary_en: "PatchCat is a browser-based AI workflow orchestrator. Previously, multi-turn conversation memory was implicitly injected via UI panels, leaving the DAG engine unaware of session context. This article documents the implementation of the MemoryNode visual primitive: co-creative architectural decisions on read-only safety to eliminate double-write and dry-run pollution, non-cacheable checkpoint resumption, sub-workflow boundary isolation, tri-channel output contracts (summary, recent window, pinned items), and graceful degradation."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, MemoryNode, Conversation Memory, Checkpoint Resumption, Local-First, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/cover-patchcat-memory-node-canvas-primitive.jpg"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat)

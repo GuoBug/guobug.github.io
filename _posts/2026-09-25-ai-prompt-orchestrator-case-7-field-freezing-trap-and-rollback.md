@@ -10,6 +10,8 @@ summary_en: "To minimize token overhead, we engineered a seemingly elegant 'fiel
 read_time: "10 MIN READ"
 tags: [AI Workflow Orchestration, DAG State Machine, Field Freezing Trap, Semantic Field, Never-Throw Guarantee, Code Rollback, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/case7-field-freezing-cover.jpg"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

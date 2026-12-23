@@ -10,6 +10,7 @@ summary_en: "AI is not just a chat widget. True AI-Native software fundamentally
 read_time: "5 MIN READ"
 tags: [AI, AI-Native, Product Management, Mental Model, Agent, Workflow]
 series: "AI-Native Architecture & Paradigms"
+lang: "zh-CN"
 ---
 
 最近和不少头部 AI 公司交流，也聊了许多正在一线招人的 AI 独角兽团队。

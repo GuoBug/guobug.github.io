@@ -10,6 +10,8 @@ summary_en: "Exploring the extreme resource boundaries of PatchCat while indulgi
 read_time: "12 MIN READ"
 tags: [AI, PatchCat, Asuswrt-Merlin, Router, Edge Computing, Go, ARM64, Local First, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/merlin-router-ai-orchestrator-hero.png"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

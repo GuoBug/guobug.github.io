@@ -8,6 +8,7 @@ pub_tag: "Web Notes"
 summary: "早期移动端 Web 开发中实现图片与图层叠加的三种方案对比：使用 CSS position:fixed 与 z-index、使用绝对定位 DIV 容器包裹、以及将底层图设为 DIV 背景的优缺点分析。"
 read_time: "3 MIN READ"
 tags: ['HTML5', 'CSS', 'Frontend']
+lang: "zh-CN"
 ---
 
 ### 如何实现网页图片的叠加？

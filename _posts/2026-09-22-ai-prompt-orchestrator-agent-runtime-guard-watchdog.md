@@ -10,6 +10,8 @@ summary_en: "Unchecked autonomous agents often trigger midnight token billing sp
 read_time: "13 MIN READ"
 tags: [AI Workflow Orchestration, DAG State Machine, ReAct Agent, Circuit Breaker, Runtime Watchdog, Token Budget Ceiling, Deadlock Prevention, Product Engineer]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/agent-runtime-guard-watchdog-hero.png"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

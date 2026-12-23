@@ -10,6 +10,8 @@ summary_en: "Deep dive into PatchCat's architectural upgrade for multi-turn conv
 read_time: "11 MIN READ"
 tags: [AI, IndexedDB, Context Pruning, Token Budget, Session Storage, React Flow, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/indexeddb-session-storage-architecture.png"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

@@ -11,6 +11,8 @@ summary: "在本地优先的 AI 推理网关中，对提示词中的手机号、
 summary_en: "In a local-first AI inference gateway, masking sensitive PII (phone numbers, API keys, private IPv4s) on inbound prompts is straightforward; restoring those placeholders across streaming Server-Sent Events (SSE) without data corruption is where naive proxies fail. Because LLMs emit text token-by-token, a double-brace placeholder like EC_PII_PHONE_1 is frequently sliced across adjacent SSE chunks—even right between its closing double braces. This article deconstructs EdgeCat's streaming governance architecture: why raw byte-stream buffering fails against SSE JSON envelopes, isolating per-choice 3-channel sliding windows (content, reasoning_content, tool_calls), tolerating split closing braces within a 64-byte candidate window, enforcing lossless wire passthrough via json.Number, and flushing residual tails immediately upon finish_reason."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, SSE Streaming, Sliding Window, PII Masking, Go, EdgeCat, Local-First, Product Engineering]
 series: "EdgeCat · Local-First AI Inference Governance"
+lang: "zh-CN"
+image: "/assets/images/cover-edgecat-sse-sliding-window-rehydration.jpg"
 ---
 
 > 项目开源地址：[GitHub - EdgeCat](https://github.com/GuoBug/EdgeCat) · 对应源码实现：[internal/filter/pii.go: 内存 Vault 与双游标滑动窗口](https://github.com/GuoBug/EdgeCat/blob/main/internal/filter/pii.go)、[internal/proxy/sse_rehydrator.go: 帧级三通道流式还原器](https://github.com/GuoBug/EdgeCat/blob/main/internal/proxy/sse_rehydrator.go)、[internal/proxy/protocol.go: 协议无损透传层](https://github.com/GuoBug/EdgeCat/blob/main/internal/proxy/protocol.go) 与 [internal/proxy/review_fixes_test.go: 跨帧双花括号断裂与多通道回归测试](https://github.com/GuoBug/EdgeCat/blob/main/internal/proxy/review_fixes_test.go)  

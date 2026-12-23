@@ -8,6 +8,7 @@ pub_tag: "Classic Essay"
 summary: "来自腾讯产品经理的经典分享：腾讯内部不谈“产品”和“功能”，谈的是“服务”和“特性”。以一台ATM机为例，深入拆解显性特性与隐形特性的本质区别，剖析从功能交付到全生命周期服务体系的进阶路径。"
 read_time: "8 MIN READ"
 tags: ['product manager', 'Tencent', 'Service Design']
+lang: "zh-CN"
 ---
 
 腾讯善于做产品，世人皆知。但其实在腾讯内部，很少提“产品”和“功能”。

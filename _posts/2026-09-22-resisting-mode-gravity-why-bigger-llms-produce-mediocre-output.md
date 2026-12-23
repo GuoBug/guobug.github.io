@@ -11,6 +11,9 @@ summary_en: "Why swapping in a frontier LLM still yields polite boilerplate. Dec
 read_time: "12 MIN READ"
 tags: [AI, LLM, Productivity, Philosophy, Mode Gravity, Differential Diffing, Harness Engineering, Product Engineer, DAG State Machine]
 series: "AI Engineering Philosophy"
+lang: "en"
+image: "/assets/images/mode-gravity-devto-cover.jpg"
+alternate_zh: "/posts/2026/09/16/resisting-mode-gravity/"
 ---
 
 > TL;DR: Swapping in a bigger, smarter frontier LLM rarely fixes substandard code or bland product designs. Without explicit anchor constraints, language models inherently collapse toward the statistical mode of the internet: polite, safe, and mediocre. This article deconstructs the physics of Mode Gravity, breaks down the Triple Lock-in Flywheel between human cognitive bias and RLHF sycophancy, and introduces an industrial architectural framework: shifting from Semantic Continuation to Differential Diffing, and decoupling the Model Engine from the Business Harness.

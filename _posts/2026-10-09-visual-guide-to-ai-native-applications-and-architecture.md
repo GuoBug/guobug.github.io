@@ -11,6 +11,9 @@ summary: "A visual, first-principles guide to genuine AI-Native software archite
 summary_en: "A visual, first-principles guide to genuine AI-Native software architecture: contrasting legacy wrapper (+AI) patterns with deterministic state machines, topological DAG execution, atomic context pruning, and client-side fault tolerance using the open-source PatchCat orchestrator."
 tags: [AI-Native, AI Workflow Orchestration, DAG State Machine, Kahn Algorithm, Local-First, Product Engineer, PatchCat]
 series: "AI-Native Architecture & Paradigms"
+lang: "en"
+image: "/assets/images/ai-native-architecture-cover.jpg"
+alternate_zh: "/posts/2026/10/08/ai-native-architecture-and-patchcat-visual-guide/"
 ---
 
 > Open-Source Repository: [https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

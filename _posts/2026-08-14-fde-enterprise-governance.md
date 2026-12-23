@@ -9,6 +9,7 @@ summary: "很多企业在推进FDE（前置部署工程）和大模型落地时�
 summary_en: "Why enterprise AI adoption is not merely an algorithmic challenge, but an organizational and engineering mission."
 read_time: "8 MIN READ"
 tags: [FDE, AI, Governance, Engineering, Digital Transformation]
+lang: "zh-CN"
 ---
 
 很多公司在折腾了一圈高昂且低效的FDE后，纷纷大呼上当，认定这无非是给传统外包换了个高大上的包装。

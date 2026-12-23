@@ -8,6 +8,7 @@ pub_tag: "IoT Notes"
 summary: "在树莓派 Raspberry Pi 运行 Pidora 发行版时安装中文字体（cjkuni/wqy）、配置输入法（scim/gcin）及修改 /etc/sysconfig/i18n 语言环境的极简实操配置手册。"
 read_time: "2 MIN READ"
 tags: ['Raspberry-Pi', 'Linux', 'Hardware']
+lang: "zh-CN"
 ---
 
 * 安裝中文字形

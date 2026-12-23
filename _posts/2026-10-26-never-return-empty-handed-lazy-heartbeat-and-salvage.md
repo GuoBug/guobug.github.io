@@ -11,6 +11,8 @@ summary: "在多智能体协同流水线中，复杂的代码生成与深度架�
 summary_en: "In multi-agent collaborative pipelines, heavy code generation and in-depth architectural audits routinely run for minutes. Naive execution runners handle timeouts by abruptly issuing SIGKILL signals, vaporizing hundreds of seconds of valuable partial LLM reasoning and causing critical At-most-once compute loss. This post deconstructs FerryCat's Step 0 Execution Supervisor architecture, analyzing how aggressive fixed-interval heartbeats exhaust finite renewal quotas prematurely and detailing our dynamic 'lazy heartbeat renewal' algorithm. Furthermore, we reveal how our 'partial-output salvage' mechanism captures vital buffer traces into permanent storage right before execution windows close, achieving resilient fault tolerance and zero output loss."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, Process Supervision, Lazy Heartbeat, Partial Output Salvage, Fault Tolerance, FerryCat, Product Engineering]
 series: "FerryCat · Multi-Agent Contract Orchestration"
+lang: "zh-CN"
+image: "/assets/images/cover-supervisor-lazy-heartbeat-salvage.jpg"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应源码实现：[src/supervisor.ts: 执行主管与长任务看门狗](https://github.com/GuoBug/FerryCat/blob/main/src/supervisor.ts) 与 [测试用例 Test 13: 崩溃与超时残片打捞验证](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts#L1820-L1980)  

@@ -10,6 +10,8 @@ summary_en: "Exploring the critical role of user onboarding in technical AI proj
 read_time: "12 MIN READ"
 tags: [AI, PatchCat, Onboarding, React Flow, UX, Template Gallery, Canvas, Product Engineering, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/onboarding-rocket-welcome.png"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

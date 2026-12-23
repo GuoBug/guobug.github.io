@@ -11,6 +11,8 @@ summary: "Anthropic 内部数据显示，AI 代理工时已达人类员工 6 倍
 summary_en: "Internal data reveals AI agents working 6x human hours, yet junior engineering hiring plummeted to 9%. From a Product Engineer's perspective, this essay dissects the organizational hollow-out: entry-level practice grounds are wiped out while middle-layer self-preservation isolates senior talent. As zero-cost code generation crashes against real-world traffic dark reefs and cross-system silent interface failures, organizations will confront the ultimate truth: in an era of production abundance, genuine value belongs solely to those who sign off on commercial viability and boundary defense."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, Product Engineering, Software Engineering, Organizational Architecture, Engineering Management]
 series: "Product Engineering & Architecture Insights"
+lang: "zh-CN"
+image: "/assets/images/cover-ai-hollows-out-middle-engineering-backbone.jpg"
 ---
 
 最近 Anthropic 披露的一份内部报告在圈内流传：他们公司 AI 代理的工作时长已达人类员工的 6 倍，工程师人均代码提交量半年内翻了 5 倍。

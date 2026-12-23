@@ -11,6 +11,8 @@ summary: "在多智能体系统从玩具走向生产级后台常驻的跃迁中�
 summary_en: "As multi-agent systems transition from toy demos to production background daemons, sudden SIGKILL signals, abrupt crashes, and host failures become inevitable physical realities. Naive dead-letter re-queues frequently leave orphaned workers mutating code in the background, causing severe concurrency collisions and false-positive staleness errors. This article deconstructs FerryCat's daemon self-healing architecture: analyzing three-stage write-ahead journaling (WAL) before child spawning, CK-05-compliant liveness probing without blind signal hazards, and mutation task abort protections. Additionally, we unpack how our three-gate git diff verification eliminates prose bypasses, achieving robust cross-branch review capabilities with untampered audit integrity."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, Write-Ahead Log, Crash Recovery, Git Patch, FerryCat, Multi-Agent Collaboration, Product Engineering]
 series: "FerryCat · Multi-Agent Contract Orchestration"
+lang: "zh-CN"
+image: "/assets/images/cover-daemon-journal-crash-recovery.jpg"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应源码实现：[src/daemon.ts: 预写式日志与自愈调度](https://github.com/GuoBug/FerryCat/blob/main/src/daemon.ts)、[src/fingerprint.ts: Git 差异补丁三重闸门](https://github.com/GuoBug/FerryCat/blob/main/src/fingerprint.ts) 与 [测试套件 Test 19 ~ Test 20: 跨分支自包含补丁与崩溃自愈验证](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts#L3055-L3520)  

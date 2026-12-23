@@ -11,6 +11,8 @@ summary: "全量顶配模型通跑成本高昂，纯轻量模型面对复杂长�
 summary_en: "Running all queries through flagship models explodes inference bills, while relying solely on lightweight models causes brittle failures on complex reasoning tasks, and naive cascade silently leaks 20% of contract-passing but semantically inverted edge cases. This article dissects PatchCat's deterministic runtime cascade engine: adopting a Cheap-First speculative strategy to route baseline traffic to economic models with bounded self-healing; deploying F7 semantic priority gates to intercept symptom-masked intent inversions; inheriting runtime diagnostic triplets to upgrade seamlessly to multi-candidate strong model failover pools; and documenting consistency on un-escalated cases alongside 3/3 treated cohort recovery while acknowledging token overhead and public API latency variance."
 tags: [AI Workflow Orchestration, DAG State Machine, Model Routing, Cheap-First Cascade, Failover Pool, Semantic Gate, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/model-routing-cascade-failover-cover.jpg"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

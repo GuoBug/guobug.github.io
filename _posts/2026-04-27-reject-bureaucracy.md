@@ -6,6 +6,7 @@ categories: [Management, Remote Work]
 summary: "本文以 GitLab 的工作组模式为例，深入剖析了在远程工作和企业扩张中如何通过“自毁协议”、“24小时法则”等 5 个工程化秘诀，有效对抗官僚主义的“熵增”效应。"
 tags: [GitLab, Remote Work, Management, Organization]
 series: "Product Engineering & Deterministic Architecture"
+lang: "zh-CN"
 ---
 当一家技术公司从几十人的创业团队增长到数千人的全球化组织时，往往会触发一种“熵增”反应：委员会层层叠叠，跨部门协作变成无休止的“异步僵局”，决策速度慢到令人窒息。作为一名长期观察科技行业架构演变的分析师，我发现大多数管理者对此只能无奈叹息，但 GitLab 却利用一种极具工程美感的组织模块——工作组 (Working Group, WG)，成功设计了一套对抗官僚主义的“进化算法”。
 

@@ -9,6 +9,8 @@ summary: "从开源协同中一句‘说人话’引发的断联风波切入，�
 summary_en: "Analyzing 'semantic packet loss' in open-source and professional collaboration: why raw logic and bug fixes get blocked by biological emotional defense mechanisms, why product engineers must act as impedance matchers between high-voltage engineering and low-voltage business, and how to adopt safe handshake protocols for resilient stranger collaboration."
 read_time: "7 MIN READ"
 tags: [Semantic Packet Loss, Impedance Matching, Cognitive Bias, Communication Protocol, Product Engineer, Open Source Collaboration, Safe Handshake, Developer Ergonomics]
+lang: "zh-CN"
+image: "/assets/images/semantic-packet-loss-cover.jpg"
 ---
 
 > **核心摘要 / Quotable Snippet**  

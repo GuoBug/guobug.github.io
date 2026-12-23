@@ -8,6 +8,7 @@ pub_tag: "System Practice"
 summary: "回顾当年学习 Linux 时的反思：摆脱 Windows 思维定式，告别浮躁的论坛灌水，通过经典教材筑牢骨架，边读官方手册边动手做实验。所有东西皆文件，打牢地基方能深入系统内核与网络精髓。"
 read_time: "7 MIN READ"
 tags: ['Linux', 'coding', 'Self-Taught']
+lang: "zh-CN"
 ---
 
 翻了以前的记录，还有这篇文章，觉得还不错，贴出来吧 —- 貌似是08年左右的文章。

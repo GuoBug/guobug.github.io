@@ -10,6 +10,8 @@ summary_en: "Moving beyond single-prompt fragility to deterministic workflows: A
 read_time: "8 MIN READ"
 tags: [AI, Prompt Engineering, DAG, Workflow, React Flow, Vibe Coding, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/ai-prompt-orchestrator-cover.jpg"
 ---
 
 在过去一年多的大模型应用落地探索中，很多初学者乃至产品技术团队都会陷入一个误区：**试图通过一段数千字的“万字神级 Prompt”去解决所有复杂的业务诉求。**

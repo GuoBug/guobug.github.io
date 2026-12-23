@@ -10,6 +10,8 @@ summary_en: "Advanced engineering practices for AI prompt orchestration: heurist
 read_time: "10 MIN READ"
 tags: [AI, Multi-Model, DeepSeek, Gemini, Logging, React Flow, TypeScript, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/fallback-mapping.jpg"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/ai-prompt-orchestrator](https://github.com/GuoBug/ai-prompt-orchestrator)  

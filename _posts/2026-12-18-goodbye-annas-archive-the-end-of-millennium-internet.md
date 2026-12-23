@@ -11,6 +11,7 @@ summary: "2026 年 12 月 16 日，影子图书馆 Anna's Archive（安娜的档
 summary_en: "On December 16, 2026, shadow library Anna's Archive replaced its search box with a plain black-and-white farewell notice after an apparent enforcement action. Tracing a line from Calibre, Kindle, and private-tracker seeding etiquette back to Aaron Swartz's 2008 Guerilla Open Access Manifesto—and contrasting it with the 2025 Kadrey v. Meta court filings revealing massive torrent scraping paired with anti-seeding scripts—this essay examines the shift from an open-sharing millennium internet to closed, metered AI walled gardens."
 tags: [Open Access, Shadow Library, Annas Archive, Aaron Swartz, BitTorrent Seeding, Knowledge Infrastructure, AI Training Data, Walled Garden, Internet History]
 series: "Tech & Internet Essays"
+lang: "zh-CN"
 ---
 
 2026 年 12 月 16 日，Anna's Archive（安娜的档案）发了一封白底黑字的告别信。

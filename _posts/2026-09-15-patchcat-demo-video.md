@@ -10,6 +10,7 @@ summary_en: "A complete screencast demo of PatchCat in action: showcasing zero-b
 read_time: "4 MIN READ"
 tags: [PatchCat, AI, Workflow, Visual Programming, Demo, YouTube, AI Pair Programming, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
 ---
 
 > **项目开源仓库**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

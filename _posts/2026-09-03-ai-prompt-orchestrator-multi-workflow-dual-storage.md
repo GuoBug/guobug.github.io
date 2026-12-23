@@ -10,6 +10,8 @@ summary_en: "Deep dive into PatchCat's architecture upgrade: overcoming single-c
 read_time: "12 MIN READ"
 tags: [AI, React Flow, Zustand, FastAPI, SQLAlchemy, StorageAdapter, Architecture, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/drawer-ui-showcase.png"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

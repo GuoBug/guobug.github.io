@@ -10,6 +10,9 @@ summary_en: "Deep dive into the compute and scheduling core: Layered Kahn topolo
 read_time: "10 MIN READ"
 tags: [AI, DAG, Topological Sort, Workflow, TypeScript, Runtime, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/kahn-topological-sort.png"
+alternate_en: "/posts/2026/09/21/building-a-client-side-dag-runtime-with-kahns-algorithm/"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/ai-prompt-orchestrator](https://github.com/GuoBug/ai-prompt-orchestrator)  

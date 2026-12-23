@@ -10,6 +10,8 @@ summary_en: "Learning enterprise RAG architecture from Dify: 3-tier decoupled mo
 read_time: "14 MIN READ"
 tags: [AI, RAG, Dify, Vector Search, React Flow, FastAPI, Architecture, Open Source]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/dify-knowledge-hierarchy.png"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

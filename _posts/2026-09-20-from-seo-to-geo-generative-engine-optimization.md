@@ -10,6 +10,8 @@ summary_en: "Deconstructing the paradigm shift from traditional SEO to Generativ
 read_time: "9 MIN READ"
 tags: [GEO, SEO, Schema.org, LLMs.txt, Entity Disambiguation, Knowledge Graph, Architecture]
 series: "GEO · Generative Engine Optimization"
+lang: "zh-CN"
+alternate_en: "/posts/2026/09/25/from-seo-to-geo-optimizing-for-ai-search-engines/"
 ---
 
 ## 1. 范式转移：为什么技术站点需要 GEO？

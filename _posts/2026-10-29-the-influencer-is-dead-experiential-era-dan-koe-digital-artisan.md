@@ -11,6 +11,8 @@ summary: "当大众不再为流水线包装的虚假光环买单，以真实个�
 summary_en: "As audiences grow fatigued of curated celebrity perfection, lightweight digital products rooted in relatable real-world experience are scaling rapidly. Drawing from Dan Koe's philosophy and a pragmatic Product Engineer's perspective, this article unpacks the paradigm shift from dopamine-driven influencers to durable digital artisans. We dissect a lean workflow encompassing the Idea Museum, the 5-Lens Refraction Matrix, and zero-cost market probing to transform authentic viewpoints into validated MVPs, while candidly examining the cognitive friction, survivor bias, and execution costs inherent in modern solo product engineering."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, Digital Artisan, Product Engineering, Dan Koe, Creator Economy, MVP Validation]
 series: "Solo Product Engineering · Modern Playbook"
+lang: "zh-CN"
+image: "/assets/images/cover-dan-koe-digital-artisan-experiential-era.jpg"
 ---
 
 > 往期专栏回顾：📖 [长跑任务不空手：FerryCat 的惰性心跳续期与超时残片打捞机制]({{ '/posts/2026/10/26/never-return-empty-handed-lazy-heartbeat-and-salvage/' | relative_url }})  

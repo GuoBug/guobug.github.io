@@ -11,6 +11,8 @@ summary: "在纯浏览器端进行 AI 工作流编排时，画布缺乏版本快
 summary_en: "In browser-native AI workflow orchestration, lacking version snapshots and structural diffing traps developers in the fear of irreversible prompt and topology edits. This article documents the engineering of PatchCat's IndexedDB v7 workflow version snapshot system and structural DAG diff engine: human-AI co-creation of a 30-snapshot hard quota, default folding of coordinate-only shifts, and undoable atomic rollbacks; canonical SHA-256 topological hashing invariant to layout jitter and transient runtime state; LCS line-level prompt diffing; and whitebox audit remediations across recursive credential stripping, unified diff input normalization, and single-transaction IndexedDB quota enforcement."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, IndexedDB, Structural Diff, Canonical Hash, Local-First, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/cover-patchcat-workflow-version-snapshots-diff.jpg"
 ---
 
 > 项目开源地址：[GitHub - PatchCat](https://github.com/GuoBug/PatchCat)

@@ -11,6 +11,8 @@ summary_en: "Following the implementation of constrained decoding, contract guar
 read_time: "12 MIN READ"
 tags: [AI Workflow Orchestration, DAG State Machine, Architectural Purity, Schema Registry, McNemar Test, Statistical Evaluation, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/architectural-purity-mcnemar-cover.jpg"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

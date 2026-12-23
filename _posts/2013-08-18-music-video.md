@@ -8,6 +8,7 @@ pub_tag: "Memoir"
 summary: "2013 年深夜收集的非商业独立音乐视频记录（Skrillex & Wolfgang Gartner - The Devil's Den），以及后来回看当年青涩折腾记忆的坦然自嘲。"
 read_time: "2 MIN READ"
 tags: ['Music', 'Video', 'Life']
+lang: "zh-CN"
 ---
 
 今天看了一些[音乐视频](https://vimeo.com/)，感觉自己还是喜欢听一些不那么商业的的东西。

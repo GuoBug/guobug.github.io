@@ -10,6 +10,8 @@ summary: "新技术层出不穷，但多数新平台的治理形态仍停留在�
 summary_en: "While tech stacks evolve rapidly, community governance in newer platforms often regresses to decades-old patterns. Drawing from firsthand experience at Bilibili and the history of early forums like Tianya, this article examines the drift from polite consensus to inevitable friction. It deconstructs the fatal 'peacemaker trap' and argues for deterministic physical mechanisms—strict input limits and Proof-of-Work anchors—over moral appeals to safeguard genuine signal and shared affinity."
 read_time: "8 MIN READ"
 tags: [Community Governance, Product Engineer, Mechanism Design, Proof of Work, Deterministic Systems, Input Friction]
+lang: "zh-CN"
+image: "/assets/images/community-cycle-genesis.jpg"
 ---
 
 ![历史周期的十字路口]({{ '/assets/images/community-cycle-genesis.jpg' | relative_url }})

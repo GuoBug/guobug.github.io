@@ -8,6 +8,8 @@ pub_tag: "Methodology"
 summary: "就产品经理而言，是工作中各项能力获得进步，包含对于产品需求功能的快速提炼，主动掌控产品质量，合理安排版本落地的节奏，提升团队合作效率。“学习能力”就是积累、总结、拓展知识经验能力，加上利用这些知识使自身获得进步的能力。"
 read_time: "6 MIN READ"
 tags: ['product manager', 'ability']
+lang: "zh-CN"
+image: "/assets/images/Improving-capabilities.png"
 ---
 
 在周期性考核时，很多公司都会有一个打分项是 **“学习能力”** ，在企业招聘的时候**“学习能力强”**也是要求之一。每次看到的时候就会想：

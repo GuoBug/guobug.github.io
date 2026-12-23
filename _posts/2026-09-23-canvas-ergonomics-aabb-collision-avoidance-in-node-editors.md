@@ -11,6 +11,9 @@ summary_en: "How to engineer fluid canvas ergonomics in visual node editors: Dro
 read_time: "12 MIN READ"
 tags: [JavaScript, UI, AI, Tutorial, Canvas Ergonomics, AABB Collision, React Flow, Product Engineer, PatchCat, DAG State Machine]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "en"
+image: "/assets/images/canvas-ergonomics-devto-cover.jpg"
+alternate_zh: "/posts/2026/09/19/ai-prompt-orchestrator-canvas-ergonomics-spatial-collision/"
 ---
 
 > TL;DR: Building production-grade visual node editors isn't just about graph state—it's about protecting developer flow state. This article deconstructs canvas ergonomics in visual AI workflow orchestrators: solving the connection snap-back friction with Drop-to-Add release, implementing AABB (Axis-Aligned Bounding Box) spatial collision avoidance with a 40px breathing gap and 1800px line-wrapping, and bundling nodes and edges into atomic undo/redo operations.

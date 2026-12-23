@@ -51,14 +51,14 @@ python .github/scripts/trigger_indexnow.py
 ## Core Architecture & State Invariants
 
 ### 1. Static Build & Permalink Contract (`_config.yml`)
-- Generator: GitHub Pages Jekyll with `markdown: kramdown`, `permalink: /posts/:year/:month/:day/:title/`, `future: true`, `timezone: Asia/Shanghai`, plugin `jekyll-seo-tag`.
-- Build exclusions (not served at HTTP origin; return 404): `history`, `preview`, `devto`, `README.md`, `README_zh.md`.
-- Corpus volume: 87 Markdown posts in `_posts/*.md` across 15 `series` collections (35 PatchCat, 9 FerryCat, 5 Product Engineering & Deterministic Architecture, 3 AI Engineering Philosophy, 3 AI-Native Architecture & Paradigms, 2 EdgeCat, 2 GEO, 2 MCP/Deterministic Runtime, plus Sovereign AI, SaaS governance, tech/internet essays, and curated translations).
+- Generator: GitHub Pages Jekyll with `markdown: kramdown`, `permalink: /posts/:year/:month/:day/:title/`, `future: true`, `timezone: Asia/Shanghai`, plugins `jekyll-seo-tag` and `jekyll-feed` (generates `/feed.xml`).
+- Build exclusions (not served at HTTP origin; return 404): `history`, `preview`, `devto`, `devto-zero-backend-hybrid-search.md`, `GEMINI.md`, `README.md`, `README_zh.md`.
+- Corpus volume: 87 Markdown posts in `_posts/*.md` (78 `zh-CN`, 9 `en`, 8 reciprocal bilingual `hreflang` pairs, 65 explicit cover `image` fields) across 15 `series` collections (35 PatchCat, 9 FerryCat, 5 Product Engineering & Deterministic Architecture, 3 AI Engineering Philosophy, 3 AI-Native Architecture & Paradigms, 2 EdgeCat, 2 GEO, 2 MCP/Deterministic Runtime, plus Sovereign AI, SaaS governance, tech/internet essays, and curated translations).
 
 ### 2. Triple GEO Discovery Redundancy
-1. HTML `<head>` auto-discovery across all layouts and root pages: `<link rel="alternate" type="text/markdown" href="https://guobug.github.io/llms.txt" title="LLM Context Protocol">`. Profile pages additionally emit `<link rel="describedby">` pointers to `/about/index.md` and `/about/index-en.md`.
-2. `robots.txt` declares `LLMs-Txt: https://guobug.github.io/llms.txt` and `Sitemap: https://guobug.github.io/sitemap.xml`, explicitly allows 11 AI crawlers (`Google-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai`, `Applebot`, `Applebot-Extended`, `Bytespider`, `Cohere-ai`), and disallows `/history/`, `/preview/`, and `/assets/css/*.map`.
-3. `sitemap.xml` explicitly indexes `/`, `/posts/`, `/about/`, `/projects.html`, `/about/index.md`, `/about/index-en.md`, `/llms.txt`, `/llms-full.txt`, and all `site.posts`.
+1. HTML `<head>` auto-discovery across all layouts and root pages: `<link rel="alternate" type="text/markdown" href="https://guobug.github.io/llms.txt" title="LLM Context Protocol">` and Atom feed `<link rel="alternate" type="application/atom+xml" href="https://guobug.github.io/feed.xml">`. Profile pages additionally emit `<link rel="describedby">` pointers to `/about/index.md` and `/about/index-en.md`.
+2. `robots.txt` declares `LLMs-Txt: https://guobug.github.io/llms.txt` and `Sitemap: https://guobug.github.io/sitemap.xml`, explicitly allows 11 AI crawlers (`Google-Extended`, `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `ClaudeBot`, `anthropic-ai`, `Applebot`, `Applebot-Extended`, `Bytespider`, `Cohere-ai`), and disallows `/history/`, `/preview/`, `/assets/css/*.map`, `/GEMINI.md`, and `/devto-zero-backend-hybrid-search.html`.
+3. `sitemap.xml` explicitly indexes `/`, `/posts/`, `/about/`, `/projects.html`, `/about/index.md`, `/about/index-en.md`, `/llms.txt`, `/llms-full.txt`, and all non-`noindex` `site.posts`.
 
 ### 3. Client-Side State Machines (`assets/app.js`, 922 lines, zero dependencies)
 - **Bilingual State Machine**:
@@ -77,7 +77,7 @@ python .github/scripts/trigger_indexnow.py
   - **KaTeX 0.16.9** (jsDelivr, SHA-384 SRI pinned): loaded only when `page.math` is truthy or rendered `content` contains `math/tex` or `$$`.
   - **Mermaid 10 ESM** (jsDelivr): loaded only when `page.mermaid` is truthy or `content` contains `language-mermaid` or `class="mermaid"`.
   - **PrismJS 1.29.0 + Autoloader** (cdnjs, SHA-384 SRI pinned): loaded only when `page.highlight` is truthy or `content` contains `highlighter-rouge` or `<pre`.
-- Static build-time internal linking: emits `TechArticle` + `BreadcrumbList` JSON-LD, links breadcrumb/author slots to `/posts/` and `/about/` (`rel="author"`), and populates `.medium-more-grid` with 6 relevance-ranked posts (same-series prev/next & pillars -> shared tags/category -> chronological neighbor ring), reaching 100% (87/87) destination coverage with zero orphan posts.
+- Static build-time SEO & internal linking: outputs per-post `<html lang>`, reciprocal `hreflang` alternates on bilingual pairs, `og:image` + `twitter:card="summary_large_image"`, `TechArticle` (`image`, `inLanguage`, `wordCount`, `articleSection`) + `BreadcrumbList` JSON-LD, links breadcrumb/author slots to `/posts/` and `/about/` (`rel="author"`), and populates `.medium-more-grid` with 6 relevance-ranked posts (same-series prev/next & pillars -> shared tags/category -> chronological neighbor ring), reaching 100% (87/87) destination coverage with zero orphan posts.
 
 ### 5. IndexNow CI Push Pipeline (`.github/workflows/indexnow.yml`)
 - Trigger: `push` to `main` modifying `_posts/**`, `llms.txt`, `llms-full.txt`, `index.html`, `about.html`, `projects.html`, `sitemap.xml`, or `workflow_dispatch`.
@@ -92,10 +92,12 @@ python .github/scripts/trigger_indexnow.py
 | :--- | :--- | :--- |
 | `/` | HTML | 6-scene 2.5D impasto parallax landing page (`#scene-1`..`#scene-6`) linking to `/projects.html`, `/posts/`, `/about/`, and flagship essays |
 | `/posts/` | HTML | Full 87-post archive (`_layouts/list.html`, 12/page client pagination via `?page=N`) |
-| `/posts/:year/:month/:day/:title/` | HTML | Individual technical article (`_layouts/post.html`, `TechArticle` + `BreadcrumbList` JSON-LD, 6 semantic/series related posts) |
+| `/posts/:year/:month/:day/:title/` | HTML | Individual technical article (`_layouts/post.html`, dynamic `lang`, `hreflang`, `og:image`, `TechArticle` + `BreadcrumbList` JSON-LD, 6 semantic/series related posts) |
 | `/about/` | HTML | Bilingual profile, competency matrix, and 2012–Present career timeline (`ProfilePage` JSON-LD) |
 | `/about/index-en.md`, `/about/index.md` | Markdown | Standalone machine-readable EN / ZH resumes |
-| `/projects.html` | HTML | Canonical project index (PatchCat, FerryCat, Metaphysics Tools, Kindle Weather Station) |
+| `/projects.html` | HTML | Canonical project index (`SoftwareApplication` JSON-LD for PatchCat, FerryCat, EdgeCat + labs) |
+| `/feed.xml` | Atom XML | Auto-generated Atom feed via `jekyll-feed` |
+| `/404.html` | HTML | Custom `noindex` fallback page routing lost traffic back to Home, Archive, Projects, and About |
 | `/llms.txt`, `/llms-full.txt` | Markdown | Dual-tier LLM context contracts (compact routing vs. standalone full spec + archive) |
 | `/sitemap.xml`, `/robots.txt` | XML / Text | Crawler and AI discovery manifests |
 

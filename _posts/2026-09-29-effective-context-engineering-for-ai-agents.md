@@ -10,6 +10,8 @@ summary: "在应用 AI 领域，工程重心正从打磨提示词转向设计最
 summary_en: "AI engineering is transitioning from prompt crafting to context engineering: finding the minimal set of high-signal tokens to guide agentic behavior. This article presents a complete technical translation of Anthropic's official engineering guide, exploring transformer attention budget constraints, context rot, and JIT progressive disclosure. It details production strategies from Claude Code—such as history compaction, structured note-taking, and sub-agent architectures—for long-horizon task execution."
 read_time: "15 MIN READ"
 tags: [Context Engineering, AI Workflow Orchestration, DAG State Machine, Transformer Attention Budget, Context Rot, Compaction, Multi-Agent Architecture, Claude Code, Product Engineer]
+lang: "zh-CN"
+image: "/assets/images/anthropic-context-engineering-og.png"
 ---
 
 > 原文作者：Anthropic Applied AI 团队（Prithvi Rajasekaran, Ethan Dixon, Carly Ryan, Jeremy Hadfield 等）  

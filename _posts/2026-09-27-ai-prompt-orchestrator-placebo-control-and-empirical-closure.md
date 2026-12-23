@@ -11,6 +11,8 @@ summary_en: "Following our discovery that self-healing boosted compliance to 92.
 read_time: "12 MIN READ"
 tags: [AI Workflow Orchestration, DAG State Machine, Placebo Control, Single Variable Isolation, Sentinel Monitoring, Fixed-Point Lock-in, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/eval-placebo-control-cover.jpg"
 ---
 
 > 项目开源地址：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

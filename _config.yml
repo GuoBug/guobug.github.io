@@ -19,10 +19,13 @@ exclude:
   - history
   - preview
   - devto
+  - devto-zero-backend-hybrid-search.md
+  - GEMINI.md
   - README.md
   - README_zh.md
 
 # 使用到的插件，GitHub Pages 原生支持
 plugins:
   - jekyll-seo-tag
+  - jekyll-feed
 

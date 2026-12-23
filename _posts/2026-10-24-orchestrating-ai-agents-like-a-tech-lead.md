@@ -11,6 +11,8 @@ summary: "把多个异构 AI 编程窗口当成下属员工开代码评审会，
 summary_en: "Treating heterogeneous AI coding assistants as team members in an architectural review board is never about letting them chat unconstrained. Instead, it demands that the human engineering lead locks file fingerprints, sets rigorous verification agendas, and establishes system-level contracts. As the keynote of the FerryCat series, this post examines our evolution from frantic multi-window clipboard couriers into authoritative technical chairs presiding over review boards. Backed by real-world multi-agent dialectic consensus traces, we dissect how a deterministic contract hub resolves concurrent preemption, at-most-once execution losses, and orphaned process tree leaks, empowering developers to govern autonomous agents with decisive human-in-the-loop sign-off."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, FerryCat, Multi-Agent Collaboration, Product Engineering, System Contracts]
 series: "FerryCat · Multi-Agent Contract Orchestration"
+lang: "zh-CN"
+image: "/assets/images/cover-orchestrate-agents-like-a-tech-lead.jpg"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 三方智能体真实验收决议：[2026-10-24-phase-3-multi-agent-consensus-audit_zh.md](https://github.com/GuoBug/FerryCat/blob/main/docs/audits/2026-10-24-phase-3-multi-agent-consensus-audit_zh.md)  

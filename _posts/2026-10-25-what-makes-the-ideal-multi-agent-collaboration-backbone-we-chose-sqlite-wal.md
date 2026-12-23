@@ -11,6 +11,8 @@ summary: "在桌面端同时调度多个异构 AI 编程助手时，首要难题
 summary_en: "Presiding over multiple heterogeneous AI coding assistants on a single desktop requires a dependable, zero-friction shared bus. While developers often reach for Redis or cloud-hosted message brokers, doing so introduces unnecessary operational complexity and port conflicts into local environments. This post details why FerryCat abandoned heavy middleware and naive local file locks in favor of single-file SQLite WAL. By dissecting C++ native add-on ABI incompatibilities across host Node runtimes, the catastrophic full-database lockouts caused by long transactions in a table-locking engine, and our microsecond atomic CAS lease design, we demonstrate how deterministic workflows achieve robust local-first concurrency without external dependencies."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, SQLite WAL, FerryCat, Multi-Agent Collaboration, Product Engineering]
 series: "FerryCat · Multi-Agent Contract Orchestration"
+lang: "zh-CN"
+image: "/assets/images/cover-multi-agent-backbone-sqlite-wal.jpg"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应架构决策：[ADR-0001: 跨宿主 SQLite WAL 总线](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0001-cross-host-sqlite-wal-and-poll-model_zh.md) 与 [ADR-0005: 受控守护进程与短事务 CAS](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0005-controlled-daemon-and-process-supervision_zh.md)  

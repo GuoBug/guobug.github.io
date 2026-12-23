@@ -8,6 +8,8 @@ pub_tag: "Growth Case"
 summary: "对于产品的注册流程的分析，由于注册对于产品非常重要，且注册率也是很多公司的关键KPI。实现一个高效的注册流程时产品经理直接面对的问题。我们先说用户完成邮箱验证、手机号验证，然后才能使用产品的流程。"
 read_time: "5 MIN READ"
 tags: ['product manager', 'register', 'workflow']
+lang: "zh-CN"
+image: "/assets/images/sign-up.png"
 ---
 
 > 📖 **Friction** is “the psychological resistance that your visitors experience when trying to complete an action.” It’s also a conversion killer.

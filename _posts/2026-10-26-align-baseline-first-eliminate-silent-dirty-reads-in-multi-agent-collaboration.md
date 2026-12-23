@@ -11,6 +11,8 @@ summary: "在多智能体协作编程中，大模型频繁出现的‘胡说八�
 summary_en: "In multi-agent collaborative programming, an AI assistant's apparent hallucinations or spurious error reports often stem from physical silent dirty reads and TOCTOU races on disk rather than flawed model reasoning. This post reviews a real-world incident in FerryCat where a well-intentioned code patch by a reviewing agent nearly voided an entire 30-minute review contract. We analyze why filesystem timestamps and naive partial hashes fail in multi-agent environments. By establishing whole-file SHA-256 physical baselines, pioneering the Separation of Review and Mutation protocol, and implementing a 1-strike soft-fail buffer, we demonstrate how deterministic systems maintain absolute audit integrity without sacrificing developer experience."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, TOCTOU, Code Review, FerryCat, Multi-Agent Collaboration, Product Engineering]
 series: "FerryCat · Multi-Agent Contract Orchestration"
+lang: "zh-CN"
+image: "/assets/images/cover-align-baseline-whole-file-fingerprint.jpg"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 对应架构决策：[ADR-0002: 指针指纹与 TOCTOU 防御](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0002-fingerprint-toctou-and-cross-model-audit_zh.md) 与 [ADR-0004: 审议分离协议与软失败缓冲](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0004-review-mutation-separation-and-toctou-buffer_zh.md)  

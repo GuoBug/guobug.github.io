@@ -6,6 +6,8 @@ Allow: /
 Disallow: /history/
 Disallow: /preview/
 Disallow: /assets/css/*.map
+Disallow: /GEMINI.md
+Disallow: /devto-zero-backend-hybrid-search.html
 
 # Search Engines
 User-agent: Googlebot

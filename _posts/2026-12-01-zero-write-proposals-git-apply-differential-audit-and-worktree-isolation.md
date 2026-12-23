@@ -11,6 +11,8 @@ summary: "当两个桌面 IDE 里的 AI 编程助手共享同一个本地代码�
 summary_en: "When two desktop IDE coding agents share a local repository and mutate files concurrently, parallel AI collaboration quickly degrades into silent overwrites and dirty-tree conflicts. This retrospective dissects FerryCat's evolution across ADR-0007 and ADR-0008: role-scoped MCP surfaces (FERRYCAT_ROLE), zero-write patch proposals guarded by full-file SHA-256 baseline locks, and six real-world low-level traps uncovered during white-box security auditing and 3-OS CI—from C-quoted octal NUL path truncation and GIT_CEILING_DIRECTORIES proper-ancestor semantics to Windows core.autocrlf silent CRLF rewrites and 8.3 short-path mismatches—culminating in ephemeral git worktree isolation and terminal storage pruning."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, MCP, Git Worktree, Security Audit, Differential Parsing, FerryCat, Product Engineering]
 series: "FerryCat · Multi-Agent Contract Orchestration"
+lang: "zh-CN"
+image: "/assets/images/cover-ferrycat-proposal-worktree-isolation.jpg"
 ---
 
 > 项目开源地址：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat) · 核心架构文档：[ADR-0007: 角色裁剪、零改盘提案与自愈信封](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0007-scoped-mcp-surface-proposal-patch-and-remediation_zh.md)、[ADR-0008: 终态存储清理、冲突导出与 Git Worktree 隔离](https://github.com/GuoBug/FerryCat/blob/main/docs/adr/0008-prune-patch-export-and-worktree-isolation_zh.md) · 测试验证：[Test 23 ~ Test 24](https://github.com/GuoBug/FerryCat/blob/main/test/run-all.ts)  

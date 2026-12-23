@@ -11,6 +11,9 @@ summary: "How PatchCat v0.4.2 adds autonomous ReAct Agent Nodes and three tool m
 summary_en: "How PatchCat v0.4.2 adds autonomous ReAct Agent Nodes and three tool modalities (Web Worker JS sandbox, REST API, and canvas node reuse) without polluting a Kahn DAG canvas with spaghetti back-edges, backed by SSE delta.tool_calls fragment buffering and maxIterations watchdogs."
 tags: [AI Workflow Orchestration, DAG Engine, State Machine, ReAct, Function Calling, Web Worker Sandbox, Kahn Algorithm, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "en"
+image: "/assets/images/cover-agent-nodes-tool-calling-en.jpg"
+alternate_zh: "/posts/2026/09/13/ai-prompt-orchestrator-agent-tools-reactive-loop/"
 ---
 
 > **TL;DR**: Visual workflow builders often break down when they allow cyclic back-edges on the canvas to support autonomous agents, turning clean pipelines into unreadable spaghetti graphs. In [PatchCat](https://github.com/GuoBug/PatchCat) **v0.4.2**, we kept the outer **DAG Engine** strictly acyclic under Kahn's topological sort and encapsulated the entire ReAct loop inside a single Agent Node—complete with three tool modalities (`builtin_code`, `builtin_http`, `canvas_node`), an SSE `delta.tool_calls` fragment accumulator, and a hard `maxIterations` watchdog.

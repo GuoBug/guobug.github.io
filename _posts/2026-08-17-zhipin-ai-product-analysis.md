@@ -9,6 +9,8 @@ summary: "从技术鉴权、数据口径与商业策略三个维度深度拆解�
 summary_en: "Trust mechanisms and friction in two-sided marketplaces: How AI creates asymmetric advantages in talent matching."
 read_time: "6 MIN READ"
 tags: [AI, Product Analysis, Prompt Engineering, RAG, Recruitment]
+lang: "zh-CN"
+image: "/assets/images/zhipin-ai-1.png"
 ---
 
 日常工作流被 AI 工具接管后，空出了大把自由时间。前阵子靠看短剧消磨，看腻后发现还是重操旧业做产品深度拆解最调剂生活。

@@ -11,6 +11,9 @@ summary_en: "A complete production case study on Generative Engine Optimization 
 read_time: "10 MIN READ"
 tags: [SEO, GEO, AI, WebDev, Schema.org, LLMs.txt, Entity Disambiguation, Product Engineer, DAG State Machine]
 series: "GEO · Generative Engine Optimization"
+lang: "en"
+image: "/assets/images/seo-to-geo-devto-cover.jpg"
+alternate_zh: "/posts/2026/09/20/from-seo-to-geo-generative-engine-optimization/"
 ---
 
 > TL;DR: Search is undergoing an irreversible paradigm shift: AI agents (Perplexity, SearchGPT, Claude Projects) are replacing humans as the first-hop consumer of technical content. Instead of ranking 10 blue links via keyword density, generative engines synthesize direct answers from structured entity graphs. This article breaks down a live, production-tested GEO (Generative Engine Optimization) architecture: Schema.org cross-platform entity disambiguation, high-entropy prompt recall tags, dual-tier LLM context protocols (`llms.txt` + `llms-full.txt`), and triple discovery redundancy.

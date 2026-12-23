@@ -11,6 +11,9 @@ summary: "Model Context Protocol (MCP) 作为开放标准协议，正在迅速�
 summary_en: "Model Context Protocol (MCP), an emerging open standard, is rapidly unifying how LLMs interface with external tools, repositories, and local system environments. By collapsing fragmented M*N proprietary connectors into an elegant M+N star topology, MCP mirrors what the Language Server Protocol (LSP) accomplished for code editors. Bypassing generic marketing prose, this essay unpacks the Host-Client-Server runtime, examines its three core capability primitives, exposes the fatal stdio buffer-poisoning pitfall encountered during real-world daemon integration, and confronts its architectural trade-offs: context window inflation, absence of execution determinism, and local privilege boundaries."
 tags: [Model Context Protocol, AI Workflow Orchestration, DAG Engine, State Machine, Protocol Engineering, Product Engineering, Software Architecture]
 series: "Deterministic AI Systems & Runtime Infrastructure"
+lang: "zh-CN"
+image: "/assets/images/cover-what-is-model-context-protocol-mcp.jpg"
+alternate_en: "/posts/2026/10/24/what-is-model-context-protocol-mcp-architecture-and-tradeoffs-en/"
 ---
 
 > 开源协议规范：[modelcontextprotocol.io](https://modelcontextprotocol.io) · 关联项目：[GitHub - FerryCat](https://github.com/GuoBug/FerryCat)  

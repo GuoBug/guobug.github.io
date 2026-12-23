@@ -10,6 +10,8 @@ summary_en: "LLM outputs that only mostly look like JSON will break JSON.parse a
 read_time: "11 MIN READ"
 tags: [AI Workflow Orchestration, DAG State Machine, Constrained Decoding, Logits Masking, Zod Semantic Guard, LLM Evaluation, Product Engineer, PatchCat]
 series: "PatchCat · AI Prompt Flow Orchestrator"
+lang: "zh-CN"
+image: "/assets/images/structured-output-eval-prerequisite-cover.jpg"
 ---
 
 > **项目开源地址**：[https://github.com/GuoBug/PatchCat](https://github.com/GuoBug/PatchCat)  

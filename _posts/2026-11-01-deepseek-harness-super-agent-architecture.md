@@ -10,6 +10,7 @@ read_time: "18 MIN READ"
 summary: "【全文转载说明】本文全文引用自 DeepSeek Harness 团队（原作者：Yujia Qiao 及 DeepSeek 团队伙伴）面向工程实践的架构思路探讨。原文探讨了如何打破单次会话与手动 Session 的物理绑定，通过双层架构（Router/Worker）、两级过滤事件驱动、异步全双工交互、存算与执行环境解耦及独立 Watchdog 外部控制回路，构建持续在线、主动协同的 Super-agent 连续实体。本站全文转载供系统工程与智能体架构学习研究。"
 summary_en: "A full reprint of DeepSeek Harness team's architectural discussion on engineering autonomous agent systems. The article explores transitioning from single-session conversational bots to continuous, persistent Super-agents through two-tier routing/worker separation, event-driven reactive loops, full-duplex human interaction, compute-state-environment decoupling, and independent watchdog control loops."
 tags: [DeepSeek, Super-agent, AI Workflow Orchestration, DAG Engine, Multi-Agent Collaboration, System Architecture, State Machine]
+lang: "zh-CN"
 ---
 
 > **【全文转载与引用声明】**  
